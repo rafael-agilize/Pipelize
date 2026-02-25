@@ -1,0 +1,34 @@
+from django.apps import AppConfig
+
+
+class PipeConfig(AppConfig):
+    name = "baserow.contrib.pipe"
+
+    def ready(self):
+        from baserow.core.registries import (
+            application_type_registry,
+            object_scope_type_registry,
+            operation_type_registry,
+        )
+
+        from .application_types import PipeApplicationType
+
+        application_type_registry.register(PipeApplicationType())
+
+        from baserow.contrib.pipe.object_scopes import PipeObjectScopeType
+
+        object_scope_type_registry.register(PipeObjectScopeType())
+
+        from baserow.contrib.pipe.operations import (
+            CreatePipeOperationType,
+            DeletePipeOperationType,
+            ListPipesOperationType,
+            ReadPipeOperationType,
+            UpdatePipeOperationType,
+        )
+
+        operation_type_registry.register(ListPipesOperationType())
+        operation_type_registry.register(CreatePipeOperationType())
+        operation_type_registry.register(ReadPipeOperationType())
+        operation_type_registry.register(UpdatePipeOperationType())
+        operation_type_registry.register(DeletePipeOperationType())
