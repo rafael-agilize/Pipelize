@@ -128,13 +128,59 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| — | — | Pending |
+| PIPE-01 | Phase 1 | Pending |
+| PIPE-02 | Phase 1 | Pending |
+| PIPE-03 | Phase 1 | Pending |
+| PIPE-04 | Phase 1 | Pending |
+| PIPE-07 | Phase 1 | Pending |
+| FTYP-01 | Phase 1 | Pending |
+| FTYP-02 | Phase 1 | Pending |
+| FTYP-03 | Phase 1 | Pending |
+| FTYP-04 | Phase 1 | Pending |
+| FTYP-05 | Phase 1 | Pending |
+| PIPE-05 | Phase 2 | Pending |
+| PIPE-06 | Phase 2 | Pending |
+| CARD-01 | Phase 2 | Pending |
+| CARD-02 | Phase 2 | Pending |
+| CARD-03 | Phase 2 | Pending |
+| CARD-04 | Phase 2 | Pending |
+| CARD-05 | Phase 2 | Pending |
+| CARD-06 | Phase 2 | Pending |
+| CARD-07 | Phase 2 | Pending |
+| CARD-08 | Phase 2 | Pending |
+| CARD-09 | Phase 2 | Pending |
+| SLA-01 | Phase 3 | Pending |
+| SLA-02 | Phase 3 | Pending |
+| SLA-03 | Phase 3 | Pending |
+| SLA-04 | Phase 3 | Pending |
+| SLA-05 | Phase 3 | Pending |
+| SLA-06 | Phase 3 | Pending |
+| SLA-07 | Phase 3 | Pending |
+| SLA-08 | Phase 3 | Pending |
+| RULE-01 | Phase 4 | Pending |
+| RULE-02 | Phase 4 | Pending |
+| RULE-03 | Phase 4 | Pending |
+| RULE-04 | Phase 4 | Pending |
+| AUTO-01 | Phase 5 | Pending |
+| AUTO-02 | Phase 5 | Pending |
+| AUTO-03 | Phase 5 | Pending |
+| AUTO-04 | Phase 5 | Pending |
+| AUTO-05 | Phase 5 | Pending |
+| FORM-01 | Phase 6 | Pending |
+| FORM-02 | Phase 6 | Pending |
+| FORM-03 | Phase 6 | Pending |
+| FORM-04 | Phase 6 | Pending |
+| VIEW-01 | Phase 7 | Pending |
+| VIEW-02 | Phase 7 | Pending |
+| VIEW-03 | Phase 7 | Pending |
+| VIEW-04 | Phase 7 | Pending |
+| VIEW-05 | Phase 7 | Pending |
 
 **Coverage:**
-- v1.0 requirements: 35 total
-- Mapped to phases: 0
-- Unmapped: 35 ⚠️
+- v1.0 requirements: 47 total
+- Mapped to phases: 47
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-25*
-*Last updated: 2026-02-25 after initial definition*
+*Last updated: 2026-02-25 — traceability table populated after roadmap creation*
