@@ -1,0 +1,140 @@
+# Requirements: Baserow — Pipefy Clone Extension
+
+**Defined:** 2026-02-25
+**Core Value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions.
+
+## v1.0 Requirements
+
+Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases.
+
+### Pipe Foundation
+
+- [ ] **PIPE-01**: User can create a Pipe application within a workspace
+- [ ] **PIPE-02**: User can configure pipe settings (name, icon, description)
+- [ ] **PIPE-03**: User can delete and restore a pipe (trash/recycle bin)
+- [ ] **PIPE-04**: User can duplicate a pipe within the same workspace
+- [ ] **PIPE-05**: User can create, rename, reorder, and delete phases within a pipe
+- [ ] **PIPE-06**: User can configure phase-specific field visibility (show/hide fields per phase)
+- [ ] **PIPE-07**: User can view all pipes in a workspace with application sidebar integration
+
+### Card Lifecycle
+
+- [ ] **CARD-01**: User can create a card in the first phase of a pipe
+- [ ] **CARD-02**: User can view card detail with all field values and phase indicator
+- [ ] **CARD-03**: User can edit card field values
+- [ ] **CARD-04**: User can move a card to a different phase (drag-and-drop or manual)
+- [ ] **CARD-05**: User can delete a card (soft delete with trash)
+- [ ] **CARD-06**: Cards display a per-pipe sequential number (#1, #2, #3...)
+- [ ] **CARD-07**: User can view immutable card audit trail (phase transitions, field changes, assignments)
+- [ ] **CARD-08**: User can add threaded comments on a card
+- [ ] **CARD-09**: User can filter and sort cards within a phase
+
+### Phase Rules
+
+- [ ] **RULE-01**: Admin can define required fields per phase that must be filled before card progression
+- [ ] **RULE-02**: System blocks card movement to next phase if required fields are empty
+- [ ] **RULE-03**: User sees clear validation errors when attempting blocked transitions
+- [ ] **RULE-04**: Admin can configure conditional field visibility based on current phase
+
+### Start Form
+
+- [ ] **FORM-01**: Admin can configure a Start Form for a pipe with selected initial fields
+- [ ] **FORM-02**: User can create a card via the Start Form (captures required initial data)
+- [ ] **FORM-03**: Start Form can be shared as a public link (guest access without Baserow account)
+- [ ] **FORM-04**: Start Form submissions create cards in the first phase automatically
+
+### SLA Governance
+
+- [ ] **SLA-01**: Admin can set a time limit (lead time) per phase
+- [ ] **SLA-02**: Admin can set an end-to-end time limit per pipe
+- [ ] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
+- [ ] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
+- [ ] **SLA-05**: Admin can configure a Work Calendar (business hours, weekends, holidays)
+- [ ] **SLA-06**: SLA calculations respect business hours only (exclude non-working time)
+- [ ] **SLA-07**: Cards display visual SLA indicators (yellow for late, red for expired)
+- [ ] **SLA-08**: SLA status is visible in both card detail and kanban board views
+
+### Automation Integration
+
+- [ ] **AUTO-01**: New trigger: "Card enters phase" fires when a card transitions into a specific phase
+- [ ] **AUTO-02**: New trigger: "Card leaves phase" fires when a card transitions out of a phase
+- [ ] **AUTO-03**: New trigger: "Card late" fires when a card's phase SLA is breached
+- [ ] **AUTO-04**: New trigger: "Card expired" fires when a card's pipe SLA is breached
+- [ ] **AUTO-05**: Existing automation actions (email, Slack, HTTP, update fields) work with pipe card context
+
+### New Field Types
+
+- [ ] **FTYP-01**: Currency field with localized formatting (BRL, USD, EUR) and multi-currency support
+- [ ] **FTYP-02**: CPF field with Brazilian individual tax ID algorithmic validation
+- [ ] **FTYP-03**: CNPJ field with Brazilian company tax ID algorithmic validation
+- [ ] **FTYP-04**: Assignee select field linked to workspace members with assignment notifications
+- [ ] **FTYP-05**: Connector field linking pipe cards to Database table records or other Pipe cards
+
+### Pipe Kanban View
+
+- [ ] **VIEW-01**: Dedicated Kanban board view showing cards grouped by phases as columns
+- [ ] **VIEW-02**: Drag-and-drop card movement between phases (enforces phase rules)
+- [ ] **VIEW-03**: SLA visual indicators on kanban cards (color-coded status)
+- [ ] **VIEW-04**: Card preview on hover/click within kanban view
+- [ ] **VIEW-05**: Kanban view supports filtering and sorting cards
+
+## v1.1 Requirements
+
+Deferred to next milestone. Tracked but not in current roadmap.
+
+### Service Portals
+
+- **PORT-01**: Admin can create a public-facing service portal for a pipe
+- **PORT-02**: Portal supports white-label branding (logo, colors, custom domain)
+- **PORT-03**: External users can track card status via emailed link (Request Tracker)
+
+### Connected Pipes
+
+- **CONN-01**: User can create relational connections between Pipes
+- **CONN-02**: Parent/child card relationships with cross-pipe synchronization
+- **CONN-03**: Updates to connected database records reflect in all active cards
+
+### Advanced Automation
+
+- **AADV-01**: Round Robin assignment distribution for workload balancing
+- **AADV-02**: Dynamic email template generation with card field interpolation
+- **AADV-03**: Conditional phase routing (skip/branch phases based on field values)
+
+### Analytics
+
+- **ANLT-01**: Pipe-level analytics dashboard (throughput, cycle time, bottlenecks)
+- **ANLT-02**: SLA compliance reports per phase and per pipe
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| GraphQL API | REST-first approach, consistent with Baserow codebase |
+| iPaaS/native connectors (SAP, Salesforce, etc.) | Complex integrations, defer to v1.2+ |
+| PipeSign (digital signatures) | Legal/compliance feature, defer to v1.2+ |
+| AI IDP (Intelligent Document Processing) | AI subsystem, defer to v1.2+ |
+| BYOK AI key management | Enterprise feature, defer to v1.2+ |
+| Tier/quota system | Pricing infrastructure, defer to v1.3+ |
+| Retroactive SLA recalculation | Anti-feature per research — high complexity, low value |
+| Live SLA timer countdown display | Anti-feature per research — performance concern, polling overhead |
+| Per-user work calendars | Anti-feature per research — per-pipe calendars are sufficient |
+| Native conditional phase routing | Use automation engine instead — more flexible and composable |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| — | — | Pending |
+
+**Coverage:**
+- v1.0 requirements: 35 total
+- Mapped to phases: 0
+- Unmapped: 35 ⚠️
+
+---
+*Requirements defined: 2026-02-25*
+*Last updated: 2026-02-25 after initial definition*
