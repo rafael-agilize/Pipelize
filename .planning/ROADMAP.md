@@ -99,11 +99,11 @@ Plans:
   3. An admin can configure an automation that fires when a card is marked late or expired; these triggers fire from the SLA Celery task
   4. Existing automation actions (send email, post to Slack, HTTP webhook, update fields) work correctly with pipe card context
   5. An automation that updates a card field during a phase-transition trigger does not cause the trigger to fire again
-**Plans**: TBD
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 05-01: OnCardEntersPhaseTriggerNode and OnCardLeavePhaseTriggerNode — first-class trigger types in automation registry, signal-based integration (pipe emits card_phase_changed, automation consumes), recursion depth cap
-- [ ] 05-02: SLABreachedTriggerNode (card.late, card.expired), dispatch_pipe_automations Celery task, PipeAutomationConfig join model, pipe card context payload for existing action nodes
+- [ ] 05-01-PLAN.md — Phase transition triggers: OnCardEntersPhaseTriggerNodeType + OnCardLeavesPhaseTriggerNodeType, signal-based dispatch from card_phase_changed, recursion depth cap, PipeCardDataProviderType (Wave 1)
+- [ ] 05-02-PLAN.md — SLA triggers: SLALateTriggerNodeType + SLAExpiredTriggerNodeType, PipeAutomationConfig once-only firing, dispatch_pipe_sla_automations task (Wave 2)
 
 ### Phase 6: Start Form
 **Goal**: Users and external guests can submit a Start Form to create a card in the first phase of a pipe — the form captures initial required data and the card enters phase rules validation immediately
