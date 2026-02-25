@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 1 — Foundation
+**Current focus:** Phase 2 — Core Models
 
 ## Current Position
 
-Phase: 1 of 7 (Foundation)
-Plan: 3 of 3 in current phase — PHASE COMPLETE
+Phase: 2 of 7 (Core Models)
+Plan: 1 of 3 in current phase — Plan 02-01 complete
 Status: In progress
-Last activity: 2026-02-25 — Plan 01-03 complete (CPFFieldType, CNPJFieldType, ConnectorFieldType — all 5 pipe field types registered)
+Last activity: 2026-02-25 — Plan 02-01 complete (Phase model, PhaseHandler, REST API, WebSocket signals)
 
-Progress: [███░░░░░░░] 15%
+Progress: [████░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 3
-- Average duration: 6.7 min
-- Total execution time: 20 min
+- Total plans completed: 4
+- Average duration: 6.0 min
+- Total execution time: 24 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 20 min | 6.7 min |
+| 02-core-models | 1 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 6.7 min avg
-- Trend: —
+- Last 5 plans: 6.0 min avg
+- Trend: improving
 
 *Updated after each plan completion*
 
@@ -57,6 +58,9 @@ Recent decisions affecting current work:
 - [01-03]: All-same-digit CPFs/CNPJs rejected via len(set(digits))==1 before checksum — pure Python, no external libs (Pitfall 2)
 - [01-03]: ConnectorField uses SET_NULL (not CASCADE) on both FKs — field survives target deletion (Pitfall 4)
 - [01-03]: ConnectorFieldType Phase 1 uses JSONField for linked IDs — full ManyToMany through-table deferred to Phase 2+
+- [02-01]: unique_together on (pipe, order) omitted — OrderableMixin.order_objects() bulk update causes IntegrityError with uniqueness constraint during reordering
+- [02-01]: PipePageType uses pipe_id as WebSocket group key — all phase and card events for a pipe broadcast to same group
+- [02-01]: delete_phase guards Card import with try/except ImportError for pre-02-02 compatibility
 
 ### Pending Todos
 
@@ -71,5 +75,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 01-03-PLAN.md — CPFFieldType, CNPJFieldType, ConnectorFieldType implemented. All 5 pipe field types registered. Phase 1 foundation complete.
+Stopped at: Completed 02-01-PLAN.md — Phase model, PhaseHandler, REST API, WebSocket signals implemented. Default phase creation hooked into PipeApplicationType.init_application().
 Resume file: None
