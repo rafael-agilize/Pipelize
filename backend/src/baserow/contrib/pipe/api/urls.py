@@ -1,6 +1,7 @@
 from django.urls import path
 
 from baserow.contrib.pipe.api.cards.views import (
+    CardCommentListView,
     CardHistoryView,
     CardListView,
     CardMoveView,
@@ -51,5 +52,10 @@ urlpatterns = [
         "pipe/cards/<int:card_id>/history/",
         CardHistoryView.as_view(),
         name="card_history",
+    ),
+    path(
+        "pipe/cards/<int:card_id>/comments/",
+        CardCommentListView.as_view(),
+        name="card_comments",
     ),
 ]

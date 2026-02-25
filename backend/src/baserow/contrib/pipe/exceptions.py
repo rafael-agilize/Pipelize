@@ -24,3 +24,11 @@ class CardNotFoundError(Exception):
 
 class CardAlreadyInPhaseError(Exception):
     """Raised when trying to move a card to the phase it is already in."""
+
+
+class NestedReplyNotAllowedError(Exception):
+    """Raised when trying to create a reply to a reply (nested threading)."""
+
+
+class CommentNotFoundError(Exception):
+    """Raised when a comment with the given ID does not exist."""

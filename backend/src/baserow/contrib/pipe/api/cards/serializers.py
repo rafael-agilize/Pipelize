@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from baserow.contrib.pipe.models import Card, CardPhaseHistory
+from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory
 
 
 class CardSerializer(serializers.ModelSerializer):
@@ -63,3 +63,58 @@ class CardPhaseHistorySerializer(serializers.ModelSerializer):
             "metadata",
         ]
         read_only_fields = fields
+
+
+class CardCommentReplySerializer(serializers.ModelSerializer):
+    """Serializer for reply comments (depth=1 — no nested replies in output)."""
+
+    user_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = CardComment
+        fields = [
+            "id",
+            "card_id",
+            "user_id",
+            "user_name",
+            "message",
+            "parent_id",
+            "created_on",
+            "updated_on",
+        ]
+        read_only_fields = fields
+
+    def get_user_name(self, obj):
+        return obj.user.first_name if obj.user else ""
+
+
+class CardCommentSerializer(serializers.ModelSerializer):
+    """Serializer for top-level card comments with replies nested one level deep."""
+
+    user_name = serializers.SerializerMethodField()
+    replies = CardCommentReplySerializer(many=True, read_only=True)
+
+    class Meta:
+        model = CardComment
+        fields = [
+            "id",
+            "card_id",
+            "user_id",
+            "user_name",
+            "message",
+            "parent_id",
+            "created_on",
+            "updated_on",
+            "replies",
+        ]
+        read_only_fields = fields
+
+    def get_user_name(self, obj):
+        return obj.user.first_name if obj.user else ""
+
+
+class CreateCommentSerializer(serializers.Serializer):
+    """Serializer for comment creation requests."""
+
+    message = serializers.JSONField(required=True)
+    parent_id = serializers.IntegerField(required=False, allow_null=True, default=None)

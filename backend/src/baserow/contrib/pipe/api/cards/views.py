@@ -9,17 +9,26 @@ from baserow.api.schemas import get_error_schema
 from baserow.contrib.pipe.exceptions import (
     CardAlreadyInPhaseError,
     CardNotFoundError,
+    CommentNotFoundError,
+    NestedReplyNotAllowedError,
     PhaseNotFoundError,
 )
-from baserow.contrib.pipe.handler import CardHandler, PhaseHandler
-from baserow.contrib.pipe.models import Pipe
+from baserow.contrib.pipe.handler import CardCommentHandler, CardHandler, PhaseHandler
+from baserow.contrib.pipe.models import CardComment, Pipe
 from baserow.contrib.pipe.service import CardService
 
-from .errors import ERROR_CARD_ALREADY_IN_PHASE, ERROR_CARD_NOT_FOUND
+from .errors import (
+    ERROR_CARD_ALREADY_IN_PHASE,
+    ERROR_CARD_NOT_FOUND,
+    ERROR_COMMENT_NOT_FOUND,
+    ERROR_NESTED_REPLY_NOT_ALLOWED,
+)
 from .serializers import (
+    CardCommentSerializer,
     CardPhaseHistorySerializer,
     CardSerializer,
     CreateCardSerializer,
+    CreateCommentSerializer,
     MoveCardSerializer,
     UpdateCardSerializer,
 )
@@ -55,7 +64,7 @@ class CardListView(APIView):
         },
     )
     def get(self, request, pipe_id: int, phase_id: int):
-        """List all cards in the given phase."""
+        """List all cards in the given phase with optional filter and sort."""
 
         try:
             pipe = Pipe.objects.get(pk=pipe_id)
@@ -79,8 +88,34 @@ class CardListView(APIView):
                 status=404,
             )
 
-        cards = CardHandler.list_cards(phase=phase)
-        serializer = CardSerializer(cards, many=True)
+        from baserow.contrib.pipe.models import Card
+
+        qs = Card.objects.filter(current_phase=phase, trashed=False)
+
+        # Filter: Django JSONField lookups (NOT AdHocFilters — those require
+        # GeneratedTableModel with real columns, not JSONField).
+        # Query params: ?filter__field_<id>=<value> or ?filter__field_<id>__contains=<value>
+        # Supported operators: exact (default), contains, icontains, isnull
+        for param, value in request.GET.items():
+            if param.startswith("filter__field_"):
+                # Translate filter__field_123=value → data__field_123=value
+                # Translate filter__field_123__contains=x → data__field_123__contains=x
+                json_path = param.replace("filter__", "data__", 1)
+                if json_path.endswith("__isnull"):
+                    value = value.lower() == "true"
+                qs = qs.filter(**{json_path: value})
+
+        # Sort: system fields + JSONField paths
+        sort_field = request.GET.get("order_by", "order")
+        allowed_system = ("card_number", "created_on", "updated_on", "order")
+        sort_key = sort_field.lstrip("-")
+        if sort_key in allowed_system:
+            qs = qs.order_by(sort_field)
+        elif sort_key.startswith("data__field_"):
+            # Sort by JSONField value: order_by=data__field_123 or -data__field_123
+            qs = qs.order_by(sort_field)
+
+        serializer = CardSerializer(qs, many=True)
         return Response(serializer.data)
 
     @extend_schema(
@@ -212,6 +247,36 @@ class CardView(APIView):
         serializer = CardSerializer(card)
         return Response(serializer.data)
 
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="card_id",
+                location=OpenApiParameter.PATH,
+                type=OpenApiTypes.INT,
+                description="The ID of the card to soft-delete.",
+            )
+        ],
+        tags=["Pipe cards"],
+        operation_id="delete_pipe_card",
+        description=(
+            "Soft-deletes a card via Baserow's trash system. The card disappears from "
+            "the phase card list but can be restored from the workspace trash. "
+            "An audit trail entry is created and the card's history is preserved."
+        ),
+        responses={
+            204: None,
+            401: get_error_schema(["ERROR_PERMISSION_DENIED"]),
+            404: get_error_schema(["ERROR_CARD_NOT_FOUND"]),
+        },
+    )
+    @map_exceptions({CardNotFoundError: ERROR_CARD_NOT_FOUND})
+    def delete(self, request, card_id: int):
+        """Soft-delete a card using the trash system."""
+
+        card = CardHandler.get_card(card_id)
+        CardHandler.delete_card(user=request.user, card=card)
+        return Response(status=204)
+
 
 class CardMoveView(APIView):
     """Moves a card to a different phase."""
@@ -301,4 +366,94 @@ class CardHistoryView(APIView):
         card = CardHandler.get_card(card_id)
         history = card.history.all()
         serializer = CardPhaseHistorySerializer(history, many=True)
+        return Response(serializer.data)
+
+
+class CardCommentListView(APIView):
+    """Lists and creates comments for a card."""
+
+    permission_classes = (IsAuthenticated,)
+
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="card_id",
+                location=OpenApiParameter.PATH,
+                type=OpenApiTypes.INT,
+                description="The ID of the card to list comments for.",
+            )
+        ],
+        tags=["Pipe cards"],
+        operation_id="list_pipe_card_comments",
+        description=(
+            "Returns all non-trashed top-level comments for the card, with their "
+            "direct replies nested one level deep."
+        ),
+        responses={
+            200: CardCommentSerializer(many=True),
+            401: get_error_schema(["ERROR_PERMISSION_DENIED"]),
+            404: get_error_schema(["ERROR_CARD_NOT_FOUND"]),
+        },
+    )
+    @map_exceptions({CardNotFoundError: ERROR_CARD_NOT_FOUND})
+    def get(self, request, card_id: int):
+        """List top-level comments for a card with replies."""
+
+        card = CardHandler.get_card(card_id)
+        comments = CardCommentHandler.list_comments(card=card)
+        serializer = CardCommentSerializer(comments, many=True)
+        return Response(serializer.data)
+
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="card_id",
+                location=OpenApiParameter.PATH,
+                type=OpenApiTypes.INT,
+                description="The ID of the card to comment on.",
+            )
+        ],
+        tags=["Pipe cards"],
+        operation_id="create_pipe_card_comment",
+        description=(
+            "Creates a new comment on a card. Optionally pass parent_id to create a "
+            "reply to an existing top-level comment (one level of threading only)."
+        ),
+        request=CreateCommentSerializer,
+        responses={
+            200: CardCommentSerializer,
+            400: get_error_schema(["ERROR_NESTED_REPLY_NOT_ALLOWED", "ERROR_REQUEST_BODY_VALIDATION"]),
+            401: get_error_schema(["ERROR_PERMISSION_DENIED"]),
+            404: get_error_schema(["ERROR_CARD_NOT_FOUND", "ERROR_COMMENT_NOT_FOUND"]),
+        },
+    )
+    @map_exceptions(
+        {
+            CardNotFoundError: ERROR_CARD_NOT_FOUND,
+            CommentNotFoundError: ERROR_COMMENT_NOT_FOUND,
+            NestedReplyNotAllowedError: ERROR_NESTED_REPLY_NOT_ALLOWED,
+        }
+    )
+    @validate_body(CreateCommentSerializer)
+    def post(self, request, data: dict, card_id: int):
+        """Create a comment (or reply) on a card."""
+
+        card = CardHandler.get_card(card_id)
+        parent = None
+        parent_id = data.get("parent_id")
+        if parent_id:
+            try:
+                parent = CardComment.objects.get(pk=parent_id, card=card, trashed=False)
+            except CardComment.DoesNotExist:
+                raise CommentNotFoundError(
+                    f"Comment with id {parent_id} does not exist on this card."
+                )
+
+        comment = CardCommentHandler.create_comment(
+            user=request.user,
+            card=card,
+            message=data["message"],
+            parent=parent,
+        )
+        serializer = CardCommentSerializer(comment)
         return Response(serializer.data)

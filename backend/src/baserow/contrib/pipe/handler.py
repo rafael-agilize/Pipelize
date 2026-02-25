@@ -1,16 +1,24 @@
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from django.db import transaction
 
+if TYPE_CHECKING:
+    from django.db.models import QuerySet
+
 from baserow.contrib.pipe.exceptions import (
     CardNotFoundError,
+    CommentNotFoundError,
+    NestedReplyNotAllowedError,
     PhaseNotEmptyError,
     PhaseNotFoundError,
 )
-from baserow.contrib.pipe.models import Card, CardPhaseHistory, Phase, Pipe
+from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, Pipe
 from baserow.contrib.pipe.signals import (
     card_created,
+    card_deleted,
     card_updated,
+    comment_created,
     phase_created,
     phase_deleted,
     phase_updated,
@@ -307,3 +315,99 @@ class CardHandler:
             )
 
         return card
+
+    @classmethod
+    def delete_card(cls, user, card: Card) -> None:
+        """
+        Soft-deletes a card using Baserow's trash system so it can be restored later.
+        Records an audit trail entry and sends the card_deleted signal.
+
+        The card is trashed (not permanently deleted). It will disappear from the
+        card list and can be restored from the workspace trash.
+
+        :param user: The user performing the deletion.
+        :param card: The Card instance to soft-delete.
+        """
+
+        from baserow.core.trash.handler import TrashHandler
+
+        with transaction.atomic():
+            # Fetch the workspace for the trash handler signature
+            pipe = card.pipe
+            workspace = pipe.workspace
+
+            CardPhaseHistory.objects.create(
+                card=card,
+                user_id=user.pk,
+                user_name=user.first_name,
+                event_type="deleted",
+                metadata={},
+            )
+            # Use Baserow's trash system — sets trashed=True and creates TrashEntry
+            TrashHandler.trash(
+                requesting_user=user,
+                workspace=workspace,
+                application=pipe,
+                trash_item=card,
+            )
+            card_deleted.send(CardHandler, card=card, user=user)
+
+
+class CardCommentHandler:
+    @classmethod
+    def create_comment(
+        cls,
+        user,
+        card: Card,
+        message: dict,
+        parent: CardComment = None,
+    ) -> CardComment:
+        """
+        Creates a new comment on a card with optional one-level threading.
+        Enforces the rule that replies can only be made to top-level comments.
+
+        :param user: The user creating the comment.
+        :param card: The Card to comment on.
+        :param message: Rich text JSONField dict (same format as RowComment.message).
+        :param parent: Optional top-level CardComment to reply to. Must have parent=None.
+        :raises NestedReplyNotAllowedError: When the parent comment is itself a reply.
+        :return: The created CardComment instance.
+        """
+
+        if parent is not None and parent.parent_id is not None:
+            raise NestedReplyNotAllowedError(
+                "Replies to replies are not allowed. Only one level of threading is supported."
+            )
+
+        with transaction.atomic():
+            comment = CardComment.objects.create(
+                card=card,
+                user=user,
+                message=message,
+                parent=parent,
+            )
+            CardPhaseHistory.objects.create(
+                card=card,
+                user_id=user.pk,
+                user_name=user.first_name,
+                event_type="comment_added",
+                metadata={"comment_id": comment.pk},
+            )
+            comment_created.send(CardCommentHandler, comment=comment, card=card, user=user)
+
+        return comment
+
+    @classmethod
+    def list_comments(cls, card: Card) -> "QuerySet":
+        """
+        Returns top-level non-trashed comments for a card with replies prefetched.
+
+        :param card: The Card to list comments for.
+        :return: A queryset of top-level CardComment instances.
+        """
+
+        return (
+            CardComment.objects.filter(card=card, trashed=False, parent=None)
+            .prefetch_related("replies")
+            .select_related("user")
+        )

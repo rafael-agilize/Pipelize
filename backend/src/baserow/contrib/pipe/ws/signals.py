@@ -1,12 +1,15 @@
 from django.db import transaction
 from django.dispatch import receiver
 
-from baserow.contrib.pipe.api.cards.serializers import CardSerializer
+from baserow.contrib.pipe.api.cards.serializers import CardCommentSerializer, CardSerializer
 from baserow.contrib.pipe.api.phases.serializers import PhaseSerializer
 from baserow.contrib.pipe.signals import (
     card_created,
+    card_deleted,
     card_phase_changed,
+    card_restored,
     card_updated,
+    comment_created,
     phase_created,
     phase_deleted,
     phase_updated,
@@ -152,6 +155,69 @@ def on_card_phase_changed(sender, card, user, from_phase, to_phase, **kwargs):
             "card": CardSerializer(card).data,
             "from_phase_id": from_phase.pk,
             "to_phase_id": to_phase.pk,
+        }
+        pipe_page_type.broadcast(
+            payload,
+            ignore_web_socket_id=getattr(user, "web_socket_id", None),
+            pipe_id=card.pipe_id,
+        )
+
+    transaction.on_commit(send_ws_message)
+
+
+@receiver(card_deleted)
+def on_card_deleted(sender, card, user, **kwargs):
+    """Broadcast card_deleted event to all pipe subscribers."""
+
+    pipe_id = card.pipe_id
+    card_id = card.pk
+
+    def send_ws_message():
+        pipe_page_type = page_registry.get("pipe")
+        payload = {
+            "type": "card_deleted",
+            "pipe_id": pipe_id,
+            "card_id": card_id,
+        }
+        pipe_page_type.broadcast(
+            payload,
+            ignore_web_socket_id=getattr(user, "web_socket_id", None),
+            pipe_id=pipe_id,
+        )
+
+    transaction.on_commit(send_ws_message)
+
+
+@receiver(card_restored)
+def on_card_restored(sender, card, **kwargs):
+    """Broadcast card_restored event to all pipe subscribers."""
+
+    def send_ws_message():
+        pipe_page_type = page_registry.get("pipe")
+        payload = {
+            "type": "card_restored",
+            "pipe_id": card.pipe_id,
+            "card": CardSerializer(card).data,
+        }
+        pipe_page_type.broadcast(
+            payload,
+            pipe_id=card.pipe_id,
+        )
+
+    transaction.on_commit(send_ws_message)
+
+
+@receiver(comment_created)
+def on_comment_created(sender, comment, card, user, **kwargs):
+    """Broadcast comment_created event to all pipe subscribers."""
+
+    def send_ws_message():
+        pipe_page_type = page_registry.get("pipe")
+        payload = {
+            "type": "comment_created",
+            "pipe_id": card.pipe_id,
+            "card_id": card.pk,
+            "comment": CardCommentSerializer(comment).data,
         }
         pipe_page_type.broadcast(
             payload,
