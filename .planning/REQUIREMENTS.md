@@ -13,8 +13,8 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 - [x] **PIPE-02**: User can configure pipe settings (name, icon, description)
 - [x] **PIPE-03**: User can delete and restore a pipe (trash/recycle bin)
 - [x] **PIPE-04**: User can duplicate a pipe within the same workspace
-- [ ] **PIPE-05**: User can create, rename, reorder, and delete phases within a pipe
-- [ ] **PIPE-06**: User can configure phase-specific field visibility (show/hide fields per phase)
+- [x] **PIPE-05**: User can create, rename, reorder, and delete phases within a pipe
+- [x] **PIPE-06**: User can configure phase-specific field visibility (show/hide fields per phase)
 - [x] **PIPE-07**: User can view all pipes in a workspace with application sidebar integration
 
 ### Card Lifecycle
@@ -138,8 +138,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FTYP-03 | Phase 1 | Complete |
 | FTYP-04 | Phase 1 | Complete |
 | FTYP-05 | Phase 1 | Complete |
-| PIPE-05 | Phase 2 | Pending |
-| PIPE-06 | Phase 2 | Pending |
+| PIPE-05 | Phase 2 | Complete |
+| PIPE-06 | Phase 2 | Complete |
 | CARD-01 | Phase 2 | Pending |
 | CARD-02 | Phase 2 | Pending |
 | CARD-03 | Phase 2 | Pending |
