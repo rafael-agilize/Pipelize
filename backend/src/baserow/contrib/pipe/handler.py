@@ -1,8 +1,16 @@
+from decimal import Decimal
+
 from django.db import transaction
 
-from baserow.contrib.pipe.exceptions import PhaseNotEmptyError, PhaseNotFoundError
-from baserow.contrib.pipe.models import Phase, Pipe
+from baserow.contrib.pipe.exceptions import (
+    CardNotFoundError,
+    PhaseNotEmptyError,
+    PhaseNotFoundError,
+)
+from baserow.contrib.pipe.models import Card, CardPhaseHistory, Phase, Pipe
 from baserow.contrib.pipe.signals import (
+    card_created,
+    card_updated,
     phase_created,
     phase_deleted,
     phase_updated,
@@ -188,3 +196,114 @@ class PhaseHandler:
             )
 
         return full_order
+
+
+class CardHandler:
+    @classmethod
+    def get_card(cls, card_id: int) -> Card:
+        """
+        Returns a card by its ID (excluding trashed cards).
+
+        :param card_id: The ID of the card to retrieve.
+        :raises CardNotFoundError: When no non-trashed card with the given ID exists.
+        :return: The Card instance with pipe and current_phase pre-fetched.
+        """
+
+        try:
+            return Card.objects.select_related("pipe", "current_phase").get(
+                pk=card_id, trashed=False
+            )
+        except Card.DoesNotExist:
+            raise CardNotFoundError(f"Card with id {card_id} does not exist.")
+
+    @classmethod
+    def list_cards(cls, phase: Phase, order_by: str = "order") -> "QuerySet":
+        """
+        Returns all non-trashed cards in a phase, ordered as specified.
+
+        :param phase: The phase to list cards for.
+        :param order_by: The field to order by (default: "order").
+        :return: A queryset of Card instances.
+        """
+
+        return Card.objects.filter(current_phase=phase, trashed=False).order_by(
+            order_by
+        )
+
+    @classmethod
+    def create_card(cls, user, pipe: Pipe, phase: Phase, data: dict = None) -> Card:
+        """
+        Creates a new card in the given phase, assigning a unique sequential card
+        number by locking the Pipe row with select_for_update to prevent race conditions.
+
+        The card appears at the top of the phase with order=Decimal("0.5").
+
+        :param user: The user creating the card.
+        :param pipe: The pipe to create the card in.
+        :param phase: The phase to place the new card in.
+        :param data: Optional dict of initial field values {str(field_id): value}.
+        :return: The created Card instance.
+        """
+
+        if data is None:
+            data = {}
+
+        with transaction.atomic():
+            # Lock the Pipe row to serialise card number assignment — prevents
+            # two concurrent creates from getting the same card_number.
+            locked_pipe = Pipe.objects.select_for_update(of=("self",)).get(pk=pipe.pk)
+            card_number = locked_pipe.next_card_number
+            locked_pipe.next_card_number = card_number + 1
+            locked_pipe.save(update_fields=["next_card_number"])
+
+            card = Card.objects.create(
+                pipe=locked_pipe,
+                current_phase=phase,
+                created_by=user,
+                card_number=card_number,
+                data=data,
+                order=Decimal("0.5"),
+            )
+            CardPhaseHistory.objects.create(
+                card=card,
+                user_id=user.pk,
+                user_name=user.first_name,
+                event_type="card_created",
+                metadata={"phase_id": phase.pk, "phase_name": phase.name},
+            )
+            card_created.send(CardHandler, card=card, user=user)
+
+        return card
+
+    @classmethod
+    def update_card(cls, user, card: Card, data: dict) -> Card:
+        """
+        Merges the provided field values into the card's data JSONField.
+        Records an audit trail entry with the changed field IDs.
+
+        :param user: The user performing the update.
+        :param card: The Card instance to update.
+        :param data: Dict of field values to merge {str(field_id): value}.
+        :return: The updated Card instance.
+        """
+
+        with transaction.atomic():
+            # Track which fields are changing for the audit trail
+            changed_field_ids = list(data.keys())
+
+            # Merge provided keys into the existing data
+            card.data = {**card.data, **data}
+            card.save(update_fields=["data", "updated_on"])
+
+            CardPhaseHistory.objects.create(
+                card=card,
+                user_id=user.pk,
+                user_name=user.first_name,
+                event_type="field_edited",
+                metadata={"changed_field_ids": changed_field_ids},
+            )
+            card_updated.send(
+                CardHandler, card=card, user=user, updated_fields=changed_field_ids
+            )
+
+        return card

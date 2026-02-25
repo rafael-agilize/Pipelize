@@ -16,3 +16,11 @@ class PhaseNotEmptyError(Exception):
 
 class PhaseNotFoundError(Exception):
     """Raised when a phase with the given ID does not exist."""
+
+
+class CardNotFoundError(Exception):
+    """Raised when a card with the given ID does not exist."""
+
+
+class CardAlreadyInPhaseError(Exception):
+    """Raised when trying to move a card to the phase it is already in."""

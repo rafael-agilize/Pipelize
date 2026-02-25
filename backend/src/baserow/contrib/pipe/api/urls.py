@@ -1,5 +1,11 @@
 from django.urls import path
 
+from baserow.contrib.pipe.api.cards.views import (
+    CardHistoryView,
+    CardListView,
+    CardMoveView,
+    CardView,
+)
 from baserow.contrib.pipe.api.phases.views import (
     PhaseListView,
     PhasesOrderView,
@@ -9,6 +15,7 @@ from baserow.contrib.pipe.api.phases.views import (
 app_name = "baserow.contrib.pipe.api"
 
 urlpatterns = [
+    # Phase endpoints
     path(
         "pipe/<int:pipe_id>/phases/",
         PhaseListView.as_view(),
@@ -23,5 +30,26 @@ urlpatterns = [
         "pipe/<int:pipe_id>/phases/order/",
         PhasesOrderView.as_view(),
         name="order",
+    ),
+    # Card endpoints
+    path(
+        "pipe/<int:pipe_id>/phases/<int:phase_id>/cards/",
+        CardListView.as_view(),
+        name="card_list",
+    ),
+    path(
+        "pipe/cards/<int:card_id>/",
+        CardView.as_view(),
+        name="card_item",
+    ),
+    path(
+        "pipe/cards/<int:card_id>/move/",
+        CardMoveView.as_view(),
+        name="card_move",
+    ),
+    path(
+        "pipe/cards/<int:card_id>/history/",
+        CardHistoryView.as_view(),
+        name="card_history",
     ),
 ]
