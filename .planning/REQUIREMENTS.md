@@ -9,13 +9,13 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### Pipe Foundation
 
-- [ ] **PIPE-01**: User can create a Pipe application within a workspace
-- [ ] **PIPE-02**: User can configure pipe settings (name, icon, description)
-- [ ] **PIPE-03**: User can delete and restore a pipe (trash/recycle bin)
-- [ ] **PIPE-04**: User can duplicate a pipe within the same workspace
+- [x] **PIPE-01**: User can create a Pipe application within a workspace
+- [x] **PIPE-02**: User can configure pipe settings (name, icon, description)
+- [x] **PIPE-03**: User can delete and restore a pipe (trash/recycle bin)
+- [x] **PIPE-04**: User can duplicate a pipe within the same workspace
 - [ ] **PIPE-05**: User can create, rename, reorder, and delete phases within a pipe
 - [ ] **PIPE-06**: User can configure phase-specific field visibility (show/hide fields per phase)
-- [ ] **PIPE-07**: User can view all pipes in a workspace with application sidebar integration
+- [x] **PIPE-07**: User can view all pipes in a workspace with application sidebar integration
 
 ### Card Lifecycle
 
@@ -128,11 +128,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PIPE-01 | Phase 1 | Pending |
-| PIPE-02 | Phase 1 | Pending |
-| PIPE-03 | Phase 1 | Pending |
-| PIPE-04 | Phase 1 | Pending |
-| PIPE-07 | Phase 1 | Pending |
+| PIPE-01 | Phase 1 | Complete |
+| PIPE-02 | Phase 1 | Complete |
+| PIPE-03 | Phase 1 | Complete |
+| PIPE-04 | Phase 1 | Complete |
+| PIPE-07 | Phase 1 | Complete |
 | FTYP-01 | Phase 1 | Pending |
 | FTYP-02 | Phase 1 | Pending |
 | FTYP-03 | Phase 1 | Pending |
