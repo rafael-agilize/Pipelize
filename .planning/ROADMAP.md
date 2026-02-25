@@ -83,11 +83,11 @@ Plans:
   2. When a user attempts to move a card with missing required fields, the API returns a validation error and the card does not move
   3. The user sees a clear, actionable error message identifying which specific fields must be filled
   4. An admin can configure conditional field visibility rules based on the card's current phase
-**Plans**: TBD
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 04-01: PhaseRule model with PolymorphicContentTypeMixin, phase_rule_type_registry, RequiredFieldRuleType, PhaseRuleHandler.validate_exit_rules() and validate_entry_rules()
-- [ ] 04-02: Wire PhaseRuleHandler into CardService.transition_card() (inside the existing select_for_update transaction), conditional field visibility config REST API
+- [ ] 04-01-PLAN.md — PhaseRule polymorphic model + phase_rule_type_registry + RequiredFieldRuleType + PhaseRuleHandler + Phase Rule CRUD REST API (Wave 1)
+- [ ] 04-02-PLAN.md — Wire PhaseRuleHandler into CardService.transition_card() with skip-phase enforcement, conditional field visibility PATCH endpoint + card detail filtering (Wave 2)
 
 ### Phase 5: Automations
 **Goal**: The automation engine fires when cards enter or leave phases and when SLA thresholds are breached — using first-class trigger nodes that cannot create infinite loops
