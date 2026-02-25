@@ -1,4 +1,8 @@
 import { PipeApplicationType } from '@baserow/modules/pipe/applicationTypes'
+import {
+  AssigneeSelectFieldType,
+  CurrencyFieldType,
+} from '@baserow/modules/pipe/fieldTypes'
 
 export default defineNuxtPlugin({
   name: 'pipe',
@@ -8,5 +12,7 @@ export default defineNuxtPlugin({
     const context = { app: nuxtApp }
 
     $registry.register('application', new PipeApplicationType(context))
+    $registry.register('field', new CurrencyFieldType(context))
+    $registry.register('field', new AssigneeSelectFieldType(context))
   },
 })

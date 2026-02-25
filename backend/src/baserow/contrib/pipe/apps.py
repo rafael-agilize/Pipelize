@@ -32,3 +32,10 @@ class PipeConfig(AppConfig):
         operation_type_registry.register(ReadPipeOperationType())
         operation_type_registry.register(UpdatePipeOperationType())
         operation_type_registry.register(DeletePipeOperationType())
+
+        from baserow.contrib.database.fields.registries import field_type_registry
+
+        from .fields.field_types import AssigneeSelectFieldType, CurrencyFieldType
+
+        field_type_registry.register(CurrencyFieldType())
+        field_type_registry.register(AssigneeSelectFieldType())
