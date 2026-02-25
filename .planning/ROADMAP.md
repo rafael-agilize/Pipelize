@@ -12,7 +12,7 @@ This milestone (v1.0 Core Workflow Engine) builds a Pipefy-style workflow engine
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Register the contrib/pipe app skeleton and four new field types into Baserow's existing registries
+- [x] **Phase 1: Foundation** - Register the contrib/pipe app skeleton and four new field types into Baserow's existing registries
 - [ ] **Phase 2: Core Models** - Build Pipe, Phase, Card, audit trail, permissions, and export/import
 - [ ] **Phase 3: SLA Governance** - Implement business-hours SLA calculation, Celery beat polling, and alert statuses
 - [ ] **Phase 4: Phase Rules** - Add required-field transition gates and the PhaseRule registry
@@ -35,9 +35,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 
 Plans:
-- [ ] 01-01-PLAN.md — Scaffold contrib/pipe app package and register PipeApplicationType (backend + frontend)
-- [ ] 01-02-PLAN.md — TDD: CurrencyFieldType + AssigneeSelectFieldType (DecimalField, workspace-scoped user picker)
-- [ ] 01-03-PLAN.md — TDD: CPFFieldType + CNPJFieldType + ConnectorFieldType (pure Python validation, cross-app linking)
+- [x] 01-01-PLAN.md — Scaffold contrib/pipe app package and register PipeApplicationType (backend + frontend)
+- [x] 01-02-PLAN.md — TDD: CurrencyFieldType + AssigneeSelectFieldType (DecimalField, workspace-scoped user picker)
+- [x] 01-03-PLAN.md — TDD: CPFFieldType + CNPJFieldType + ConnectorFieldType (pure Python validation, cross-app linking)
 
 ### Phase 2: Core Models
 **Goal**: Users can create, view, edit, move, and delete cards through phases — with a complete audit trail — and workspace exports include pipe data and permissions enforce pipe-scoped operations
@@ -146,7 +146,7 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
+| 1. Foundation | 3/3 | Complete | 2026-02-25 |
 | 2. Core Models | 0/4 | Not started | - |
 | 3. SLA Governance | 0/3 | Not started | - |
 | 4. Phase Rules | 0/2 | Not started | - |

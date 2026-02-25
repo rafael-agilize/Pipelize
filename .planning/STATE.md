@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 1 of 7 (Foundation)
-Plan: 2 of 3 in current phase
+Plan: 3 of 3 in current phase — PHASE COMPLETE
 Status: In progress
-Last activity: 2026-02-25 — Plan 01-02 complete (CurrencyFieldType and AssigneeSelectFieldType)
+Last activity: 2026-02-25 — Plan 01-03 complete (CPFFieldType, CNPJFieldType, ConnectorFieldType — all 5 pipe field types registered)
 
-Progress: [██░░░░░░░░] 10%
+Progress: [███░░░░░░░] 15%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 7.5 min
-- Total execution time: 15 min
+- Total plans completed: 3
+- Average duration: 6.7 min
+- Total execution time: 20 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 2 | 15 min | 7.5 min |
+| 01-foundation | 3 | 20 min | 6.7 min |
 
 **Recent Trend:**
-- Last 5 plans: 7.5 min avg
+- Last 5 plans: 6.7 min avg
 - Trend: —
 
 *Updated after each plan completion*
@@ -53,6 +53,10 @@ Recent decisions affecting current work:
 - [01-02]: Decimal(str(value)).quantize(Decimal("0.01")) is the ONLY safe currency conversion — never Decimal(float)
 - [01-02]: AssigneeSelectField uses IntegerField (not FK) for Phase 1; workspace scoped via instance.table.database.workspace
 - [01-02]: FTYP-04 assignment notifications deferred to Phase 2 (requires CARD-07 activity infrastructure)
+- [01-03]: Non-blocking CPF/CNPJ validation — strip formatting, store raw digits, never raise on invalid checksum (CONTEXT.md)
+- [01-03]: All-same-digit CPFs/CNPJs rejected via len(set(digits))==1 before checksum — pure Python, no external libs (Pitfall 2)
+- [01-03]: ConnectorField uses SET_NULL (not CASCADE) on both FKs — field survives target deletion (Pitfall 4)
+- [01-03]: ConnectorFieldType Phase 1 uses JSONField for linked IDs — full ManyToMany through-table deferred to Phase 2+
 
 ### Pending Todos
 
@@ -67,5 +71,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 01-02-PLAN.md — CurrencyFieldType and AssigneeSelectFieldType implemented, ready for 01-03 (CPF, CNPJ, Connector fields)
+Stopped at: Completed 01-03-PLAN.md — CPFFieldType, CNPJFieldType, ConnectorFieldType implemented. All 5 pipe field types registered. Phase 1 foundation complete.
 Resume file: None

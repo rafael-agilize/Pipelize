@@ -65,10 +65,10 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 ### New Field Types
 
 - [x] **FTYP-01**: Currency field with localized formatting (BRL, USD, EUR) and multi-currency support
-- [ ] **FTYP-02**: CPF field with Brazilian individual tax ID algorithmic validation
-- [ ] **FTYP-03**: CNPJ field with Brazilian company tax ID algorithmic validation
+- [x] **FTYP-02**: CPF field with Brazilian individual tax ID algorithmic validation
+- [x] **FTYP-03**: CNPJ field with Brazilian company tax ID algorithmic validation
 - [x] **FTYP-04**: Assignee select field linked to workspace members with assignment notifications
-- [ ] **FTYP-05**: Connector field linking pipe cards to Database table records or other Pipe cards
+- [x] **FTYP-05**: Connector field linking pipe cards to Database table records or other Pipe cards
 
 ### Pipe Kanban View
 
@@ -134,10 +134,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PIPE-04 | Phase 1 | Complete |
 | PIPE-07 | Phase 1 | Complete |
 | FTYP-01 | Phase 1 | Complete |
-| FTYP-02 | Phase 1 | Pending |
-| FTYP-03 | Phase 1 | Pending |
+| FTYP-02 | Phase 1 | Complete |
+| FTYP-03 | Phase 1 | Complete |
 | FTYP-04 | Phase 1 | Complete |
-| FTYP-05 | Phase 1 | Pending |
+| FTYP-05 | Phase 1 | Complete |
 | PIPE-05 | Phase 2 | Pending |
 | PIPE-06 | Phase 2 | Pending |
 | CARD-01 | Phase 2 | Pending |
