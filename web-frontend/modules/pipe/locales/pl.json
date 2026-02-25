@@ -1,0 +1,11 @@
+{
+  "applicationType": {
+    "pipe": "Pipe",
+    "pipeDefaultName": "Pipe"
+  },
+  "sidebar": {
+    "pipeSettings": "Settings",
+    "pipeDuplicate": "Duplicate",
+    "pipeDelete": "Delete"
+  }
+}

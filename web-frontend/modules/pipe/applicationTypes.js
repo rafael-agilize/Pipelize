@@ -1,5 +1,6 @@
 import { ApplicationType } from '@baserow/modules/core/applicationTypes'
 import SidebarComponentPipe from '@baserow/modules/pipe/components/sidebar/SidebarComponentPipe'
+import ApplicationContext from '@baserow/modules/pipe/components/application/ApplicationContext'
 
 export class PipeApplicationType extends ApplicationType {
   static getType() {
@@ -18,6 +19,10 @@ export class PipeApplicationType extends ApplicationType {
   getDefaultName() {
     const { $i18n: i18n } = this.app
     return i18n.t('applicationType.pipeDefaultName')
+  }
+
+  getApplicationContextComponent() {
+    return ApplicationContext
   }
 
   getSidebarComponent() {

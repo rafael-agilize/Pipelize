@@ -130,10 +130,10 @@ class CurrencyFieldType(FieldType):
 
     def get_serializer_field(self, instance, **kwargs):
         kwargs.setdefault("required", False)
+        kwargs.setdefault("allow_null", True)
         return serializers.DecimalField(
             max_digits=20,
             decimal_places=2,
-            allow_null=True,
             **kwargs,
         )
 
@@ -219,8 +219,8 @@ class AssigneeSelectFieldType(FieldType):
 
     def get_serializer_field(self, instance, **kwargs):
         kwargs.setdefault("required", False)
+        kwargs.setdefault("allow_null", True)
         return serializers.IntegerField(
-            allow_null=True,
             **kwargs,
         )
 
@@ -364,10 +364,10 @@ class CPFFieldType(FieldType):
 
     def get_serializer_field(self, instance, **kwargs):
         kwargs.setdefault("required", False)
+        kwargs.setdefault("allow_blank", True)
+        kwargs.setdefault("allow_null", True)
         return serializers.CharField(
             max_length=self.MAX_CPF_LENGTH,
-            allow_blank=True,
-            allow_null=True,
             **kwargs,
         )
 
@@ -433,10 +433,10 @@ class CNPJFieldType(FieldType):
 
     def get_serializer_field(self, instance, **kwargs):
         kwargs.setdefault("required", False)
+        kwargs.setdefault("allow_blank", True)
+        kwargs.setdefault("allow_null", True)
         return serializers.CharField(
             max_length=self.MAX_CNPJ_LENGTH,
-            allow_blank=True,
-            allow_null=True,
             **kwargs,
         )
 
@@ -505,10 +505,9 @@ class ConnectorFieldType(FieldType):
 
     def get_serializer_field(self, instance, **kwargs):
         kwargs.setdefault("required", False)
+        kwargs.setdefault("allow_null", True)
         return serializers.ListField(
             child=serializers.IntegerField(),
-            allow_null=True,
-            required=False,
             **kwargs,
         )
 
