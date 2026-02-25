@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.core.files.storage import Storage
 from django.db import transaction
 from django.db.transaction import Atomic
@@ -50,8 +52,11 @@ class PipeApplicationType(ApplicationType):
     ) -> PipeDict:
         """
         Exports the pipe application type to a serialized format that can later
-        be imported via the `import_serialized`.
+        be imported via the `import_serialized`. Includes phases, cards, card
+        comments, and card history.
         """
+
+        from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase
 
         serialized_pipe = super().export_serialized(
             pipe,
@@ -61,10 +66,64 @@ class PipeApplicationType(ApplicationType):
             progress_builder=progress_builder,
         )
 
-        return PipeDict(
+        serialized = PipeDict(
             description=pipe.description,
             **serialized_pipe,
         )
+
+        serialized["phases"] = [
+            {
+                "id": p.id,
+                "name": p.name,
+                "order": p.order,
+                "is_done_phase": p.is_done_phase,
+                "field_visibility": p.field_visibility,
+            }
+            for p in Phase.objects.filter(pipe=pipe).order_by("order")
+        ]
+
+        serialized["cards"] = [
+            {
+                "id": c.id,
+                "card_number": c.card_number,
+                "current_phase_id": c.current_phase_id,
+                "data": c.data,
+                "created_by_id": c.created_by_id,
+                "order": str(c.order),
+            }
+            for c in Card.objects.filter(pipe=pipe, trashed=False).order_by("card_number")
+        ]
+
+        serialized["next_card_number"] = pipe.next_card_number
+
+        serialized["card_comments"] = [
+            {
+                "id": cc.id,
+                "card_id": cc.card_id,
+                "user_id": cc.user_id,
+                "message": cc.message,
+                "parent_id": cc.parent_id,
+                "created_on": cc.created_on.isoformat(),
+            }
+            for cc in CardComment.objects.filter(
+                card__pipe=pipe, trashed=False
+            ).order_by("created_on")
+        ]
+
+        serialized["card_history"] = [
+            {
+                "id": h.id,
+                "card_id": h.card_id,
+                "user_id": h.user_id,
+                "user_name": h.user_name,
+                "event_type": h.event_type,
+                "timestamp": h.timestamp.isoformat(),
+                "metadata": h.metadata,
+            }
+            for h in CardPhaseHistory.objects.filter(card__pipe=pipe).order_by("timestamp")
+        ]
+
+        return serialized
 
     def import_serialized(
         self,
@@ -79,7 +138,10 @@ class PipeApplicationType(ApplicationType):
     ) -> Application:
         """
         Imports a pipe application exported by the `export_serialized` method.
+        Recreates all phases, cards, comments, and history with proper id_mapping.
         """
+
+        from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase
 
         application = super().import_serialized(
             workspace,
@@ -91,8 +153,79 @@ class PipeApplicationType(ApplicationType):
             progress_builder,
         )
 
+        pipe = application.specific
+
         if description := serialized_values.pop("description", ""):
-            application.description = description
-            application.save()
+            pipe.description = description
+
+        # Update next_card_number
+        pipe.next_card_number = serialized_values.get("next_card_number", 1)
+        pipe.save(update_fields=["description", "next_card_number"])
+
+        # Create phases with id_mapping
+        id_mapping.setdefault("pipe_phases", {})
+        for phase_data in serialized_values.get("phases", []):
+            old_id = phase_data["id"]
+            phase = Phase.objects.create(
+                pipe=pipe,
+                name=phase_data["name"],
+                order=phase_data["order"],
+                is_done_phase=phase_data.get("is_done_phase", False),
+                field_visibility=phase_data.get("field_visibility", {}),
+            )
+            id_mapping["pipe_phases"][old_id] = phase.id
+
+        # Create cards with id_mapping
+        id_mapping.setdefault("pipe_cards", {})
+        for card_data in serialized_values.get("cards", []):
+            old_id = card_data["id"]
+            new_phase_id = id_mapping["pipe_phases"].get(card_data["current_phase_id"])
+            if new_phase_id is None:
+                continue  # Skip cards with unmapped phases
+            card = Card.objects.create(
+                pipe=pipe,
+                current_phase_id=new_phase_id,
+                card_number=card_data["card_number"],
+                data=card_data["data"],
+                order=Decimal(card_data.get("order", "1.0")),
+            )
+            id_mapping["pipe_cards"][old_id] = card.id
+
+        # Create card comments with id_mapping
+        # Parent comments are imported first (ordered by created_on in export)
+        id_mapping.setdefault("pipe_comments", {})
+        for comment_data in serialized_values.get("card_comments", []):
+            new_card_id = id_mapping["pipe_cards"].get(comment_data["card_id"])
+            if not new_card_id:
+                continue
+            new_parent_id = None
+            if comment_data.get("parent_id"):
+                new_parent_id = id_mapping["pipe_comments"].get(comment_data["parent_id"])
+            comment = CardComment.objects.create(
+                card_id=new_card_id,
+                message=comment_data["message"],
+                parent_id=new_parent_id,
+            )
+            id_mapping["pipe_comments"][comment_data["id"]] = comment.id
+
+        # Create card history entries with phase ID remapping in metadata
+        for history_data in serialized_values.get("card_history", []):
+            new_card_id = id_mapping["pipe_cards"].get(history_data["card_id"])
+            if not new_card_id:
+                continue
+            # Remap phase IDs in metadata
+            metadata = history_data["metadata"].copy()
+            for key in ("phase_id", "from_phase_id", "to_phase_id"):
+                if key in metadata:
+                    metadata[key] = id_mapping["pipe_phases"].get(
+                        metadata[key], metadata[key]
+                    )
+            CardPhaseHistory.objects.create(
+                card_id=new_card_id,
+                user_id=history_data.get("user_id"),
+                user_name=history_data.get("user_name", ""),
+                event_type=history_data["event_type"],
+                metadata=metadata,
+            )
 
         return application

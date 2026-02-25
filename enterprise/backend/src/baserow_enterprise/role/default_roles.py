@@ -1,6 +1,29 @@
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
+from baserow.contrib.pipe.operations import (
+    CreateCardCommentOperationType,
+    CreateCardOperationType,
+    CreatePhaseOperationType,
+    CreatePipeOperationType,
+    DeleteCardOperationType,
+    DeletePhaseOperationType,
+    DeletePipeOperationType,
+    ListCardCommentsOperationType,
+    ListCardsOperationType,
+    ListPhasesOperationType,
+    ListPipesOperationType,
+    MoveCardOperationType,
+    ReadCardHistoryOperationType,
+    ReadCardOperationType,
+    ReadPhaseOperationType,
+    ReadPipeOperationType,
+    ReorderPhasesOperationType,
+    RestoreCardOperationType,
+    UpdateCardOperationType,
+    UpdatePhaseOperationType,
+    UpdatePipeOperationType,
+)
 from baserow.contrib.automation.nodes.operations import (
     CreateAutomationNodeOperationType,
     DeleteAutomationNodeOperationType,
@@ -383,6 +406,14 @@ default_roles[VIEWER_ROLE_UID].extend(
     + [
         ListenToAllRestrictedViewEventsOperationType,
         ListenToAllDatabaseTableEventsOperationType,
+        # Pipe: read-only access
+        ListPipesOperationType,
+        ReadPipeOperationType,
+        ListPhasesOperationType,
+        ReadPhaseOperationType,
+        ListCardsOperationType,
+        ReadCardOperationType,
+        ReadCardHistoryOperationType,
         ReadMCPEndpointOperationType,
         CreateMCPEndpointOperationType,
         UpdateMCPEndpointOperationType,
@@ -404,6 +435,9 @@ default_roles[COMMENTER_ROLE_UID].extend(
         RestoreRowCommentOperationType,
         UpdateRowCommentsOperationType,
         ReadDatabaseRowHistoryOperationType,
+        # Pipe: comment access (read + create/list comments)
+        ListCardCommentsOperationType,
+        CreateCardCommentOperationType,
     ]
 )
 default_roles[EDITOR_ROLE_UID].extend(
@@ -422,6 +456,17 @@ default_roles[EDITOR_ROLE_UID].extend(
         CreateViewRowOperationType,
         UpdateViewRowOperationType,
         DeleteViewRowOperationType,
+        # Pipe: editor mutations (all except delete phase)
+        CreatePipeOperationType,
+        UpdatePipeOperationType,
+        CreatePhaseOperationType,
+        UpdatePhaseOperationType,
+        ReorderPhasesOperationType,
+        CreateCardOperationType,
+        UpdateCardOperationType,
+        DeleteCardOperationType,
+        RestoreCardOperationType,
+        MoveCardOperationType,
     ]
 )
 default_roles[BUILDER_ROLE_UID].extend(
@@ -562,6 +607,9 @@ default_roles[BUILDER_ROLE_UID].extend(
         RestoreAutomationNodeOperationType,
         DuplicateAutomationNodeOperationType,
         SetFieldRuleOperationType,
+        # Pipe: builder gets full pipe management including phase deletion
+        DeletePipeOperationType,
+        DeletePhaseOperationType,
     ]
 )
 default_roles[ADMIN_ROLE_UID].extend(
