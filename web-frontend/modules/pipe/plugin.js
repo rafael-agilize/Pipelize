@@ -1,6 +1,9 @@
 import { PipeApplicationType } from '@baserow/modules/pipe/applicationTypes'
 import {
   AssigneeSelectFieldType,
+  CNPJFieldType,
+  CPFFieldType,
+  ConnectorFieldType,
   CurrencyFieldType,
 } from '@baserow/modules/pipe/fieldTypes'
 
@@ -14,5 +17,8 @@ export default defineNuxtPlugin({
     $registry.register('application', new PipeApplicationType(context))
     $registry.register('field', new CurrencyFieldType(context))
     $registry.register('field', new AssigneeSelectFieldType(context))
+    $registry.register('field', new CPFFieldType(context))
+    $registry.register('field', new CNPJFieldType(context))
+    $registry.register('field', new ConnectorFieldType(context))
   },
 })

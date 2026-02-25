@@ -35,7 +35,16 @@ class PipeConfig(AppConfig):
 
         from baserow.contrib.database.fields.registries import field_type_registry
 
-        from .fields.field_types import AssigneeSelectFieldType, CurrencyFieldType
+        from .fields.field_types import (
+            AssigneeSelectFieldType,
+            CNPJFieldType,
+            CPFFieldType,
+            ConnectorFieldType,
+            CurrencyFieldType,
+        )
 
         field_type_registry.register(CurrencyFieldType())
         field_type_registry.register(AssigneeSelectFieldType())
+        field_type_registry.register(CPFFieldType())
+        field_type_registry.register(CNPJFieldType())
+        field_type_registry.register(ConnectorFieldType())
