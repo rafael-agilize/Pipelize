@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-25T23:38:52.386Z"
+last_updated: "2026-02-25T23:57:00.000Z"
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 14
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -23,25 +23,25 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 2 of 7 (Core Models)
-Plan: 2 of 3 in current phase — Plan 02-02 complete
+Plan: 3 of 3 in current phase — Plan 02-03 complete (Phase 2 complete)
 Status: In progress
-Last activity: 2026-02-25 — Plan 02-02 complete (Card model, CardPhaseHistory audit trail, CardHandler, CardService, REST API, WebSocket signals)
+Last activity: 2026-02-25 — Plan 02-03 complete (CardComment model, trash integration, filter/sort, comment API, WebSocket signals)
 
-Progress: [█████░░░░░] 25%
+Progress: [██████░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 6.0 min
-- Total execution time: 24 min
+- Total plans completed: 5
+- Average duration: 7.2 min
+- Total execution time: 36 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 20 min | 6.7 min |
-| 02-core-models | 2 | 9 min | 4.5 min |
+| 02-core-models | 3 | 21 min | 7.0 min |
 
 **Recent Trend:**
 - Last 5 plans: 5.4 min avg
@@ -77,6 +77,9 @@ Recent decisions affecting current work:
 - [Phase 02-core-models]: on_delete=PROTECT on current_phase FK provides DB-level safety net against phase deletion with cards
 - [Phase 02-core-models]: CardPhaseHistory delete() requires _cascade kwarg — allows Django CASCADE while blocking direct deletion
 - [Phase 02-core-models]: Migration 0003 written manually — test settings patch os.getenv blocking BASEROW_OSS_ONLY env var needed for makemigrations
+- [02-03]: AdHocFilters not used for card filtering — requires GeneratedTableModel columns; Django JSONField lookups (data__field_<id>) map from filter__field_<id> query params
+- [02-03]: One-level threading enforced at handler level (NestedReplyNotAllowedError) not DB level — clear error messages over complex check constraints
+- [02-03]: CardTrashableItemType.restore() creates audit trail entry before sending card_restored signal — audit always consistent even if signal fails
 
 ### Pending Todos
 
@@ -91,5 +94,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 02-02-PLAN.md — Card model, CardPhaseHistory audit trail, CardHandler, CardService, Card REST API, WebSocket signals implemented.
+Stopped at: Completed 02-03-PLAN.md — CardComment model with threading, trash integration (CardTrashableItemType), card filter/sort via JSONField lookups, comment API, WebSocket signals for delete/restore/comment events.
 Resume file: None

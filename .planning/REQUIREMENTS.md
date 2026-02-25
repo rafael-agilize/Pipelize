@@ -23,11 +23,11 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 - [x] **CARD-02**: User can view card detail with all field values and phase indicator
 - [x] **CARD-03**: User can edit card field values
 - [x] **CARD-04**: User can move a card to a different phase (drag-and-drop or manual)
-- [ ] **CARD-05**: User can delete a card (soft delete with trash)
+- [x] **CARD-05**: User can delete a card (soft delete with trash)
 - [x] **CARD-06**: Cards display a per-pipe sequential number (#1, #2, #3...)
 - [x] **CARD-07**: User can view immutable card audit trail (phase transitions, field changes, assignments)
-- [ ] **CARD-08**: User can add threaded comments on a card
-- [ ] **CARD-09**: User can filter and sort cards within a phase
+- [x] **CARD-08**: User can add threaded comments on a card
+- [x] **CARD-09**: User can filter and sort cards within a phase
 
 ### Phase Rules
 
@@ -144,11 +144,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CARD-02 | Phase 2 | Complete |
 | CARD-03 | Phase 2 | Complete |
 | CARD-04 | Phase 2 | Complete |
-| CARD-05 | Phase 2 | Pending |
+| CARD-05 | Phase 2 | Complete |
 | CARD-06 | Phase 2 | Complete |
 | CARD-07 | Phase 2 | Complete |
-| CARD-08 | Phase 2 | Pending |
-| CARD-09 | Phase 2 | Pending |
+| CARD-08 | Phase 2 | Complete |
+| CARD-09 | Phase 2 | Complete |
 | SLA-01 | Phase 3 | Pending |
 | SLA-02 | Phase 3 | Pending |
 | SLA-03 | Phase 3 | Pending |
