@@ -7,6 +7,7 @@ from baserow.core.mixins import (
     CreatedAndUpdatedOnMixin,
     HierarchicalModelMixin,
     OrderableMixin,
+    TrashableModelMixin,
 )
 from baserow.core.models import Application
 
@@ -114,3 +115,38 @@ class CardPhaseHistory(models.Model):
                 "CardPhaseHistory is append-only. Updates are not allowed."
             )
         super().save(*args, **kwargs)
+
+
+class CardComment(
+    CreatedAndUpdatedOnMixin, HierarchicalModelMixin, TrashableModelMixin, models.Model
+):
+    """
+    A comment on a card, with optional one-level threading support.
+    Top-level comments have parent=None; replies point to a top-level comment.
+    Message is a JSONField for rich text compatibility with RowComment format.
+    """
+
+    card = models.ForeignKey(
+        "pipe.Card", on_delete=models.CASCADE, related_name="comments"
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    message = models.JSONField(default=dict)  # Rich text, same format as RowComment
+    parent = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="replies",
+    )
+
+    class Meta:
+        ordering = ("created_on",)
+        indexes = [models.Index(fields=["card", "created_on"])]
+
+    def get_parent(self):
+        return self.card

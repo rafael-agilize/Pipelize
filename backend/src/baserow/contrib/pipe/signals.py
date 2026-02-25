@@ -22,3 +22,12 @@ card_updated = Signal()
 
 # sender: CardService, card, user, from_phase, to_phase
 card_phase_changed = Signal()
+
+# sender: CardHandler, card, user
+card_deleted = Signal()
+
+# sender: CardTrashableItemType, card
+card_restored = Signal()
+
+# sender: CardCommentHandler, comment, card, user
+comment_created = Signal()

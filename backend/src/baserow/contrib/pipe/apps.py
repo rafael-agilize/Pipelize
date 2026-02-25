@@ -55,3 +55,9 @@ class PipeConfig(AppConfig):
         page_registry.register(PipePageType())
 
         from .ws import signals as pipe_ws_signals  # noqa: F401
+
+        from baserow.core.trash.registries import trash_item_type_registry
+
+        from .trash_types import CardTrashableItemType
+
+        trash_item_type_registry.register(CardTrashableItemType())
