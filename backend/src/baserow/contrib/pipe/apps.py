@@ -16,15 +16,37 @@ class PipeConfig(AppConfig):
 
         application_type_registry.register(PipeApplicationType())
 
-        from baserow.contrib.pipe.object_scopes import PipeObjectScopeType
+        from baserow.contrib.pipe.object_scopes import (
+            CardObjectScopeType,
+            PhaseObjectScopeType,
+            PipeObjectScopeType,
+        )
 
         object_scope_type_registry.register(PipeObjectScopeType())
+        object_scope_type_registry.register(PhaseObjectScopeType())
+        object_scope_type_registry.register(CardObjectScopeType())
 
         from baserow.contrib.pipe.operations import (
+            CreateCardCommentOperationType,
+            CreateCardOperationType,
+            CreatePhaseOperationType,
             CreatePipeOperationType,
+            DeleteCardOperationType,
+            DeletePhaseOperationType,
             DeletePipeOperationType,
+            ListCardCommentsOperationType,
+            ListCardsOperationType,
+            ListPhasesOperationType,
             ListPipesOperationType,
+            MoveCardOperationType,
+            ReadCardHistoryOperationType,
+            ReadCardOperationType,
+            ReadPhaseOperationType,
             ReadPipeOperationType,
+            ReorderPhasesOperationType,
+            RestoreCardOperationType,
+            UpdateCardOperationType,
+            UpdatePhaseOperationType,
             UpdatePipeOperationType,
         )
 
@@ -33,6 +55,24 @@ class PipeConfig(AppConfig):
         operation_type_registry.register(ReadPipeOperationType())
         operation_type_registry.register(UpdatePipeOperationType())
         operation_type_registry.register(DeletePipeOperationType())
+
+        operation_type_registry.register(ListPhasesOperationType())
+        operation_type_registry.register(CreatePhaseOperationType())
+        operation_type_registry.register(ReadPhaseOperationType())
+        operation_type_registry.register(UpdatePhaseOperationType())
+        operation_type_registry.register(DeletePhaseOperationType())
+        operation_type_registry.register(ReorderPhasesOperationType())
+
+        operation_type_registry.register(ListCardsOperationType())
+        operation_type_registry.register(CreateCardOperationType())
+        operation_type_registry.register(ReadCardOperationType())
+        operation_type_registry.register(UpdateCardOperationType())
+        operation_type_registry.register(DeleteCardOperationType())
+        operation_type_registry.register(RestoreCardOperationType())
+        operation_type_registry.register(MoveCardOperationType())
+        operation_type_registry.register(CreateCardCommentOperationType())
+        operation_type_registry.register(ListCardCommentsOperationType())
+        operation_type_registry.register(ReadCardHistoryOperationType())
 
         from baserow.contrib.database.fields.registries import field_type_registry
 
