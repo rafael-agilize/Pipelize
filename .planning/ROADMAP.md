@@ -13,7 +13,7 @@ This milestone (v1.0 Core Workflow Engine) builds a Pipefy-style workflow engine
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Register the contrib/pipe app skeleton and four new field types into Baserow's existing registries
-- [ ] **Phase 2: Core Models** - Build Pipe, Phase, Card, audit trail, permissions, and export/import
+- [x] **Phase 2: Core Models** - Build Pipe, Phase, Card, audit trail, permissions, and export/import (completed 2026-02-25)
 - [ ] **Phase 3: SLA Governance** - Implement business-hours SLA calculation, Celery beat polling, and alert statuses
 - [ ] **Phase 4: Phase Rules** - Add required-field transition gates and the PhaseRule registry
 - [ ] **Phase 5: Automations** - Wire phase transition and SLA alert events to the existing automation engine
@@ -147,7 +147,7 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
-| 2. Core Models | 3/4 | In Progress|  |
+| 2. Core Models | 4/4 | Complete   | 2026-02-25 |
 | 3. SLA Governance | 0/3 | Not started | - |
 | 4. Phase Rules | 0/2 | Not started | - |
 | 5. Automations | 0/2 | Not started | - |

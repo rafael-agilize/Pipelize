@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-25T23:57:00.000Z"
+last_updated: "2026-02-25T23:54:40.115Z"
 progress:
   total_phases: 5
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 14
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
@@ -23,28 +23,28 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 2 of 7 (Core Models)
-Plan: 3 of 3 in current phase — Plan 02-03 complete (Phase 2 complete)
+Plan: 4 of 4 in current phase — Plan 02-04 complete (Phase 2 complete)
 Status: In progress
-Last activity: 2026-02-25 — Plan 02-03 complete (CardComment model, trash integration, filter/sort, comment API, WebSocket signals)
+Last activity: 2026-02-25 — Plan 02-04 complete (RBAC permission scopes, operation types, export/import serialization, enterprise default roles, permission checks in API views)
 
 Progress: [██████░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: 7.2 min
-- Total execution time: 36 min
+- Total plans completed: 6
+- Average duration: 7.0 min
+- Total execution time: 42 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 20 min | 6.7 min |
-| 02-core-models | 3 | 21 min | 7.0 min |
+| 02-core-models | 4 | 27 min | 6.8 min |
 
 **Recent Trend:**
-- Last 5 plans: 5.4 min avg
+- Last 5 plans: 5.8 min avg
 - Trend: stable
 
 *Updated after each plan completion*
@@ -80,6 +80,8 @@ Recent decisions affecting current work:
 - [02-03]: AdHocFilters not used for card filtering — requires GeneratedTableModel columns; Django JSONField lookups (data__field_<id>) map from filter__field_<id> query params
 - [02-03]: One-level threading enforced at handler level (NestedReplyNotAllowedError) not DB level — clear error messages over complex check constraints
 - [02-03]: CardTrashableItemType.restore() creates audit trail entry before sending card_restored signal — audit always consistent even if signal fails
+- [Phase 02-04]: context_scope_name for phase list/create/reorder ops is 'pipe'; read/update/delete phase ops use 'pipe_phase'
+- [Phase 02-04]: Permission checks go in views (not handlers) per Baserow convention; get_phase/get_card updated to select_related pipe__workspace
 
 ### Pending Todos
 
@@ -94,5 +96,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 02-03-PLAN.md — CardComment model with threading, trash integration (CardTrashableItemType), card filter/sort via JSONField lookups, comment API, WebSocket signals for delete/restore/comment events.
+Stopped at: Completed 02-04-PLAN.md — RBAC permission scope hierarchy (Phase, Card ObjectScopeTypes), all phase/card operation types, export/import serialization for pipe data, enterprise default roles, and permission checks in all Phase and Card API views.
 Resume file: None
