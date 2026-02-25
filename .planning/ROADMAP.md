@@ -49,13 +49,13 @@ Plans:
   3. A user can move a card to a different phase (without rule enforcement yet) and the move is recorded in the immutable audit trail
   4. A user can soft-delete a card and restore it from trash; the audit trail entry for the deletion is preserved
   5. A user can add threaded comments on a card, and filter or sort cards within a phase
-**Plans**: TBD
+**Plans**: 4 plans in 3 waves
 
 Plans:
-- [ ] 02-01: Pipe and Phase models — Phase with OrderableMixin, phase-specific field visibility config, PhaseHandler CRUD, REST API, WebSocket signals
-- [ ] 02-02: Card model — JSONField data storage, sequential card numbering, CardHandler CRUD, CardService.create_card() and transition_card() with select_for_update, Card REST API
-- [ ] 02-03: CardPhaseHistory immutable audit model, card comments model, card filter/sort API, soft delete with trash integration
-- [ ] 02-04: PipeObjectScopeType + PhaseObjectScopeType + CardObjectScopeType, operation types, enterprise default_roles.py entries, PipeApplicationType.export_serialized and import_serialized
+- [ ] 02-01-PLAN.md — Phase model (OrderableMixin), PhaseHandler CRUD, Phase REST API, WebSocket signals, default phases (Wave 1)
+- [ ] 02-02-PLAN.md — Card + CardPhaseHistory models, CardHandler CRUD with sequential numbering, CardService.transition_card() with select_for_update, Card REST API (Wave 2)
+- [ ] 02-03-PLAN.md — CardComment model, card comments API, card filter/sort, soft-delete with trash integration (Wave 3)
+- [ ] 02-04-PLAN.md — PhaseObjectScopeType + CardObjectScopeType, operation types, enterprise default_roles.py, export/import serialization (Wave 3)
 
 ### Phase 3: SLA Governance
 **Goal**: The system automatically tracks whether cards are within their time limits and marks them late or expired — using business-hours-only calculation that correctly handles weekends, Brazilian public holidays, and DST transitions
