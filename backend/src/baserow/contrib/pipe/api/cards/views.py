@@ -14,8 +14,20 @@ from baserow.contrib.pipe.exceptions import (
     PhaseNotFoundError,
 )
 from baserow.contrib.pipe.handler import CardCommentHandler, CardHandler, PhaseHandler
-from baserow.contrib.pipe.models import CardComment, Pipe
+from baserow.contrib.pipe.models import CardComment, Phase, Pipe
+from baserow.contrib.pipe.operations import (
+    CreateCardCommentOperationType,
+    CreateCardOperationType,
+    DeleteCardOperationType,
+    ListCardCommentsOperationType,
+    ListCardsOperationType,
+    MoveCardOperationType,
+    ReadCardHistoryOperationType,
+    ReadCardOperationType,
+    UpdateCardOperationType,
+)
 from baserow.contrib.pipe.service import CardService
+from baserow.core.handler import CoreHandler
 
 from .errors import (
     ERROR_CARD_ALREADY_IN_PHASE,
@@ -75,18 +87,21 @@ class CardListView(APIView):
             )
 
         try:
-            phase = PhaseHandler.get_phase(phase_id)
-        except PhaseNotFoundError:
+            phase = Phase.objects.select_related("pipe", "pipe__workspace").get(
+                pk=phase_id, pipe_id=pipe_id
+            )
+        except Phase.DoesNotExist:
             return Response(
                 {"error": "ERROR_PHASE_NOT_FOUND", "detail": "The phase does not exist."},
                 status=404,
             )
 
-        if phase.pipe_id != pipe.pk:
-            return Response(
-                {"error": "ERROR_PHASE_NOT_FOUND", "detail": "The phase does not belong to this pipe."},
-                status=404,
-            )
+        CoreHandler().check_permissions(
+            request.user,
+            ListCardsOperationType.type,
+            workspace=phase.pipe.workspace,
+            context=phase,
+        )
 
         from baserow.contrib.pipe.models import Card
 
@@ -160,18 +175,21 @@ class CardListView(APIView):
             )
 
         try:
-            phase = PhaseHandler.get_phase(phase_id)
-        except PhaseNotFoundError:
+            phase = Phase.objects.select_related("pipe", "pipe__workspace").get(
+                pk=phase_id, pipe_id=pipe_id
+            )
+        except Phase.DoesNotExist:
             return Response(
                 {"error": "ERROR_PHASE_NOT_FOUND", "detail": "The phase does not exist."},
                 status=404,
             )
 
-        if phase.pipe_id != pipe.pk:
-            return Response(
-                {"error": "ERROR_PHASE_NOT_FOUND", "detail": "The phase does not belong to this pipe."},
-                status=404,
-            )
+        CoreHandler().check_permissions(
+            request.user,
+            CreateCardOperationType.type,
+            workspace=phase.pipe.workspace,
+            context=phase,
+        )
 
         card = CardHandler.create_card(
             user=request.user,
@@ -211,6 +229,12 @@ class CardView(APIView):
         """Retrieve a single card by ID."""
 
         card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            ReadCardOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
         serializer = CardSerializer(card)
         return Response(serializer.data)
 
@@ -243,6 +267,12 @@ class CardView(APIView):
         """Update a card's field data (partial merge)."""
 
         card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            UpdateCardOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
         card = CardHandler.update_card(user=request.user, card=card, data=data["data"])
         serializer = CardSerializer(card)
         return Response(serializer.data)
@@ -274,6 +304,12 @@ class CardView(APIView):
         """Soft-delete a card using the trash system."""
 
         card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            DeleteCardOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
         CardHandler.delete_card(user=request.user, card=card)
         return Response(status=204)
 
@@ -326,6 +362,14 @@ class CardMoveView(APIView):
                 status=404,
             )
 
+        card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            MoveCardOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
+
         card = CardService.transition_card(
             user=request.user, card_id=card_id, to_phase=to_phase
         )
@@ -364,6 +408,12 @@ class CardHistoryView(APIView):
         """Retrieve audit trail for a single card."""
 
         card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            ReadCardHistoryOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
         history = card.history.all()
         serializer = CardPhaseHistorySerializer(history, many=True)
         return Response(serializer.data)
@@ -400,6 +450,12 @@ class CardCommentListView(APIView):
         """List top-level comments for a card with replies."""
 
         card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            ListCardCommentsOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
         comments = CardCommentHandler.list_comments(card=card)
         serializer = CardCommentSerializer(comments, many=True)
         return Response(serializer.data)
@@ -439,6 +495,12 @@ class CardCommentListView(APIView):
         """Create a comment (or reply) on a card."""
 
         card = CardHandler.get_card(card_id)
+        CoreHandler().check_permissions(
+            request.user,
+            CreateCardCommentOperationType.type,
+            workspace=card.pipe.workspace,
+            context=card,
+        )
         parent = None
         parent_id = data.get("parent_id")
         if parent_id:

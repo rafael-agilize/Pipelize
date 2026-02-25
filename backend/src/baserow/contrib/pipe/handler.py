@@ -38,7 +38,7 @@ class PhaseHandler:
         """
 
         try:
-            return Phase.objects.select_related("pipe").get(pk=phase_id)
+            return Phase.objects.select_related("pipe", "pipe__workspace").get(pk=phase_id)
         except Phase.DoesNotExist:
             raise PhaseNotFoundError(
                 f"Phase with id {phase_id} does not exist."
@@ -218,9 +218,9 @@ class CardHandler:
         """
 
         try:
-            return Card.objects.select_related("pipe", "current_phase").get(
-                pk=card_id, trashed=False
-            )
+            return Card.objects.select_related(
+                "pipe", "pipe__workspace", "current_phase"
+            ).get(pk=card_id, trashed=False)
         except Card.DoesNotExist:
             raise CardNotFoundError(f"Card with id {card_id} does not exist.")
 

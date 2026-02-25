@@ -10,6 +10,15 @@ from baserow.api.schemas import get_error_schema
 from baserow.contrib.pipe.exceptions import PhaseNotEmptyError, PhaseNotFoundError
 from baserow.contrib.pipe.handler import PhaseHandler
 from baserow.contrib.pipe.models import Pipe
+from baserow.contrib.pipe.operations import (
+    CreatePhaseOperationType,
+    DeletePhaseOperationType,
+    ListPhasesOperationType,
+    ReadPhaseOperationType,
+    ReorderPhasesOperationType,
+    UpdatePhaseOperationType,
+)
+from baserow.core.handler import CoreHandler
 
 from .errors import ERROR_PHASE_NOT_EMPTY, ERROR_PHASE_NOT_FOUND
 from .serializers import (
@@ -49,12 +58,19 @@ class PhaseListView(APIView):
         """List all phases for the given pipe."""
 
         try:
-            pipe = Pipe.objects.get(pk=pipe_id)
+            pipe = Pipe.objects.select_related("workspace").get(pk=pipe_id)
         except Pipe.DoesNotExist:
             return Response(
                 {"error": "ERROR_PIPE_DOES_NOT_EXIST", "detail": "The pipe does not exist."},
                 status=404,
             )
+
+        CoreHandler().check_permissions(
+            request.user,
+            ListPhasesOperationType.type,
+            workspace=pipe.workspace,
+            context=pipe,
+        )
 
         phases = pipe.phases.all()
         serializer = PhaseSerializer(phases, many=True)
@@ -85,12 +101,19 @@ class PhaseListView(APIView):
         """Create a new phase in the given pipe."""
 
         try:
-            pipe = Pipe.objects.get(pk=pipe_id)
+            pipe = Pipe.objects.select_related("workspace").get(pk=pipe_id)
         except Pipe.DoesNotExist:
             return Response(
                 {"error": "ERROR_PIPE_DOES_NOT_EXIST", "detail": "The pipe does not exist."},
                 status=404,
             )
+
+        CoreHandler().check_permissions(
+            request.user,
+            CreatePhaseOperationType.type,
+            workspace=pipe.workspace,
+            context=pipe,
+        )
 
         phase = PhaseHandler.create_phase(user=request.user, pipe=pipe, name=data["name"])
         serializer = PhaseSerializer(phase)
@@ -125,6 +148,12 @@ class PhaseView(APIView):
         """Retrieve a single phase by ID."""
 
         phase = PhaseHandler.get_phase(phase_id)
+        CoreHandler().check_permissions(
+            request.user,
+            ReadPhaseOperationType.type,
+            workspace=phase.pipe.workspace,
+            context=phase,
+        )
         serializer = PhaseSerializer(phase)
         return Response(serializer.data)
 
@@ -157,6 +186,12 @@ class PhaseView(APIView):
         """Update a single phase by ID."""
 
         phase = PhaseHandler.get_phase(phase_id)
+        CoreHandler().check_permissions(
+            request.user,
+            UpdatePhaseOperationType.type,
+            workspace=phase.pipe.workspace,
+            context=phase,
+        )
         phase = PhaseHandler.update_phase(
             user=request.user,
             phase=phase,
@@ -199,6 +234,12 @@ class PhaseView(APIView):
         """Delete a single phase by ID."""
 
         phase = PhaseHandler.get_phase(phase_id)
+        CoreHandler().check_permissions(
+            request.user,
+            DeletePhaseOperationType.type,
+            workspace=phase.pipe.workspace,
+            context=phase,
+        )
         PhaseHandler.delete_phase(user=request.user, phase=phase)
         return Response(status=HTTP_204_NO_CONTENT)
 
@@ -235,12 +276,19 @@ class PhasesOrderView(APIView):
         """Reorder phases in the given pipe."""
 
         try:
-            pipe = Pipe.objects.get(pk=pipe_id)
+            pipe = Pipe.objects.select_related("workspace").get(pk=pipe_id)
         except Pipe.DoesNotExist:
             return Response(
                 {"error": "ERROR_PIPE_DOES_NOT_EXIST", "detail": "The pipe does not exist."},
                 status=404,
             )
+
+        CoreHandler().check_permissions(
+            request.user,
+            ReorderPhasesOperationType.type,
+            workspace=pipe.workspace,
+            context=pipe,
+        )
 
         new_order = PhaseHandler.reorder_phases(
             user=request.user, pipe=pipe, new_order=data["phase_ids"]
