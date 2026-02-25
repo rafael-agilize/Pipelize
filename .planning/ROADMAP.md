@@ -35,9 +35,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: TBD
 
 Plans:
-- [ ] 01-01: Scaffold contrib/pipe app — AppConfig, INSTALLED_APPS entry, PipeApplicationType skeleton in application_type_registry, initial migrations with pinned dependency heads
-- [ ] 01-02: Implement CurrencyFieldType (django-money) and AssigneeSelectFieldType — register into field_type_registry, implement full FieldType interface, write test suite
-- [ ] 01-03: Implement CPFFieldType, CNPJFieldType, and ConnectorFieldType — register into field_type_registry, validate-docbr integration, write test suite
+- [ ] 01-01-PLAN.md — Scaffold contrib/pipe app package and register PipeApplicationType (backend + frontend)
+- [ ] 01-02-PLAN.md — TDD: CurrencyFieldType + AssigneeSelectFieldType (DecimalField, workspace-scoped user picker)
+- [ ] 01-03-PLAN.md — TDD: CPFFieldType + CNPJFieldType + ConnectorFieldType (pure Python validation, cross-app linking)
 
 ### Phase 2: Core Models
 **Goal**: Users can create, view, edit, move, and delete cards through phases — with a complete audit trail — and workspace exports include pipe data and permissions enforce pipe-scoped operations
