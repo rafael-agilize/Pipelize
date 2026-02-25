@@ -1,3 +1,16 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-02-25T23:38:52.386Z"
+progress:
+  total_phases: 5
+  completed_phases: 1
+  total_plans: 14
+  completed_plans: 5
+---
+
 # Project State
 
 ## Project Reference
@@ -10,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 2 of 7 (Core Models)
-Plan: 1 of 3 in current phase — Plan 02-01 complete
+Plan: 2 of 3 in current phase — Plan 02-02 complete
 Status: In progress
-Last activity: 2026-02-25 — Plan 02-01 complete (Phase model, PhaseHandler, REST API, WebSocket signals)
+Last activity: 2026-02-25 — Plan 02-02 complete (Card model, CardPhaseHistory audit trail, CardHandler, CardService, REST API, WebSocket signals)
 
-Progress: [████░░░░░░] 20%
+Progress: [█████░░░░░] 25%
 
 ## Performance Metrics
 
@@ -28,11 +41,11 @@ Progress: [████░░░░░░] 20%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 20 min | 6.7 min |
-| 02-core-models | 1 | 4 min | 4 min |
+| 02-core-models | 2 | 9 min | 4.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 6.0 min avg
-- Trend: improving
+- Last 5 plans: 5.4 min avg
+- Trend: stable
 
 *Updated after each plan completion*
 
@@ -61,6 +74,9 @@ Recent decisions affecting current work:
 - [02-01]: unique_together on (pipe, order) omitted — OrderableMixin.order_objects() bulk update causes IntegrityError with uniqueness constraint during reordering
 - [02-01]: PipePageType uses pipe_id as WebSocket group key — all phase and card events for a pipe broadcast to same group
 - [02-01]: delete_phase guards Card import with try/except ImportError for pre-02-02 compatibility
+- [Phase 02-core-models]: on_delete=PROTECT on current_phase FK provides DB-level safety net against phase deletion with cards
+- [Phase 02-core-models]: CardPhaseHistory delete() requires _cascade kwarg — allows Django CASCADE while blocking direct deletion
+- [Phase 02-core-models]: Migration 0003 written manually — test settings patch os.getenv blocking BASEROW_OSS_ONLY env var needed for makemigrations
 
 ### Pending Todos
 
@@ -75,5 +91,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-25
-Stopped at: Completed 02-01-PLAN.md — Phase model, PhaseHandler, REST API, WebSocket signals implemented. Default phase creation hooked into PipeApplicationType.init_application().
+Stopped at: Completed 02-02-PLAN.md — Card model, CardPhaseHistory audit trail, CardHandler, CardService, Card REST API, WebSocket signals implemented.
 Resume file: None
