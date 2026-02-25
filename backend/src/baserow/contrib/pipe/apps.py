@@ -10,6 +10,7 @@ class PipeConfig(AppConfig):
             object_scope_type_registry,
             operation_type_registry,
         )
+        from baserow.ws.registries import page_registry
 
         from .application_types import PipeApplicationType
 
@@ -48,3 +49,9 @@ class PipeConfig(AppConfig):
         field_type_registry.register(CPFFieldType())
         field_type_registry.register(CNPJFieldType())
         field_type_registry.register(ConnectorFieldType())
+
+        from .ws.pages import PipePageType
+
+        page_registry.register(PipePageType())
+
+        from .ws import signals as pipe_ws_signals  # noqa: F401

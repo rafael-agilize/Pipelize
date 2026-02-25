@@ -17,6 +17,19 @@ class PipeApplicationType(ApplicationType):
     serializer_field_names = ["name", "description"]
     allowed_fields = ["description"]
 
+    def init_application(self, user, application: Pipe) -> None:
+        """
+        Called after a new pipe application is created. Creates the three default
+        phases: To Do, In Progress, Done.
+
+        :param user: The user that created the pipe.
+        :param application: The newly created Pipe instance.
+        """
+
+        from baserow.contrib.pipe.handler import PhaseHandler
+
+        PhaseHandler.create_default_phases(user=user, pipe=application)
+
     def get_api_urls(self):
         from .api import urls as api_urls
 
