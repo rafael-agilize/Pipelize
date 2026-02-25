@@ -67,12 +67,12 @@ Plans:
   3. A card that exceeds its phase time limit is automatically marked "late" by the system; a card that exceeds the pipe time limit is marked "expired"
   4. SLA deadlines computed across weekend boundaries and DST transitions (America/Sao_Paulo) are correct to the minute
   5. Cards display yellow visual indicators when late and red indicators when expired, visible in card detail
-**Plans**: TBD
+**Plans**: 3 plans in 3 waves
 
 Plans:
-- [ ] 03-01: WorkCalendar model and BusinessHoursCalculator service — zoneinfo DST-safe arithmetic, holidays library BR integration, full unit test suite with DST edge cases
-- [ ] 03-02: SLAPolicy model, SLAHandler — deadline initialization in CardService.create_card(), reset in CardService.transition_card(), SLA status on Card model
-- [ ] 03-03: sla_check_celery_task with celery_singleton, optimistic UPDATE ... WHERE pattern, dedicated pipe_sla queue, SLA status REST API fields and visual indicator data
+- [ ] 03-01-PLAN.md — TDD: WorkCalendar model + BusinessHoursCalculator service (holidays==0.91 BR integration, zoneinfo DST-safe arithmetic, 16+ edge case tests) (Wave 1)
+- [ ] 03-02-PLAN.md — TDD: SLAPolicy model + CardSLAMixin + SLAHandler (deadline init on card creation, reset on phase transition, freeze at terminal, bulk sweep) (Wave 2)
+- [ ] 03-03-PLAN.md — sla_check_task Celery singleton on pipe_sla queue, SLA settings REST API (WorkCalendar + SLAPolicy CRUD), card detail SLA status fields + indicator colors (Wave 3)
 
 ### Phase 4: Phase Rules
 **Goal**: Cards cannot move to the next phase if required fields are empty — the system blocks the transition at the API level and shows clear validation errors to the user
