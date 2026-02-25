@@ -8,3 +8,11 @@ in subsequent plans.
 
 class PipeDoesNotExist(Exception):
     """Raised when a Pipe application cannot be found."""
+
+
+class PhaseNotEmptyError(Exception):
+    """Raised when trying to delete a phase that still contains cards."""
+
+
+class PhaseNotFoundError(Exception):
+    """Raised when a phase with the given ID does not exist."""
