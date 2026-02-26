@@ -1,0 +1,173 @@
+"""
+SLA deadline lifecycle management for Pipe cards.
+
+Manages:
+- initialize_deadlines: called on card creation
+- reset_phase_deadline: called on phase transition
+- freeze_sla: called when card enters terminal phase
+- run_sla_sweep: called by Celery periodic task to bulk-update statuses
+
+All times are UTC (Django USE_TZ=True). BusinessHoursCalculator handles
+DST-safe arithmetic internally.
+
+Priority rule (CONTEXT.md):
+  expired > late > on_time
+  expired is set when pipe deadline is breached;
+  late is set when phase deadline is breached but pipe deadline is still valid.
+"""
+from django.utils import timezone
+
+from baserow.contrib.pipe.services.business_hours import BusinessHoursCalculator
+
+
+class SLAHandler:
+    """
+    Manages SLA deadline lifecycle on Card instances.
+
+    All methods are classmethods — no instance state.
+    """
+
+    @staticmethod
+    def _get_calculator(pipe):
+        """Get BusinessHoursCalculator for a pipe, or None if no WorkCalendar."""
+        try:
+            calendar = pipe.work_calendar
+        except Exception:
+            # Django raises RelatedObjectDoesNotExist (an AttributeError subclass)
+            # when the related object does not exist on the reverse OneToOne.
+            return None
+        return BusinessHoursCalculator(calendar)
+
+    @staticmethod
+    def _get_policy(pipe):
+        """Get SLAPolicy for a pipe, or None."""
+        try:
+            return pipe.sla_policy
+        except Exception:
+            return None
+
+    @classmethod
+    def initialize_deadlines(cls, card):
+        """
+        Set initial SLA deadlines on a newly created card.
+
+        Called by CardService.create_card() after the card is persisted.
+        No-op if the pipe has no SLAPolicy or no WorkCalendar.
+        """
+        now = timezone.now()
+        policy = cls._get_policy(card.pipe)
+        if not policy:
+            return
+
+        calc = cls._get_calculator(card.pipe)
+        if not calc:
+            return
+
+        card.sla_phase_entered_at = now
+        card.sla_status = "on_time"
+
+        if policy.phase_limit_hours:
+            card.sla_phase_deadline = calc.add_business_hours(now, policy.phase_limit_hours)
+        else:
+            card.sla_phase_deadline = None
+
+        if policy.pipe_limit_hours:
+            card.sla_pipe_deadline = calc.add_business_hours(now, policy.pipe_limit_hours)
+        else:
+            card.sla_pipe_deadline = None
+
+        card.save(
+            update_fields=[
+                "sla_phase_deadline",
+                "sla_pipe_deadline",
+                "sla_phase_entered_at",
+                "sla_status",
+            ]
+        )
+
+    @classmethod
+    def reset_phase_deadline(cls, card):
+        """
+        Reset the phase SLA timer when a card transitions to a new phase.
+
+        Per CONTEXT.md: phase timer resets on both forward and backward moves
+        (re-entry = fresh start). Pipe deadline is NOT modified.
+
+        If the card was "late" due to phase deadline, resets status to "on_time"
+        so the card gets a fair chance in the new phase.
+        """
+        now = timezone.now()
+        policy = cls._get_policy(card.pipe)
+
+        card.sla_phase_entered_at = now
+
+        if policy and policy.phase_limit_hours:
+            calc = cls._get_calculator(card.pipe)
+            if calc:
+                card.sla_phase_deadline = calc.add_business_hours(
+                    now, policy.phase_limit_hours
+                )
+            else:
+                card.sla_phase_deadline = None
+        else:
+            card.sla_phase_deadline = None
+
+        # Reset phase-late status — the card has a fresh window in the new phase.
+        # Keep "expired" if pipe deadline already breached (run_sla_sweep handles that).
+        if card.sla_status == "late":
+            card.sla_status = "on_time"
+
+        card.save(
+            update_fields=[
+                "sla_phase_deadline",
+                "sla_phase_entered_at",
+                "sla_status",
+            ]
+        )
+
+    @classmethod
+    def freeze_sla(cls, card):
+        """
+        Freeze SLA tracking when a card enters a terminal (done) phase.
+
+        Sets both deadlines to None so the bulk sweep ignores this card.
+        Does NOT change sla_status — the final status is preserved as an audit record.
+        """
+        card.sla_phase_deadline = None
+        card.sla_pipe_deadline = None
+        card.save(update_fields=["sla_phase_deadline", "sla_pipe_deadline"])
+
+    @classmethod
+    def run_sla_sweep(cls):
+        """
+        Bulk update SLA statuses across all non-terminal cards.
+
+        Called by a Celery periodic task (wired in 03-03).
+        Uses optimistic UPDATE WHERE — no row-level locks, safe for concurrent calls.
+
+        Priority: expired MUST be applied before late (CONTEXT.md rule).
+        Cards in terminal (done) phases are excluded from all updates.
+        """
+        # Import here to avoid circular imports at module load time
+        from baserow.contrib.pipe.models import Card
+
+        now = timezone.now()
+
+        # 1. Mark expired — pipe deadline breached (highest priority)
+        #    Filter: pipe deadline is set AND in the past AND not already expired
+        #    AND card is not in a terminal phase.
+        Card.objects.filter(
+            sla_pipe_deadline__lt=now,
+            sla_pipe_deadline__isnull=False,
+            sla_status__in=["on_time", "late"],
+            current_phase__is_done_phase=False,
+        ).update(sla_status="expired")
+
+        # 2. Mark late — phase deadline breached but not expired
+        #    Only update cards still "on_time" (expired cards are skipped).
+        Card.objects.filter(
+            sla_phase_deadline__lt=now,
+            sla_phase_deadline__isnull=False,
+            sla_status="on_time",
+            current_phase__is_done_phase=False,
+        ).update(sla_status="late")
