@@ -4,6 +4,9 @@
     :class="{ 'pipe-card--dragging': isDraggingThis }"
     @mousedown.left="onMouseDown"
   >
+    <!-- Hidden popover content — rendered but not visible, used by tippy -->
+    <CardPreviewPopover ref="previewPopover" :card="card" class="pipe-card__popover-content" />
+
     <!-- SLA badge in top-right corner -->
     <div class="pipe-card__header">
       <span class="pipe-card__number">#{{ card.card_number }}</span>
@@ -35,11 +38,14 @@
 </template>
 
 <script>
+import tippy from 'tippy.js'
+import 'tippy.js/dist/tippy.css'
 import SLABadge from '@baserow/modules/pipe/components/kanban/SLABadge'
+import CardPreviewPopover from '@baserow/modules/pipe/components/kanban/CardPreviewPopover'
 
 export default {
   name: 'PipeCardItem',
-  components: { SLABadge },
+  components: { SLABadge, CardPreviewPopover },
 
   props: {
     card: {
@@ -85,6 +91,30 @@ export default {
     },
   },
 
+  mounted() {
+    // Attach tippy.js popover for hover preview
+    this._tippy = tippy(this.$el, {
+      content: () => this.$refs.previewPopover?.$el,
+      trigger: 'mouseenter',
+      delay: [500, 0], // 500ms show delay, 0ms hide delay
+      placement: 'right',
+      interactive: true,
+      appendTo: document.body,
+      theme: 'card-preview',
+      arrow: true,
+      onShow: () => {
+        // Pitfall 7: Suppress popover during drag operations
+        if (this.$store.getters['pipe/kanban/getDraggingCard'] !== null) {
+          return false
+        }
+      },
+    })
+  },
+
+  beforeUnmount() {
+    this._tippy?.destroy()
+  },
+
   methods: {
     onMouseDown(event) {
       // Prevent tooltip/hover preview interference during drag
@@ -105,6 +135,7 @@ export default {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   user-select: none;
   transition: box-shadow 0.1s, opacity 0.1s;
+  position: relative;
 }
 
 .pipe-card:hover {
@@ -114,6 +145,11 @@ export default {
 
 .pipe-card--dragging {
   opacity: 0.3;
+}
+
+/* Hide popover content from normal card layout */
+.pipe-card__popover-content {
+  display: none;
 }
 
 .pipe-card__header {
@@ -182,5 +218,25 @@ export default {
 .pipe-card__comment-count {
   font-size: 0.7rem;
   color: var(--color-neutral-500, #6b7280);
+}
+</style>
+
+<style>
+/* Global tippy theme for card preview — must be non-scoped */
+.tippy-box[data-theme~='card-preview'] {
+  background-color: #ffffff;
+  color: var(--color-neutral-800, #1f2937);
+  border: 1px solid var(--color-neutral-200, #e5e7eb);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 0;
+}
+
+.tippy-box[data-theme~='card-preview'] .tippy-content {
+  padding: 0;
+}
+
+.tippy-box[data-theme~='card-preview'] .tippy-arrow {
+  color: #ffffff;
 }
 </style>
