@@ -45,17 +45,26 @@
         <p>No phases found for this pipe.</p>
       </div>
     </div>
+
+    <!-- Card detail panel — slides in from right, board stays visible -->
+    <CardDetailPanel
+      v-if="selectedCardId"
+      :card-id="selectedCardId"
+      :pipe-id="pipeId"
+      @close="selectedCardId = null"
+    />
   </div>
 </template>
 
 <script>
 import KanbanFilterBar from '@baserow/modules/pipe/components/kanban/KanbanFilterBar'
 import PhaseColumn from '@baserow/modules/pipe/components/kanban/PhaseColumn'
+import CardDetailPanel from '@baserow/modules/pipe/components/kanban/CardDetailPanel'
 import autoScrollDirective from '@baserow/modules/core/directives/autoScroll'
 
 export default {
   name: 'PipeKanbanBoard',
-  components: { KanbanFilterBar, PhaseColumn },
+  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel },
 
   directives: {
     autoScroll: autoScrollDirective,
@@ -73,6 +82,9 @@ export default {
       // Drag state tracked locally for DOM clone management
       dragState: null,
       // { card, sourcePhaseId, startX, startY, clone, started }
+
+      // Selected card for detail panel
+      selectedCardId: null,
     }
   },
 
@@ -190,8 +202,8 @@ export default {
       this.cancelDrag()
 
       if (!started) {
-        // Click (no significant movement) — open card detail
-        this.$emit('open-card', card)
+        // Click (no significant movement) — open card detail panel
+        this.selectedCardId = card.id
         return
       }
 

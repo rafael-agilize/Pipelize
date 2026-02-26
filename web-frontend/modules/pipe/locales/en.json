@@ -17,5 +17,31 @@
     "expiredSummary": "{count} expired",
     "dragError": "Cannot move card: {reason}",
     "moveError": "Failed to move card. Please try again."
+  },
+  "detail": {
+    "title": "Card Detail",
+    "phase": "Phase",
+    "fields": "Fields",
+    "timeline": "Activity",
+    "addComment": "Post Comment",
+    "commentPlaceholder": "Write a comment... (Ctrl+Enter to post)",
+    "close": "Close",
+    "editField": "Edit field",
+    "saving": "Saving..."
+  },
+  "timeline": {
+    "cardCreated": "Created this card",
+    "phaseChanged": "Moved from {from} to {to}",
+    "fieldEdited": "Updated {field}",
+    "deleted": "Deleted this card",
+    "restored": "Restored this card"
+  },
+  "ruleModal": {
+    "title": "Fill required fields to move to {phase}",
+    "submit": "Move Card",
+    "cancel": "Cancel",
+    "fieldRequired": "This field is required to proceed",
+    "moveError": "Could not move card. Please check the fields and try again.",
+    "movingCard": "Moving..."
   }
 }
