@@ -33,3 +33,19 @@ class PipeCardLeavesPhaseTriggerService(Service):
         related_name="+",
     )
     # phase=NULL means wildcard ("any phase")
+
+
+class SLALateTriggerService(Service):
+    """Service configuration for 'card late' SLA trigger."""
+
+    pipe = models.ForeignKey(
+        "pipe.Pipe", on_delete=models.CASCADE, related_name="+"
+    )
+
+
+class SLAExpiredTriggerService(Service):
+    """Service configuration for 'card expired' SLA trigger."""
+
+    pipe = models.ForeignKey(
+        "pipe.Pipe", on_delete=models.CASCADE, related_name="+"
+    )

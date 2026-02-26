@@ -6,6 +6,8 @@ from django.db.models import Q
 from baserow.contrib.pipe.automation.services.models import (
     PipeCardEntersPhaseTriggerService,
     PipeCardLeavesPhaseTriggerService,
+    SLAExpiredTriggerService,
+    SLALateTriggerService,
 )
 from baserow.core.services.registries import (
     DispatchTypes,
@@ -156,4 +158,81 @@ class PipeCardLeavesPhaseTriggerServiceType(TriggerServiceTypeMixin, ServiceType
             Q(phase__isnull=True) | Q(phase=from_phase)
         )
 
+        self.on_event(services, payload)
+
+
+def build_sla_payload(card, sla_type, deadline, breach_time, time_exceeded):
+    """
+    Build a context dict for SLA breach events.
+
+    :param card: The Card instance that breached SLA.
+    :param sla_type: "late" or "expired".
+    :param deadline: datetime of the SLA deadline.
+    :param breach_time: datetime when the breach was detected.
+    :param time_exceeded: timedelta of how much time over the deadline.
+    :return: Dict with card/phase/pipe context plus SLA timing data.
+    """
+    payload = build_card_context_payload(
+        card,
+        from_phase=None,
+        to_phase=card.current_phase if hasattr(card, "current_phase") else None,
+        event_type="card_late" if sla_type == "late" else "card_expired",
+    )
+    # Format time_exceeded as human-readable string (e.g., "2h 30m")
+    total_seconds = int(time_exceeded.total_seconds())
+    hours, remainder = divmod(total_seconds, 3600)
+    minutes = remainder // 60
+    if hours > 0:
+        time_exceeded_str = f"{hours}h {minutes}m"
+    else:
+        time_exceeded_str = f"{minutes}m"
+
+    payload["sla"] = {
+        "type": sla_type,
+        "deadline": deadline.isoformat() if deadline else None,
+        "breach_time": breach_time.isoformat() if breach_time else None,
+        "time_exceeded": time_exceeded_str,
+    }
+    return payload
+
+
+class SLALateTriggerServiceType(TriggerServiceTypeMixin, ServiceType):
+    """Service type that fires when a card's phase SLA is breached (late)."""
+
+    type = "sla_card_late"
+    model_class = SLALateTriggerService
+    dispatch_types = [DispatchTypes.EVENT]
+
+    def start_listening(self, on_event):
+        # No signal to connect — SLA triggers dispatched programmatically from Celery task.
+        super().start_listening(on_event)
+
+    def dispatch_sla_event(self, card, pipe, deadline, breach_time, time_exceeded):
+        """
+        Programmatically dispatch SLA late event for the given card/pipe.
+        Called from dispatch_pipe_sla_automations Celery task.
+        """
+        payload = build_sla_payload(card, "late", deadline, breach_time, time_exceeded)
+        services = self.model_class.objects.filter(pipe=pipe)
+        self.on_event(services, payload)
+
+
+class SLAExpiredTriggerServiceType(TriggerServiceTypeMixin, ServiceType):
+    """Service type that fires when a card's pipe SLA is breached (expired)."""
+
+    type = "sla_card_expired"
+    model_class = SLAExpiredTriggerService
+    dispatch_types = [DispatchTypes.EVENT]
+
+    def start_listening(self, on_event):
+        # No signal to connect — SLA triggers dispatched programmatically from Celery task.
+        super().start_listening(on_event)
+
+    def dispatch_sla_event(self, card, pipe, deadline, breach_time, time_exceeded):
+        """
+        Programmatically dispatch SLA expired event for the given card/pipe.
+        Called from dispatch_pipe_sla_automations Celery task.
+        """
+        payload = build_sla_payload(card, "expired", deadline, breach_time, time_exceeded)
+        services = self.model_class.objects.filter(pipe=pipe)
         self.on_event(services, payload)
