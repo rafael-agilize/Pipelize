@@ -1,0 +1,145 @@
+from django.core.exceptions import FieldDoesNotExist
+
+from drf_spectacular.utils import extend_schema
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from baserow.api.schemas import get_error_schema
+from baserow.contrib.pipe.models import Card, Pipe
+from baserow.contrib.pipe.operations import ListCardsOperationType
+from baserow.core.handler import CoreHandler
+
+from .serializers import KanbanBoardSerializer, KanbanColumnSerializer
+
+
+def _sla_field_exists():
+    """Check if Card.sla_status field exists (Phase 3 may not have run yet)."""
+    try:
+        Card._meta.get_field("sla_status")
+        return True
+    except FieldDoesNotExist:
+        return False
+
+
+class PipeKanbanBoardView(APIView):
+    """
+    Returns the full kanban board state for a pipe: all phases with their
+    first N cards grouped by phase, plus SLA summary counts per phase.
+
+    Supports per-phase pagination via offset/limit query params, plus
+    filter__field_* and order_by query params (same semantics as CardListView).
+    """
+
+    permission_classes = (IsAuthenticated,)
+
+    @extend_schema(
+        tags=["Pipe kanban"],
+        operation_id="get_pipe_kanban_board",
+        description=(
+            "Returns all phases for the pipe with their paginated card lists and "
+            "SLA summary counts (count, late_count, expired_count). Supports "
+            "filter__field_* and order_by query parameters identical to CardListView."
+        ),
+        responses={
+            200: KanbanBoardSerializer,
+            401: get_error_schema(["ERROR_PERMISSION_DENIED"]),
+            404: get_error_schema(["ERROR_PIPE_DOES_NOT_EXIST"]),
+        },
+    )
+    def get(self, request, pipe_id: int):
+        """Return the kanban board state for the given pipe."""
+
+        try:
+            pipe = Pipe.objects.select_related("workspace").get(pk=pipe_id)
+        except Pipe.DoesNotExist:
+            return Response(
+                {
+                    "error": "ERROR_PIPE_DOES_NOT_EXIST",
+                    "detail": "The pipe does not exist.",
+                },
+                status=404,
+            )
+
+        # Permission check at pipe level — kanban reads all cards in the pipe
+        CoreHandler().check_permissions(
+            request.user,
+            ListCardsOperationType.type,
+            workspace=pipe.workspace,
+            context=pipe,
+        )
+
+        # Parse pagination query params
+        try:
+            limit = min(int(request.GET.get("limit", 50)), 200)
+        except (ValueError, TypeError):
+            limit = 50
+        try:
+            offset = max(int(request.GET.get("offset", 0)), 0)
+        except (ValueError, TypeError):
+            offset = 0
+
+        # Build base card queryset (all non-trashed cards for this pipe)
+        from django.db.models import Count, Q
+
+        base_card_qs = Card.objects.filter(pipe=pipe, trashed=False)
+
+        # Apply filter__field_* params (same logic as CardListView)
+        for param, value in request.GET.items():
+            if param.startswith("filter__"):
+                json_path = param.replace("filter__", "data__", 1)
+                if json_path.endswith("__isnull"):
+                    value = value.lower() == "true"
+                base_card_qs = base_card_qs.filter(**{json_path: value})
+
+        # Apply order_by (same validation as CardListView)
+        sort_field = request.GET.get("order_by", "order")
+        sort_key = sort_field.lstrip("-")
+        allowed_system = ("card_number", "created_on", "updated_on", "order")
+        if sort_key not in allowed_system and not sort_key.startswith("data__"):
+            sort_field = "order"
+
+        # Annotate comment counts
+        base_card_qs = base_card_qs.annotate(
+            comment_count=Count("comments", filter=Q(comments__trashed=False))
+        )
+
+        # SLA field availability check (graceful degradation if Phase 3 not run)
+        has_sla = _sla_field_exists()
+
+        # Fetch phases in order and build the board dict manually
+        # (Django Prefetch with sliced querysets is not supported)
+        phases = pipe.phases.order_by("order")
+        result = {}
+        for phase in phases:
+            phase_qs = base_card_qs.filter(current_phase=phase)
+
+            # Per-phase pagination
+            phase_cards = list(phase_qs.order_by(sort_field)[offset : offset + limit])
+            total = phase_qs.count()
+
+            # SLA counts — only query if the field exists
+            if has_sla:
+                late = base_card_qs.filter(
+                    current_phase=phase, sla_status="late"
+                ).count()
+                expired = base_card_qs.filter(
+                    current_phase=phase, sla_status="expired"
+                ).count()
+            else:
+                late = 0
+                expired = 0
+
+            result[str(phase.id)] = {
+                "id": phase.id,
+                "name": phase.name,
+                "order": phase.order,
+                "is_done_phase": phase.is_done_phase,
+                "count": total,
+                "late_count": late,
+                "expired_count": expired,
+                "results": phase_cards,
+            }
+
+        serializer = KanbanBoardSerializer(result)
+        return Response(serializer.data)

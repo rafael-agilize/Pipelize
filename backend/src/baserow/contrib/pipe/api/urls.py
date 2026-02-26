@@ -26,6 +26,9 @@ urlpatterns = [
     # SLA settings endpoints
     path("", include("baserow.contrib.pipe.api.sla.urls")),
 
+    # Kanban board endpoint
+    path("", include("baserow.contrib.pipe.api.kanban.urls")),
+
     # Phase endpoints
     path(
         "pipe/<int:pipe_id>/phases/",
