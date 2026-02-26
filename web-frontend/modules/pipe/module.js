@@ -1,5 +1,3 @@
-import path from 'path'
-
 import { defineNuxtModule, addPlugin, createResolver, extendPages } from 'nuxt/kit'
 import { locales } from '../../config/locales.js'
 
@@ -18,11 +16,12 @@ export default defineNuxtModule({
 
     // Register the public Start Form page — uses /start-form/:token to avoid
     // collision with the database module's /form/:slug route
+    const startFormPage = resolve('./pages/startForm.vue')
     extendPages((pages) => {
       pages.push({
         name: 'pipe-start-form',
         path: '/start-form/:token',
-        file: path.resolve(__dirname, 'pages/startForm.vue'),
+        file: startFormPage,
       })
     })
 
