@@ -35,7 +35,7 @@ class CardService:
         )
 
     @classmethod
-    def transition_card(cls, user, card_id: int, to_phase: Phase) -> Card:
+    def transition_card(cls, user, card_id: int, to_phase: Phase, _dispatch_depth=0) -> Card:
         """
         Moves a card to a different phase. Uses select_for_update(of=("self",)) on the
         Card row to prevent race conditions when two concurrent transition requests
@@ -102,6 +102,7 @@ class CardService:
                 user=user,
                 from_phase=from_phase,
                 to_phase=to_phase,
+                _dispatch_depth=_dispatch_depth,
             )
 
         return card

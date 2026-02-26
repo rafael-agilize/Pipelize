@@ -89,11 +89,11 @@ class PipeCardEntersPhaseTriggerServiceType(TriggerServiceTypeMixin, ServiceType
         card_phase_changed.disconnect(self._signal_receiver)
 
     def _signal_receiver(self, sender, card, from_phase, to_phase, user, **kwargs):
-        transaction.on_commit(lambda: self._handle_signal(card, from_phase, to_phase))
+        dispatch_depth = kwargs.get("_dispatch_depth", 0)
+        transaction.on_commit(lambda: self._handle_signal(card, from_phase, to_phase, dispatch_depth))
 
-    def _handle_signal(self, card, from_phase, to_phase):
-        # We start at depth 0; payload carries depth+1 so downstream triggers see it
-        current_depth = 0
+    def _handle_signal(self, card, from_phase, to_phase, dispatch_depth=0):
+        current_depth = dispatch_depth
         if current_depth >= PIPE_AUTOMATION_MAX_RECURSION_DEPTH:
             logger.warning(
                 f"Pipe automation recursion depth cap ({PIPE_AUTOMATION_MAX_RECURSION_DEPTH}) "
@@ -135,10 +135,11 @@ class PipeCardLeavesPhaseTriggerServiceType(TriggerServiceTypeMixin, ServiceType
         card_phase_changed.disconnect(self._signal_receiver)
 
     def _signal_receiver(self, sender, card, from_phase, to_phase, user, **kwargs):
-        transaction.on_commit(lambda: self._handle_signal(card, from_phase, to_phase))
+        dispatch_depth = kwargs.get("_dispatch_depth", 0)
+        transaction.on_commit(lambda: self._handle_signal(card, from_phase, to_phase, dispatch_depth))
 
-    def _handle_signal(self, card, from_phase, to_phase):
-        current_depth = 0
+    def _handle_signal(self, card, from_phase, to_phase, dispatch_depth=0):
+        current_depth = dispatch_depth
         if current_depth >= PIPE_AUTOMATION_MAX_RECURSION_DEPTH:
             logger.warning(
                 f"Pipe automation recursion depth cap ({PIPE_AUTOMATION_MAX_RECURSION_DEPTH}) "
