@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T13:03:11.597Z"
+last_updated: "2026-02-26T14:07:02.520Z"
 progress:
   total_phases: 7
   completed_phases: 4
   total_plans: 19
-  completed_plans: 12
+  completed_plans: 13
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 4 — Phase Rules
+**Current focus:** Phase 5 — Automations
 
 ## Current Position
 
-Phase: 4 of 7 (Phase Rules)
-Plan: 2 of 2 in current phase — Plan 04-02 complete — Phase 04 COMPLETE
+Phase: 5 of 7 (Automations)
+Plan: 1 of 2 in current phase — Plan 05-01 complete
 Status: In progress
-Last activity: 2026-02-26 — Plan 04-02 complete (Rule enforcement wired into CardService.transition_card(), skip-phase enforcement, PhaseRuleViolationError HTTP 400, field visibility contradiction guard, CardSerializer visibility filtering)
+Last activity: 2026-02-26 — Plan 05-01 complete (Pipe automation trigger nodes: OnCardEntersPhaseTriggerNodeType, OnCardLeavesPhaseTriggerNodeType, PipeCardDataProviderType, signal-based dispatch from card_phase_changed, recursion depth cap 3, migration 0011 applied)
 
-Progress: [██████████████] 68%
+Progress: [███████████████] 72%
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Progress: [██████████████] 68%
 | Phase 03-sla-governance P03 | 9 | 2 tasks | 10 files |
 | Phase 04-phase-rules P01 | 4 | 2 tasks | 13 files |
 | Phase 04-phase-rules P02 | 2 | 2 tasks | 6 files |
+| Phase 05-automations P01 | 4 | 2 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -105,6 +106,9 @@ Recent decisions affecting current work:
 - [04-01]: Migration 0010 numbered after 0009 (rename indexes) — written manually per project convention
 - [Phase 04-02]: PhaseRuleViolationError handled via manual try/except in CardMoveView (not @map_exceptions) to return structured failed_rules JSON body
 - [Phase 04-02]: UpdatePhaseSerializer uses context injection (context={'phase': phase}) for hidden+required contradiction validation
+- [Phase 05-01]: Service types registered BEFORE node types in PipeConfig.ready() — after_register() calls start_listening() which requires service_type_registry to already have the service type
+- [Phase 05-01]: card_phase_changed imported inside methods (not at module level) — avoids circular imports between pipe.signals and pipe.automation.service_types
+- [Phase 05-01]: Wildcard phase support via Q(phase__isnull=True) | Q(phase=target_phase) — allows admins to trigger on any phase transition
 
 ### Pending Todos
 
@@ -119,5 +123,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 04-02-PLAN.md — Rule enforcement wired into CardService.transition_card() with skip-phase enforcement, PhaseRuleViolationError HTTP 400 structured response, Phase field_visibility contradiction guard, CardSerializer visibility filtering.
+Stopped at: Completed 05-01-PLAN.md — Pipe automation trigger nodes registered: OnCardEntersPhaseTriggerNodeType, OnCardLeavesPhaseTriggerNodeType, PipeCardDataProviderType, signal-based dispatch from card_phase_changed, recursion depth cap 3, wildcard phase support, migration 0011 applied.
 Resume file: None

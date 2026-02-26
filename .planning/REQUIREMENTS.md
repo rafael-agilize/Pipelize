@@ -56,11 +56,11 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### Automation Integration
 
-- [ ] **AUTO-01**: New trigger: "Card enters phase" fires when a card transitions into a specific phase
-- [ ] **AUTO-02**: New trigger: "Card leaves phase" fires when a card transitions out of a phase
+- [x] **AUTO-01**: New trigger: "Card enters phase" fires when a card transitions into a specific phase
+- [x] **AUTO-02**: New trigger: "Card leaves phase" fires when a card transitions out of a phase
 - [ ] **AUTO-03**: New trigger: "Card late" fires when a card's phase SLA is breached
 - [ ] **AUTO-04**: New trigger: "Card expired" fires when a card's pipe SLA is breached
-- [ ] **AUTO-05**: Existing automation actions (email, Slack, HTTP, update fields) work with pipe card context
+- [x] **AUTO-05**: Existing automation actions (email, Slack, HTTP, update fields) work with pipe card context
 
 ### New Field Types
 
@@ -161,11 +161,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RULE-02 | Phase 4 | Complete |
 | RULE-03 | Phase 4 | Complete |
 | RULE-04 | Phase 4 | Complete |
-| AUTO-01 | Phase 5 | Pending |
-| AUTO-02 | Phase 5 | Pending |
+| AUTO-01 | Phase 5 | Complete |
+| AUTO-02 | Phase 5 | Complete |
 | AUTO-03 | Phase 5 | Pending |
 | AUTO-04 | Phase 5 | Pending |
-| AUTO-05 | Phase 5 | Pending |
+| AUTO-05 | Phase 5 | Complete |
 | FORM-01 | Phase 6 | Pending |
 | FORM-02 | Phase 6 | Pending |
 | FORM-03 | Phase 6 | Pending |
