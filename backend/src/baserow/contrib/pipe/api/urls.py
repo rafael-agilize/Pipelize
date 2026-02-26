@@ -14,6 +14,8 @@ from baserow.contrib.pipe.api.phases.views import (
     PhaseView,
 )
 from baserow.contrib.pipe.api.start_form.views import (
+    PublicStartFormMetaView,
+    PublicSubmitStartFormView,
     StartFormConfigView,
     SubmitStartFormView,
 )
@@ -78,7 +80,7 @@ urlpatterns = [
         CardCommentListView.as_view(),
         name="card_comments",
     ),
-    # Start Form endpoints
+    # Start Form admin endpoints (authenticated)
     path(
         "pipe/<int:pipe_id>/start-form/",
         StartFormConfigView.as_view(),
@@ -88,5 +90,16 @@ urlpatterns = [
         "pipe/<int:pipe_id>/start-form/submit/",
         SubmitStartFormView.as_view(),
         name="start_form_submit",
+    ),
+    # Public Start Form endpoints (no auth, token-based)
+    path(
+        "pipe/start-form/<slug:token>/",
+        PublicStartFormMetaView.as_view(),
+        name="public_start_form_meta",
+    ),
+    path(
+        "pipe/start-form/<slug:token>/submit/",
+        PublicSubmitStartFormView.as_view(),
+        name="public_start_form_submit",
     ),
 ]

@@ -1,4 +1,5 @@
 from rest_framework import status
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -15,6 +16,7 @@ from baserow.contrib.pipe.operations import (
     SubmitStartFormOperationType,
     UpdateStartFormOperationType,
 )
+from baserow.contrib.pipe.throttling import StartFormAnonThrottle
 
 from .errors import (
     ERROR_NO_PHASE_AVAILABLE,
@@ -90,6 +92,58 @@ class SubmitStartFormView(APIView):
             request.user,
             form,
             submit_serializer.validated_data.get("data", {}),
+        )
+        return Response(
+            {"card_id": card.pk, "card_number": card.card_number},
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class PublicStartFormMetaView(APIView):
+    """
+    GET: retrieve public form metadata by token.
+    AllowAny — no authentication required.
+    """
+
+    permission_classes = (AllowAny,)
+    authentication_classes = []  # Disable auth entirely for public endpoint
+
+    @map_exceptions(
+        {
+            StartFormNotFoundError: ERROR_START_FORM_NOT_FOUND,
+            StartFormDisabledError: ERROR_START_FORM_DISABLED,
+        }
+    )
+    def get(self, request, token):
+        form = StartFormHandler.get_public_form_by_token(token)
+        serializer = StartFormSerializer(form)
+        return Response(serializer.data)
+
+
+class PublicSubmitStartFormView(APIView):
+    """
+    POST: submit form data as a guest (no authentication required).
+    AllowAny + IP-based rate limiting via StartFormAnonThrottle.
+    """
+
+    permission_classes = (AllowAny,)
+    authentication_classes = []
+    throttle_classes = [StartFormAnonThrottle]
+
+    @map_exceptions(
+        {
+            StartFormNotFoundError: ERROR_START_FORM_NOT_FOUND,
+            StartFormDisabledError: ERROR_START_FORM_DISABLED,
+            NoPhaseAvailableError: ERROR_NO_PHASE_AVAILABLE,
+        }
+    )
+    def post(self, request, token):
+        form = StartFormHandler.get_public_form_by_token(token)
+        submit_serializer = StartFormSubmitSerializer(data=request.data)
+        submit_serializer.is_valid(raise_exception=True)
+        # user=None for guest submissions — CardHandler.create_card() handles this
+        card = StartFormHandler.submit(
+            None, form, submit_serializer.validated_data.get("data", {})
         )
         return Response(
             {"card_id": card.pk, "card_number": card.card_number},

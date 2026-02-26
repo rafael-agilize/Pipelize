@@ -406,6 +406,13 @@ BASEROW_CONCURRENT_USER_REQUESTS_THROTTLE_TIMEOUT = int(
     os.getenv("BASEROW_CONCURRENT_USER_REQUESTS_THROTTLE_TIMEOUT", 30)
 )
 
+# Pipe Start Form: IP-based rate limiting for anonymous submissions.
+# Configurable via environment variable; defaults to 20 submissions/hour per IP.
+REST_FRAMEWORK.setdefault("DEFAULT_THROTTLE_RATES", {})
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["start_form_anon"] = os.getenv(
+    "PIPE_START_FORM_RATE_LIMIT", "20/hour"
+)
+
 PUBLIC_VIEW_AUTHORIZATION_HEADER = "Baserow-View-Authorization"
 
 CORS_ORIGIN_ALLOW_ALL = True
