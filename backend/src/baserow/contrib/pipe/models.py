@@ -1,3 +1,4 @@
+from datetime import time as dtime
 from decimal import Decimal
 
 from django.conf import settings
@@ -115,6 +116,45 @@ class CardPhaseHistory(models.Model):
                 "CardPhaseHistory is append-only. Updates are not allowed."
             )
         super().save(*args, **kwargs)
+
+
+def default_working_days():
+    return [0, 1, 2, 3, 4]
+
+
+class WorkCalendar(models.Model):
+    """Per-pipe work calendar configuration for SLA business hours."""
+
+    pipe = models.OneToOneField(
+        "pipe.Pipe",
+        on_delete=models.CASCADE,
+        related_name="work_calendar",
+    )
+    timezone = models.CharField(
+        max_length=64,
+        default="America/Sao_Paulo",
+    )
+    work_start = models.TimeField(default=dtime(9, 0))
+    work_end = models.TimeField(default=dtime(18, 0))
+    working_days = models.JSONField(
+        default=default_working_days,
+        help_text="List of ISO weekday ints (0=Mon ... 6=Sun)",
+    )
+    state_subdiv = models.CharField(
+        max_length=2,
+        blank=True,
+        default="SP",
+    )
+    custom_holidays = models.JSONField(
+        default=list,
+        blank=True,
+    )
+
+    class Meta:
+        app_label = "pipe"
+
+    def __str__(self):
+        return f"WorkCalendar(pipe={self.pipe_id}, tz={self.timezone})"
 
 
 class CardComment(
