@@ -53,6 +53,17 @@
       :pipe-id="pipeId"
       @close="selectedCardId = null"
     />
+
+    <!-- Rule fill modal — z-index 200, above detail panel -->
+    <RuleFillModal
+      v-if="ruleFillData"
+      :card="ruleFillData.card"
+      :target-phase-id="ruleFillData.targetPhaseId"
+      :target-phase-name="ruleFillData.targetPhaseName"
+      :missing-fields="ruleFillData.missingFields"
+      @close="ruleFillData = null"
+      @moved="onRuleFillMoved"
+    />
   </div>
 </template>
 
@@ -60,11 +71,12 @@
 import KanbanFilterBar from '@baserow/modules/pipe/components/kanban/KanbanFilterBar'
 import PhaseColumn from '@baserow/modules/pipe/components/kanban/PhaseColumn'
 import CardDetailPanel from '@baserow/modules/pipe/components/kanban/CardDetailPanel'
+import RuleFillModal from '@baserow/modules/pipe/components/kanban/RuleFillModal'
 import autoScrollDirective from '@baserow/modules/core/directives/autoScroll'
 
 export default {
   name: 'PipeKanbanBoard',
-  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel },
+  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel, RuleFillModal },
 
   directives: {
     autoScroll: autoScrollDirective,
@@ -85,6 +97,9 @@ export default {
 
       // Selected card for detail panel
       selectedCardId: null,
+
+      // Rule fill modal data (when drag blocked by phase rule)
+      ruleFillData: null,
     }
   },
 
@@ -225,11 +240,15 @@ export default {
 
         if (errCode === 'ERROR_PHASE_RULE_VIOLATION') {
           const missingFields = error?.response?.data?.missing_fields || []
-          this.$emit('show-rule-modal', {
+          const targetPhase = this.phases.find((p) => p.id === targetPhaseId)
+          // CRITICAL (Pitfall 4): cancelDrag() was already called above BEFORE this
+          // modal data is set — no cursor/event conflicts
+          this.ruleFillData = {
             card,
             targetPhaseId,
+            targetPhaseName: targetPhase?.name || `Phase ${targetPhaseId}`,
             missingFields,
-          })
+          }
         } else {
           const msg = detail || this.$t('kanban.moveError')
           this.$store.dispatch('toast/error', {
@@ -279,6 +298,12 @@ export default {
       }
 
       return null
+    },
+
+    onRuleFillMoved(card) {
+      // Card was successfully moved via rule-fill modal — close modal
+      // (store is already updated by RuleFillModal.submit via MOVE_CARD_BETWEEN_PHASES)
+      this.ruleFillData = null
     },
 
     onFilterByAssignee(assigneeValue) {
