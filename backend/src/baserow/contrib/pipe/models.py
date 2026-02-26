@@ -40,7 +40,9 @@ class Phase(
         return self.pipe
 
 
-class Card(CreatedAndUpdatedOnMixin, HierarchicalModelMixin, models.Model):
+class Card(
+    CreatedAndUpdatedOnMixin, HierarchicalModelMixin, TrashableModelMixin, models.Model
+):
     """
     A card is a workflow item that flows through phases in a pipe.
     Card numbers are sequential per pipe and never reused.
@@ -65,8 +67,6 @@ class Card(CreatedAndUpdatedOnMixin, HierarchicalModelMixin, models.Model):
     order = models.DecimalField(
         max_digits=40, decimal_places=20, default=Decimal("1.0")
     )
-    trashed = models.BooleanField(default=False, db_index=True)
-
     class Meta:
         ordering = ("order", "id")
         indexes = [
