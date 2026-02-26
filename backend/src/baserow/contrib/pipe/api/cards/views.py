@@ -12,6 +12,7 @@ from baserow.contrib.pipe.exceptions import (
     CommentNotFoundError,
     NestedReplyNotAllowedError,
     PhaseNotFoundError,
+    PhaseRuleViolationError,
 )
 from baserow.contrib.pipe.handler import CardCommentHandler, CardHandler, PhaseHandler
 from baserow.contrib.pipe.models import CardComment, Phase, Pipe
@@ -34,6 +35,7 @@ from .errors import (
     ERROR_CARD_NOT_FOUND,
     ERROR_COMMENT_NOT_FOUND,
     ERROR_NESTED_REPLY_NOT_ALLOWED,
+    ERROR_PHASE_RULE_VIOLATION,
 )
 from .serializers import (
     CardCommentSerializer,
@@ -370,9 +372,22 @@ class CardMoveView(APIView):
             context=card,
         )
 
-        card = CardService.transition_card(
-            user=request.user, card_id=card_id, to_phase=to_phase
-        )
+        try:
+            card = CardService.transition_card(
+                user=request.user, card_id=card_id, to_phase=to_phase
+            )
+        except PhaseRuleViolationError as e:
+            # Return structured error body with per-field rule violation details so
+            # the frontend can render a validation modal with the failed rule checklist.
+            return Response(
+                {
+                    "error": ERROR_PHASE_RULE_VIOLATION[0],
+                    "detail": ERROR_PHASE_RULE_VIOLATION[2],
+                    "failed_rules": e.failed_rules,
+                },
+                status=ERROR_PHASE_RULE_VIOLATION[1],
+            )
+
         serializer = CardSerializer(card)
         return Response(serializer.data)
 

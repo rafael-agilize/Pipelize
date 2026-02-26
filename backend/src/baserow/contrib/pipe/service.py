@@ -3,11 +3,37 @@ from decimal import Decimal
 from django.db import transaction
 
 from baserow.contrib.pipe.exceptions import CardAlreadyInPhaseError
+from baserow.contrib.pipe.handler import PhaseRuleHandler
 from baserow.contrib.pipe.models import Card, CardPhaseHistory, Phase
 from baserow.contrib.pipe.signals import card_phase_changed
 
 
 class CardService:
+    @classmethod
+    def _get_intermediate_phases(cls, from_phase: Phase, to_phase: Phase) -> list:
+        """
+        Returns all phases strictly between from_phase and to_phase (exclusive)
+        ordered by ascending order value. Used for skip-phase enforcement on
+        forward moves.
+
+        For backward moves (from_phase.order >= to_phase.order), returns an empty
+        list — backward transitions do not validate intermediate phase exit rules.
+
+        :param from_phase: The phase the card is exiting.
+        :param to_phase: The destination phase.
+        :return: List of Phase instances between from_phase and to_phase.
+        """
+
+        if from_phase.order >= to_phase.order:
+            return []
+        return list(
+            Phase.objects.filter(
+                pipe=from_phase.pipe,
+                order__gt=from_phase.order,
+                order__lt=to_phase.order,
+            ).order_by("order")
+        )
+
     @classmethod
     def transition_card(cls, user, card_id: int, to_phase: Phase) -> Card:
         """
@@ -15,12 +41,20 @@ class CardService:
         Card row to prevent race conditions when two concurrent transition requests
         arrive for the same card.
 
+        Phase exit rules are validated inside the locked transaction — after the row
+        lock is acquired but before card.save(). This prevents a race condition where
+        field data changes between validation and save (Pitfall 1 from research).
+
+        For forward moves, intermediate phases' exit rules are also validated
+        (skip-phase enforcement: cards must pass through each phase's rules).
+
         The card appears at the top of the destination phase (order=Decimal("0.5")).
 
         :param user: The user performing the transition.
         :param card_id: The ID of the card to transition.
         :param to_phase: The destination Phase instance.
         :raises CardAlreadyInPhaseError: When the card is already in to_phase.
+        :raises PhaseRuleViolationError: When required field rules are not satisfied.
         :return: The updated Card instance.
         """
 
@@ -33,6 +67,18 @@ class CardService:
                 raise CardAlreadyInPhaseError(
                     f"Card #{card.card_number} is already in phase '{to_phase.name}'."
                 )
+
+            # Compute direction (True = moving to a higher-order phase)
+            is_forward = to_phase.order > from_phase.order
+
+            # Skip-phase enforcement: validate exit rules for all intermediate phases
+            # on forward moves before validating the source phase itself.
+            intermediate_phases = cls._get_intermediate_phases(from_phase, to_phase)
+            for phase in intermediate_phases:
+                PhaseRuleHandler.validate_exit_rules(card, phase, to_phase, is_forward)
+
+            # Validate exit rules on the source phase (inside the lock — critical)
+            PhaseRuleHandler.validate_exit_rules(card, from_phase, to_phase, is_forward)
 
             card.current_phase = to_phase
             card.order = Decimal("0.5")  # Appears at top of destination phase

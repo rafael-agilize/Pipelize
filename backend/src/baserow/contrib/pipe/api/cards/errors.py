@@ -6,6 +6,12 @@ ERROR_CARD_NOT_FOUND = (
     "The requested card does not exist.",
 )
 
+ERROR_PHASE_RULE_VIOLATION = (
+    "ERROR_PHASE_RULE_VIOLATION",
+    HTTP_400_BAD_REQUEST,
+    "One or more phase rules prevented the card from transitioning.",
+)
+
 ERROR_CARD_ALREADY_IN_PHASE = (
     "ERROR_CARD_ALREADY_IN_PHASE",
     HTTP_400_BAD_REQUEST,
