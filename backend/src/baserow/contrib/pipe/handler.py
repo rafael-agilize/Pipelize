@@ -15,10 +15,11 @@ from baserow.contrib.pipe.exceptions import (
     PhaseNotFoundError,
     PhaseRuleNotFoundError,
     PhaseRuleViolationError,
+    PipeFieldNotFoundError,
     StartFormDisabledError,
     StartFormNotFoundError,
 )
-from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, PhaseRule, Pipe, StartForm
+from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, PhaseRule, Pipe, PipeField, StartForm
 from baserow.contrib.pipe.signals import (
     card_created,
     card_deleted,
@@ -106,6 +107,15 @@ class PhaseHandler:
 
             # Auto-create a disabled StartForm so admins can configure it immediately.
             StartForm.objects.create(pipe=pipe)
+
+            # Seed default "Title" field so new cards have at least one field
+            PipeField.objects.create(
+                pipe=pipe,
+                name="Title",
+                field_type="text",
+                order=1,
+                required=True,
+            )
 
         return created_phases
 
@@ -283,6 +293,10 @@ class CardHandler:
                 data=data,
                 order=Decimal("0.5"),
             )
+            # Wire SLA: initialize deadlines immediately after card creation.
+            # Local import to avoid circular imports (same pattern as service.py).
+            from baserow.contrib.pipe.services.sla import SLAHandler
+            SLAHandler.initialize_deadlines(card)
             CardPhaseHistory.objects.create(
                 card=card,
                 user_id=user.pk if user else None,
@@ -696,3 +710,63 @@ class StartFormHandler:
         first_phase = cls.get_first_phase(form.pipe)
         card = CardHandler.create_card(user, form.pipe, first_phase, data=filtered_data)
         return card
+
+
+class PipeFieldHandler:
+    @classmethod
+    def get_field(cls, field_id: int) -> PipeField:
+        try:
+            return PipeField.objects.select_related("pipe", "pipe__workspace").get(
+                pk=field_id
+            )
+        except PipeField.DoesNotExist:
+            raise PipeFieldNotFoundError(
+                f"PipeField with id {field_id} does not exist."
+            )
+
+    @classmethod
+    def list_fields(cls, pipe: Pipe) -> "QuerySet":
+        return PipeField.objects.filter(pipe=pipe).order_by("order")
+
+    @classmethod
+    def create_field(
+        cls, pipe: Pipe, name: str, field_type: str, required: bool = False, options: dict = None
+    ) -> PipeField:
+        if options is None:
+            options = {}
+        with transaction.atomic():
+            last_order = PipeField.get_highest_order_of_queryset(
+                PipeField.objects.filter(pipe=pipe)
+            )
+            field = PipeField.objects.create(
+                pipe=pipe,
+                name=name,
+                field_type=field_type,
+                order=last_order + 1,
+                required=required,
+                options=options,
+            )
+        return field
+
+    @classmethod
+    def update_field(cls, field: PipeField, **kwargs) -> PipeField:
+        update_fields = []
+        for key in ("name", "field_type", "required", "options"):
+            if key in kwargs:
+                setattr(field, key, kwargs[key])
+                update_fields.append(key)
+        if update_fields:
+            update_fields.append("updated_on")
+            field.save(update_fields=update_fields)
+        return field
+
+    @classmethod
+    def delete_field(cls, field: PipeField) -> None:
+        field.delete()
+
+    @classmethod
+    def reorder_fields(cls, pipe: Pipe, new_order: list) -> list:
+        with transaction.atomic():
+            return PipeField.order_objects(
+                PipeField.objects.filter(pipe=pipe), new_order
+            )

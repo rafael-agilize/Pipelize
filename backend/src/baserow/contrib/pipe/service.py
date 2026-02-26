@@ -84,6 +84,19 @@ class CardService:
             card.order = Decimal("0.5")  # Appears at top of destination phase
             card.save(update_fields=["current_phase", "order", "updated_on"])
 
+            # Wire SLA: freeze, reinitialize, or reset based on phase type.
+            # MUST execute before reset_pipe_automation_config_on_transition to
+            # avoid stale SLA status when automation config is cleared (Pitfall 3).
+            # Local import to avoid circular imports (Pitfall 1).
+            from baserow.contrib.pipe.services.sla import SLAHandler
+            if to_phase.is_done_phase:
+                SLAHandler.freeze_sla(card)
+            elif from_phase.is_done_phase:
+                # Reopening from terminal phase — reinitialize full SLA
+                SLAHandler.initialize_deadlines(card)
+            else:
+                SLAHandler.reset_phase_deadline(card)
+
             # Reset SLA automation late_fired flag so the trigger can fire again
             # in the new phase (Pitfall 6 prevention from 05-RESEARCH.md).
             # expired_fired is NOT reset — pipe-level SLA is cumulative.
