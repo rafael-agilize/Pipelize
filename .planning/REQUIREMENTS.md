@@ -32,8 +32,8 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 ### Phase Rules
 
 - [x] **RULE-01**: Admin can define required fields per phase that must be filled before card progression
-- [x] **RULE-02**: System blocks card movement to next phase if required fields are empty
-- [x] **RULE-03**: User sees clear validation errors when attempting blocked transitions
+- [ ] **RULE-02**: System blocks card movement to next phase if required fields are empty
+- [ ] **RULE-03**: User sees clear validation errors when attempting blocked transitions
 - [x] **RULE-04**: Admin can configure conditional field visibility based on current phase
 
 ### Start Form
@@ -45,21 +45,21 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### SLA Governance
 
-- [x] **SLA-01**: Admin can set a time limit (lead time) per phase
-- [x] **SLA-02**: Admin can set an end-to-end time limit per pipe
-- [x] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
-- [x] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
+- [ ] **SLA-01**: Admin can set a time limit (lead time) per phase
+- [ ] **SLA-02**: Admin can set an end-to-end time limit per pipe
+- [ ] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
+- [ ] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
 - [x] **SLA-05**: Admin can configure a Work Calendar (business hours, weekends, holidays)
-- [x] **SLA-06**: SLA calculations respect business hours only (exclude non-working time)
-- [x] **SLA-07**: Cards display visual SLA indicators (yellow for late, red for expired)
-- [x] **SLA-08**: SLA status is visible in both card detail and kanban board views
+- [ ] **SLA-06**: SLA calculations respect business hours only (exclude non-working time)
+- [ ] **SLA-07**: Cards display visual SLA indicators (yellow for late, red for expired)
+- [ ] **SLA-08**: SLA status is visible in both card detail and kanban board views
 
 ### Automation Integration
 
 - [x] **AUTO-01**: New trigger: "Card enters phase" fires when a card transitions into a specific phase
 - [x] **AUTO-02**: New trigger: "Card leaves phase" fires when a card transitions out of a phase
-- [x] **AUTO-03**: New trigger: "Card late" fires when a card's phase SLA is breached
-- [x] **AUTO-04**: New trigger: "Card expired" fires when a card's pipe SLA is breached
+- [ ] **AUTO-03**: New trigger: "Card late" fires when a card's phase SLA is breached
+- [ ] **AUTO-04**: New trigger: "Card expired" fires when a card's pipe SLA is breached
 - [x] **AUTO-05**: Existing automation actions (email, Slack, HTTP, update fields) work with pipe card context
 
 ### New Field Types
@@ -73,10 +73,10 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 ### Pipe Kanban View
 
 - [x] **VIEW-01**: Dedicated Kanban board view showing cards grouped by phases as columns
-- [x] **VIEW-02**: Drag-and-drop card movement between phases (enforces phase rules)
+- [ ] **VIEW-02**: Drag-and-drop card movement between phases (enforces phase rules)
 - [x] **VIEW-03**: SLA visual indicators on kanban cards (color-coded status)
 - [x] **VIEW-04**: Card preview on hover/click within kanban view
-- [x] **VIEW-05**: Kanban view supports filtering and sorting cards
+- [ ] **VIEW-05**: Kanban view supports filtering and sorting cards
 
 ## v1.1 Requirements
 
@@ -149,35 +149,37 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CARD-07 | Phase 2 | Complete |
 | CARD-08 | Phase 2 | Complete |
 | CARD-09 | Phase 2 | Complete |
-| SLA-01 | Phase 3 | Complete |
-| SLA-02 | Phase 3 | Complete |
-| SLA-03 | Phase 3 | Complete |
-| SLA-04 | Phase 3 | Complete |
+| SLA-01 | Phase 8 | Pending |
+| SLA-02 | Phase 8 | Pending |
+| SLA-03 | Phase 8 | Pending |
+| SLA-04 | Phase 8 | Pending |
 | SLA-05 | Phase 3 | Complete |
-| SLA-06 | Phase 3 | Complete |
-| SLA-07 | Phase 3 | Complete |
-| SLA-08 | Phase 3 | Complete |
+| SLA-06 | Phase 8 | Pending |
+| SLA-07 | Phase 8 | Pending |
+| SLA-08 | Phase 8 | Pending |
 | RULE-01 | Phase 4 | Complete |
-| RULE-02 | Phase 4 | Complete |
-| RULE-03 | Phase 4 | Complete |
+| RULE-02 | Phase 9 | Pending |
+| RULE-03 | Phase 9 | Pending |
 | RULE-04 | Phase 4 | Complete |
 | AUTO-01 | Phase 5 | Complete |
 | AUTO-02 | Phase 5 | Complete |
-| AUTO-03 | Phase 5 | Complete |
-| AUTO-04 | Phase 5 | Complete |
+| AUTO-03 | Phase 8 | Pending |
+| AUTO-04 | Phase 8 | Pending |
 | AUTO-05 | Phase 5 | Complete |
 | FORM-01 | Phase 6 | Complete |
 | FORM-02 | Phase 6 | Complete |
 | FORM-03 | Phase 6 | Complete |
 | FORM-04 | Phase 6 | Complete |
 | VIEW-01 | Phase 7 | Complete |
-| VIEW-02 | Phase 7 | Complete |
+| VIEW-02 | Phase 9 | Pending |
 | VIEW-03 | Phase 7 | Complete |
 | VIEW-04 | Phase 7 | Complete |
-| VIEW-05 | Phase 7 | Complete |
+| VIEW-05 | Phase 9 | Pending |
 
 **Coverage:**
 - v1.0 requirements: 47 total
+- Satisfied: 36
+- Pending (gap closure): 11 (Phase 8: 9, Phase 9: 4 — some overlap with satisfied)
 - Mapped to phases: 47
 - Unmapped: 0
 

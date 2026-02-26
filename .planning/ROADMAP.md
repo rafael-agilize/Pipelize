@@ -19,6 +19,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Automations** - Wire phase transition and SLA alert events to the existing automation engine (completed 2026-02-26)
 - [x] **Phase 6: Start Form** - Build the pipe entry gate with public guest access (completed 2026-02-26)
 - [x] **Phase 7: Kanban View** - Deliver the full pipe-aware kanban board with SLA badges and drag-drop enforcement (completed 2026-02-26)
+- [ ] **Phase 8: Wire SLA Lifecycle** - Connect SLA deadline initialization, reset, and freeze to card creation and transition code paths (Gap Closure)
+- [ ] **Phase 9: Fix Rule Modal & Search** - Fix frontend/backend key mismatch in rule violation modal and broken kanban search (Gap Closure)
 
 ## Phase Details
 
@@ -137,6 +139,33 @@ Plans:
 - [ ] 07-02: Frontend PipeKanbanBoard.vue, PhaseColumn.vue — vue-draggable-plus drag-drop, rule gate enforcement on drop, real-time WebSocket column updates
 - [ ] 07-03: CardItem.vue with SLABadge.vue (color-coded), CardModal.vue with full card detail + activity feed + comments, kanban filter/sort UI
 
+### Phase 8: Wire SLA Lifecycle
+**Goal:** SLA deadlines are initialized on card creation, reset on phase transitions, and frozen on terminal phases — making the SLA governance system fully functional end-to-end
+**Depends on:** Phase 3, Phase 7
+**Requirements:** SLA-01, SLA-02, SLA-03, SLA-04, SLA-06, SLA-07, SLA-08, AUTO-03, AUTO-04
+**Gap Closure:** Closes gaps from v1.0 audit — SLA lifecycle disconnected
+**Success Criteria** (what must be TRUE):
+  1. Creating a card initializes SLA phase and pipe deadlines based on SLAPolicy
+  2. Moving a card to a new phase resets the phase deadline
+  3. Moving a card to a done phase freezes all SLA timers
+  4. The SLA sweep Celery task correctly identifies late and expired cards
+  5. SLA automation triggers (AUTO-03, AUTO-04) fire when cards breach SLA thresholds
+
+Plans: TBD
+
+### Phase 9: Fix Rule Modal & Search
+**Goal:** Rule violation modal displays required fields correctly and kanban search returns matching cards — closing the remaining frontend/backend integration gaps
+**Depends on:** Phase 7
+**Requirements:** RULE-02, RULE-03, VIEW-02, VIEW-05
+**Gap Closure:** Closes gaps from v1.0 audit — key mismatch and search lookup
+**Success Criteria** (what must be TRUE):
+  1. When a card move is blocked by phase rules, the modal shows the specific fields that need to be filled
+  2. The user can fill required fields in the modal and complete the blocked move
+  3. Searching by card title in the kanban filter bar returns matching cards
+  4. Search works regardless of how the title field is stored in the card data JSONField
+
+Plans: TBD
+
 ## Progress
 
 **Execution Order:**
@@ -153,3 +182,5 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 | 5. Automations | 2/2 | Complete   | 2026-02-26 |
 | 6. Start Form | 2/2 | Complete   | 2026-02-26 |
 | 7. Kanban View | 4/4 | Complete   | 2026-02-26 |
+| 8. Wire SLA Lifecycle | 0/0 | Pending | |
+| 9. Fix Rule Modal & Search | 0/0 | Pending | |
