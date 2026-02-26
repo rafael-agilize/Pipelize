@@ -31,9 +31,9 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### Phase Rules
 
-- [ ] **RULE-01**: Admin can define required fields per phase that must be filled before card progression
+- [x] **RULE-01**: Admin can define required fields per phase that must be filled before card progression
 - [ ] **RULE-02**: System blocks card movement to next phase if required fields are empty
-- [ ] **RULE-03**: User sees clear validation errors when attempting blocked transitions
+- [x] **RULE-03**: User sees clear validation errors when attempting blocked transitions
 - [ ] **RULE-04**: Admin can configure conditional field visibility based on current phase
 
 ### Start Form
@@ -157,9 +157,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SLA-06 | Phase 3 | Complete |
 | SLA-07 | Phase 3 | Complete |
 | SLA-08 | Phase 3 | Complete |
-| RULE-01 | Phase 4 | Pending |
+| RULE-01 | Phase 4 | Complete |
 | RULE-02 | Phase 4 | Pending |
-| RULE-03 | Phase 4 | Pending |
+| RULE-03 | Phase 4 | Complete |
 | RULE-04 | Phase 4 | Pending |
 | AUTO-01 | Phase 5 | Pending |
 | AUTO-02 | Phase 5 | Pending |

@@ -18,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 3 — SLA Governance
+**Current focus:** Phase 4 — Phase Rules
 
 ## Current Position
 
-Phase: 3 of 7 (SLA Governance)
-Plan: 3 of 3 in current phase — Plan 03-03 complete
+Phase: 4 of 7 (Phase Rules)
+Plan: 1 of 2 in current phase — Plan 04-01 complete
 Status: In progress
-Last activity: 2026-02-26 — Plan 03-03 complete (sla_check_task Celery Singleton, SLA REST API, card detail SLA fields, 24 tests passing)
+Last activity: 2026-02-26 — Plan 04-01 complete (PhaseRule polymorphic model, RequiredFieldRuleType, PhaseRuleHandler.validate_exit_rules(), Phase Rule CRUD REST API)
 
-Progress: [█████████░] 52%
+Progress: [██████████] 58%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 8.0 min
-- Total execution time: 67 min
+- Total plans completed: 9
+- Average duration: 7.9 min
+- Total execution time: 71 min
 
 **By Phase:**
 
@@ -43,6 +43,7 @@ Progress: [█████████░] 52%
 | 01-foundation | 3 | 20 min | 6.7 min |
 | 02-core-models | 4 | 27 min | 6.8 min |
 | 03-sla-governance | 3 | 31 min | 10.3 min |
+| 04-phase-rules | 1 | 4 min | 4.0 min |
 
 **Recent Trend:**
 - Last 5 plans: 6.8 min avg
@@ -51,6 +52,7 @@ Progress: [█████████░] 52%
 *Updated after each plan completion*
 | Phase 03-sla-governance P02 | 6 | 2 tasks | 5 files |
 | Phase 03-sla-governance P03 | 9 | 2 tasks | 10 files |
+| Phase 04-phase-rules P01 | 4 | 2 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -96,6 +98,10 @@ Recent decisions affecting current work:
 - [03-03]: sla_check_task imported at module level in views.py to enable clean mock patching in tests
 - [03-03]: CardSerializer carries SLA fields in both detail and list views — separating list/detail serializers deferred if perf needed
 - [03-03]: PromiseProxy resolved via _get_current_object() in Singleton assertion test — Celery tasks are lazy proxies
+- [04-01]: PhaseRuleType uses @property for model_class in RequiredFieldRuleType to avoid circular import at module level
+- [04-01]: Permission model for rule writes reuses UpdatePhaseOperationType (pipe admin gate) per Baserow convention
+- [04-01]: RequiredFieldRule.field_id is PositiveIntegerField (not FK) — avoids cascade complexity, matches ConnectorField pattern
+- [04-01]: Migration 0010 numbered after 0009 (rename indexes) — written manually per project convention
 
 ### Pending Todos
 
@@ -110,5 +116,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 03-03-PLAN.md — sla_check_task Celery Singleton on pipe_sla queue, SLA REST API (WorkCalendar + SLAPolicy GET/PUT), card detail SLA fields with indicator colors, 24 tests passing.
+Stopped at: Completed 04-01-PLAN.md — PhaseRule polymorphic model (FieldRule pattern), RequiredFieldRuleType, PhaseRuleHandler.validate_exit_rules() with direction and visibility safety net, Phase Rule CRUD REST API.
 Resume file: None
