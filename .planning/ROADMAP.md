@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Register the contrib/pipe app skeleton and four new field types into Baserow's existing registries
 - [x] **Phase 2: Core Models** - Build Pipe, Phase, Card, audit trail, permissions, and export/import (completed 2026-02-25)
-- [ ] **Phase 3: SLA Governance** - Implement business-hours SLA calculation, Celery beat polling, and alert statuses
+- [x] **Phase 3: SLA Governance** - Implement business-hours SLA calculation, Celery beat polling, and alert statuses (completed 2026-02-26)
 - [ ] **Phase 4: Phase Rules** - Add required-field transition gates and the PhaseRule registry
 - [ ] **Phase 5: Automations** - Wire phase transition and SLA alert events to the existing automation engine
 - [ ] **Phase 6: Start Form** - Build the pipe entry gate with public guest access
@@ -148,7 +148,7 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
 | 2. Core Models | 4/4 | Complete   | 2026-02-25 |
-| 3. SLA Governance | 2/3 | In Progress|  |
+| 3. SLA Governance | 3/3 | Complete   | 2026-02-26 |
 | 4. Phase Rules | 0/2 | Not started | - |
 | 5. Automations | 0/2 | Not started | - |
 | 6. Start Form | 0/2 | Not started | - |

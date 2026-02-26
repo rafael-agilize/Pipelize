@@ -23,18 +23,18 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 3 of 7 (SLA Governance)
-Plan: 2 of 3 in current phase — Plan 03-02 complete
+Plan: 3 of 3 in current phase — Plan 03-03 complete
 Status: In progress
-Last activity: 2026-02-26 — Plan 03-02 complete (SLAPolicy model, Card SLA fields, SLAHandler service, 19 tests passing)
+Last activity: 2026-02-26 — Plan 03-03 complete (sla_check_task Celery Singleton, SLA REST API, card detail SLA fields, 24 tests passing)
 
-Progress: [████████░░] 47%
+Progress: [█████████░] 52%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 8.0 min
-- Total execution time: 58 min
+- Total execution time: 67 min
 
 **By Phase:**
 
@@ -42,14 +42,15 @@ Progress: [████████░░] 47%
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 20 min | 6.7 min |
 | 02-core-models | 4 | 27 min | 6.8 min |
-| 03-sla-governance | 2 | 22 min | 11 min |
+| 03-sla-governance | 3 | 31 min | 10.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 5.8 min avg
+- Last 5 plans: 6.8 min avg
 - Trend: stable
 
 *Updated after each plan completion*
 | Phase 03-sla-governance P02 | 6 | 2 tasks | 5 files |
+| Phase 03-sla-governance P03 | 9 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -92,6 +93,9 @@ Recent decisions affecting current work:
 - [Phase 03-02]: SLA fields added directly to Card model (Phase 2 already executed) — no mixin needed
 - [Phase 03-02]: freeze_sla preserves sla_status unchanged — final status is audit record per CONTEXT.md
 - [Phase 03-02]: Migration numbered 0008 (plan said 0005) — Phases 02-x already created migrations 0005-0007
+- [03-03]: sla_check_task imported at module level in views.py to enable clean mock patching in tests
+- [03-03]: CardSerializer carries SLA fields in both detail and list views — separating list/detail serializers deferred if perf needed
+- [03-03]: PromiseProxy resolved via _get_current_object() in Singleton assertion test — Celery tasks are lazy proxies
 
 ### Pending Todos
 
@@ -106,5 +110,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 03-02-PLAN.md — SLAPolicy model, Card SLA fields, SLAHandler service with initialize_deadlines/reset_phase_deadline/freeze_sla/run_sla_sweep, 19 tests passing (6 model + 13 handler).
+Stopped at: Completed 03-03-PLAN.md — sla_check_task Celery Singleton on pipe_sla queue, SLA REST API (WorkCalendar + SLAPolicy GET/PUT), card detail SLA fields with indicator colors, 24 tests passing.
 Resume file: None
