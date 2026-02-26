@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T15:09:44.647Z"
+last_updated: "2026-02-26T16:16:00.000Z"
 progress:
   total_phases: 7
   completed_phases: 5
   total_plans: 20
-  completed_plans: 15
+  completed_plans: 16
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 5 — Automations
+**Current focus:** Phase 6 — Start Form
 
 ## Current Position
 
-Phase: 5 of 7 (Automations)
-Plan: 3 of 3 in current phase — Plan 05-03 complete (Phase 5 DONE)
+Phase: 6 of 7 (Start Form)
+Plan: 1 of 2 in current phase — Plan 06-01 complete
 Status: In progress
-Last activity: 2026-02-26 — Plan 05-03 complete (Automation gap closure: recursion depth cap fixed, SLA sweep wired to dispatch_pipe_sla_automations, transition_card resets PipeAutomationConfig.late_fired)
+Last activity: 2026-02-26 — Plan 06-01 complete (StartForm model, migration 0013, handler, REST API GET/PATCH/POST endpoints, auto-creation on pipe init)
 
-Progress: [████████████████] 78%
+Progress: [█████████████████] 80%
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [████████████████] 78%
 | Phase 05-automations P01 | 4 | 2 tasks | 9 files |
 | Phase 05-automations P02 | 6 | 2 tasks | 7 files |
 | Phase 05-automations P03 | 3 | 2 tasks | 3 files |
+| Phase 06-start-form P01 | 7 | 2 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -118,6 +119,10 @@ Recent decisions affecting current work:
 - [Phase 05-03]: _dispatch_depth flows through Django signal kwargs — recursion depth cap now reads from signal, not hardcoded 0
 - [Phase 05-03]: run_sla_sweep uses identify-then-dispatch pattern — collect newly-breached cards before bulk update so automations fire once per breach
 - [Phase 05-03]: reset_pipe_automation_config_on_transition inside transaction.atomic() in transition_card — reset rolls back with failed transition
+- [06-01]: StartForm auto-created in create_default_phases() transaction — always exactly one StartForm per pipe from day one
+- [06-01]: field_options JSONField array order IS the form field order — no separate order column needed, drag-to-reorder is a PATCH with reordered array
+- [06-01]: user=None guarded in CardHandler.create_card() now (not deferred to 06-02) — cleaner than a last-minute patch
+- [06-01]: migration numbered 0013 (plan said 0007 — pre-existing migrations already used 0007-0012)
 
 ### Pending Todos
 
@@ -132,5 +137,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 05-03-PLAN.md — Automation gap closure: recursion depth cap fixed (_dispatch_depth through signal kwargs), SLA sweep wired to dispatch_pipe_sla_automations, transition_card resets PipeAutomationConfig.late_fired. Phase 5 fully complete.
+Stopped at: Completed 06-01-PLAN.md — StartForm model (migration 0013), handler with get/update/submit, REST API at /api/pipe/{id}/start-form/ and /submit/, auto-created on pipe init. user=None guarded in CardHandler.create_card().
 Resume file: None

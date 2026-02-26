@@ -38,10 +38,10 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### Start Form
 
-- [ ] **FORM-01**: Admin can configure a Start Form for a pipe with selected initial fields
-- [ ] **FORM-02**: User can create a card via the Start Form (captures required initial data)
+- [x] **FORM-01**: Admin can configure a Start Form for a pipe with selected initial fields
+- [x] **FORM-02**: User can create a card via the Start Form (captures required initial data)
 - [ ] **FORM-03**: Start Form can be shared as a public link (guest access without Baserow account)
-- [ ] **FORM-04**: Start Form submissions create cards in the first phase automatically
+- [x] **FORM-04**: Start Form submissions create cards in the first phase automatically
 
 ### SLA Governance
 
@@ -166,10 +166,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUTO-03 | Phase 5 | Complete |
 | AUTO-04 | Phase 5 | Complete |
 | AUTO-05 | Phase 5 | Complete |
-| FORM-01 | Phase 6 | Pending |
-| FORM-02 | Phase 6 | Pending |
+| FORM-01 | Phase 6 | Complete |
+| FORM-02 | Phase 6 | Complete |
 | FORM-03 | Phase 6 | Pending |
-| FORM-04 | Phase 6 | Pending |
+| FORM-04 | Phase 6 | Complete |
 | VIEW-01 | Phase 7 | Pending |
 | VIEW-02 | Phase 7 | Pending |
 | VIEW-03 | Phase 7 | Pending |
