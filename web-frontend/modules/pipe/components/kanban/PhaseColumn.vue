@@ -30,9 +30,9 @@
       </div>
     </div>
 
-    <!-- Card list with infinite scroll -->
+    <!-- Card list with infinite scroll — wrapping div avoids $attrs v-on issue -->
+    <div class="phase-column__cards">
     <InfiniteScroll
-      class="phase-column__cards"
       :current-count="stack.results.length"
       :max-count="stack.count"
       :loading="stack.loading || false"
@@ -54,6 +54,7 @@
         @filter-by-assignee="$emit('filter-by-assignee', $event)"
       />
     </InfiniteScroll>
+    </div>
   </div>
 </template>
 

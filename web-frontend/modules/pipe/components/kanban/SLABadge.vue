@@ -14,12 +14,15 @@ export default {
     status: {
       type: String,
       default: null,
-      validator: (v) => v === null || ['on_track', 'late', 'expired'].includes(v),
+      // Backend uses 'on_time' (not 'on_track') — accept both for forward compat
+      validator: (v) =>
+        v === null || ['on_time', 'on_track', 'late', 'expired'].includes(v),
     },
   },
   computed: {
     statusLabel() {
       const labels = {
+        on_time: 'On time',
         on_track: 'On track',
         late: 'Late',
         expired: 'Expired',
@@ -39,7 +42,8 @@ export default {
   flex-shrink: 0;
 }
 
-.sla-badge--on_track {
+.sla-badge--on_track,
+.sla-badge--on_time {
   background-color: var(--color-success-500, #2da562);
 }
 

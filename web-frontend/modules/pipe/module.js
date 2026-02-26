@@ -14,24 +14,21 @@ export default defineNuxtModule({
 
     addPlugin(resolve('./plugin.js'))
 
-    // Register the public Start Form page — uses /start-form/:token to avoid
-    // collision with the database module's /form/:slug route
-    const startFormPage = resolve('./pages/startForm.vue')
+    // Register all pipe pages in a single extendPages call
     extendPages((pages) => {
+      // Public Start Form page — uses /start-form/:token to avoid
+      // collision with the database module's /form/:slug route
       pages.push({
         name: 'pipe-start-form',
         path: '/start-form/:token',
-        file: startFormPage,
+        file: resolve('./pages/startForm.vue'),
       })
-    })
 
-    // Register the pipe kanban board page
-    const pipeBoardPage = resolve('./pages/pipe/[pipeId].vue')
-    extendPages((pages) => {
+      // Pipe kanban board page
       pages.push({
         name: 'pipe-board',
         path: '/pipe/:pipeId',
-        file: pipeBoardPage,
+        file: resolve('./pages/pipe/[pipeId].vue'),
       })
     })
 
