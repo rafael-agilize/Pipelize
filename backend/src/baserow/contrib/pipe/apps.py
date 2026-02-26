@@ -106,3 +106,38 @@ class PipeConfig(AppConfig):
         from baserow.contrib.pipe.rule_types import RequiredFieldRuleType
 
         phase_rule_type_registry.register(RequiredFieldRuleType())
+
+        # --- Pipe Automation: Service types FIRST (must exist before node types call after_register) ---
+        from baserow.core.services.registries import service_type_registry
+
+        from baserow.contrib.pipe.automation.service_types import (
+            PipeCardEntersPhaseTriggerServiceType,
+            PipeCardLeavesPhaseTriggerServiceType,
+        )
+
+        service_type_registry.register(PipeCardEntersPhaseTriggerServiceType())
+        service_type_registry.register(PipeCardLeavesPhaseTriggerServiceType())
+
+        # --- Pipe Automation: Node types SECOND (after_register calls start_listening) ---
+        from baserow.contrib.automation.nodes.registries import (
+            automation_node_type_registry,
+        )
+
+        from baserow.contrib.pipe.automation.node_types import (
+            OnCardEntersPhaseTriggerNodeType,
+            OnCardLeavesPhaseTriggerNodeType,
+        )
+
+        automation_node_type_registry.register(OnCardEntersPhaseTriggerNodeType())
+        automation_node_type_registry.register(OnCardLeavesPhaseTriggerNodeType())
+
+        # --- Pipe Automation: Data provider ---
+        from baserow.contrib.automation.data_providers.registries import (
+            automation_data_provider_type_registry,
+        )
+
+        from baserow.contrib.pipe.automation.data_providers import (
+            PipeCardDataProviderType,
+        )
+
+        automation_data_provider_type_registry.register(PipeCardDataProviderType())
