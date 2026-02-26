@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T02:51:46.494Z"
+last_updated: "2026-02-26T12:59:22.066Z"
 progress:
   total_phases: 7
-  completed_phases: 2
+  completed_phases: 4
   total_plans: 19
-  completed_plans: 9
+  completed_plans: 12
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 4 of 7 (Phase Rules)
-Plan: 1 of 2 in current phase — Plan 04-01 complete
+Plan: 2 of 2 in current phase — Plan 04-02 complete — Phase 04 COMPLETE
 Status: In progress
-Last activity: 2026-02-26 — Plan 04-01 complete (PhaseRule polymorphic model, RequiredFieldRuleType, PhaseRuleHandler.validate_exit_rules(), Phase Rule CRUD REST API)
+Last activity: 2026-02-26 — Plan 04-02 complete (Rule enforcement wired into CardService.transition_card(), skip-phase enforcement, PhaseRuleViolationError HTTP 400, field visibility contradiction guard, CardSerializer visibility filtering)
 
-Progress: [██████████] 58%
+Progress: [██████████████] 68%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [██████████] 58%
 | Phase 03-sla-governance P02 | 6 | 2 tasks | 5 files |
 | Phase 03-sla-governance P03 | 9 | 2 tasks | 10 files |
 | Phase 04-phase-rules P01 | 4 | 2 tasks | 13 files |
+| Phase 04-phase-rules P02 | 2 | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -102,6 +103,8 @@ Recent decisions affecting current work:
 - [04-01]: Permission model for rule writes reuses UpdatePhaseOperationType (pipe admin gate) per Baserow convention
 - [04-01]: RequiredFieldRule.field_id is PositiveIntegerField (not FK) — avoids cascade complexity, matches ConnectorField pattern
 - [04-01]: Migration 0010 numbered after 0009 (rename indexes) — written manually per project convention
+- [Phase 04-02]: PhaseRuleViolationError handled via manual try/except in CardMoveView (not @map_exceptions) to return structured failed_rules JSON body
+- [Phase 04-02]: UpdatePhaseSerializer uses context injection (context={'phase': phase}) for hidden+required contradiction validation
 
 ### Pending Todos
 
@@ -116,5 +119,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 04-01-PLAN.md — PhaseRule polymorphic model (FieldRule pattern), RequiredFieldRuleType, PhaseRuleHandler.validate_exit_rules() with direction and visibility safety net, Phase Rule CRUD REST API.
+Stopped at: Completed 04-02-PLAN.md — Rule enforcement wired into CardService.transition_card() with skip-phase enforcement, PhaseRuleViolationError HTTP 400 structured response, Phase field_visibility contradiction guard, CardSerializer visibility filtering.
 Resume file: None
