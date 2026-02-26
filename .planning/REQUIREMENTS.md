@@ -45,12 +45,12 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### SLA Governance
 
-- [ ] **SLA-01**: Admin can set a time limit (lead time) per phase
-- [ ] **SLA-02**: Admin can set an end-to-end time limit per pipe
-- [ ] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
-- [ ] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
+- [x] **SLA-01**: Admin can set a time limit (lead time) per phase
+- [x] **SLA-02**: Admin can set an end-to-end time limit per pipe
+- [x] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
+- [x] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
 - [x] **SLA-05**: Admin can configure a Work Calendar (business hours, weekends, holidays)
-- [ ] **SLA-06**: SLA calculations respect business hours only (exclude non-working time)
+- [x] **SLA-06**: SLA calculations respect business hours only (exclude non-working time)
 - [ ] **SLA-07**: Cards display visual SLA indicators (yellow for late, red for expired)
 - [ ] **SLA-08**: SLA status is visible in both card detail and kanban board views
 
@@ -58,8 +58,8 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 - [x] **AUTO-01**: New trigger: "Card enters phase" fires when a card transitions into a specific phase
 - [x] **AUTO-02**: New trigger: "Card leaves phase" fires when a card transitions out of a phase
-- [ ] **AUTO-03**: New trigger: "Card late" fires when a card's phase SLA is breached
-- [ ] **AUTO-04**: New trigger: "Card expired" fires when a card's pipe SLA is breached
+- [x] **AUTO-03**: New trigger: "Card late" fires when a card's phase SLA is breached
+- [x] **AUTO-04**: New trigger: "Card expired" fires when a card's pipe SLA is breached
 - [x] **AUTO-05**: Existing automation actions (email, Slack, HTTP, update fields) work with pipe card context
 
 ### New Field Types
@@ -149,12 +149,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CARD-07 | Phase 2 | Complete |
 | CARD-08 | Phase 2 | Complete |
 | CARD-09 | Phase 2 | Complete |
-| SLA-01 | Phase 8 | Pending |
-| SLA-02 | Phase 8 | Pending |
-| SLA-03 | Phase 8 | Pending |
-| SLA-04 | Phase 8 | Pending |
+| SLA-01 | Phase 8 | Complete |
+| SLA-02 | Phase 8 | Complete |
+| SLA-03 | Phase 8 | Complete |
+| SLA-04 | Phase 8 | Complete |
 | SLA-05 | Phase 3 | Complete |
-| SLA-06 | Phase 8 | Pending |
+| SLA-06 | Phase 8 | Complete |
 | SLA-07 | Phase 8 | Pending |
 | SLA-08 | Phase 8 | Pending |
 | RULE-01 | Phase 4 | Complete |
@@ -163,8 +163,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RULE-04 | Phase 4 | Complete |
 | AUTO-01 | Phase 5 | Complete |
 | AUTO-02 | Phase 5 | Complete |
-| AUTO-03 | Phase 8 | Pending |
-| AUTO-04 | Phase 8 | Pending |
+| AUTO-03 | Phase 8 | Complete |
+| AUTO-04 | Phase 8 | Complete |
 | AUTO-05 | Phase 5 | Complete |
 | FORM-01 | Phase 6 | Complete |
 | FORM-02 | Phase 6 | Complete |
