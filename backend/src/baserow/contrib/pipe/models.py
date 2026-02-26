@@ -41,6 +41,13 @@ class Phase(
         return self.pipe
 
 
+SLA_STATUS_CHOICES = [
+    ("on_time", "On Time"),
+    ("late", "Late"),
+    ("expired", "Expired"),
+]
+
+
 class Card(
     CreatedAndUpdatedOnMixin, HierarchicalModelMixin, TrashableModelMixin, models.Model
 ):
@@ -68,6 +75,29 @@ class Card(
     order = models.DecimalField(
         max_digits=40, decimal_places=20, default=Decimal("1.0")
     )
+    # SLA tracking fields (managed by SLAHandler)
+    sla_status = models.CharField(
+        max_length=10,
+        choices=SLA_STATUS_CHOICES,
+        default="on_time",
+        db_index=True,
+    )
+    sla_phase_deadline = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="UTC deadline for current phase SLA",
+    )
+    sla_pipe_deadline = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="UTC deadline for end-to-end pipe SLA",
+    )
+    sla_phase_entered_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="UTC timestamp when card entered current phase",
+    )
+
     class Meta:
         ordering = ("order", "id")
         indexes = [
@@ -116,6 +146,35 @@ class CardPhaseHistory(models.Model):
                 "CardPhaseHistory is append-only. Updates are not allowed."
             )
         super().save(*args, **kwargs)
+
+
+class SLAPolicy(models.Model):
+    """SLA time limits for a pipe. Both limits are optional."""
+
+    pipe = models.OneToOneField(
+        "pipe.Pipe",
+        on_delete=models.CASCADE,
+        related_name="sla_policy",
+    )
+    phase_limit_hours = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        help_text="Per-phase time limit in business hours. NULL = no phase limit.",
+    )
+    pipe_limit_hours = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        help_text="End-to-end pipe time limit in business hours. NULL = no pipe limit.",
+    )
+
+    class Meta:
+        app_label = "pipe"
+
+    def __str__(self):
+        return (
+            f"SLAPolicy(pipe={self.pipe_id}, "
+            f"phase={self.phase_limit_hours}h, pipe={self.pipe_limit_hours}h)"
+        )
 
 
 def default_working_days():
