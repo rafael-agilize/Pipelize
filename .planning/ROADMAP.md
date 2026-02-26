@@ -151,7 +151,9 @@ Plans:
   4. The SLA sweep Celery task correctly identifies late and expired cards
   5. SLA automation triggers (AUTO-03, AUTO-04) fire when cards breach SLA thresholds
 
-Plans: TBD
+Plans:
+- [ ] 08-01-PLAN.md — Wire SLA lifecycle into create_card/transition_card, add approaching (75%) state to sweep, change sweep interval to 5 min (Wave 1)
+- [ ] 08-02-PLAN.md — Frontend: SLABadge approaching variant, CardDetailPanel SLA timeline with deadlines and time remaining (Wave 2)
 
 ### Phase 9: Fix Rule Modal & Search
 **Goal:** Rule violation modal displays required fields correctly and kanban search returns matching cards — closing the remaining frontend/backend integration gaps
