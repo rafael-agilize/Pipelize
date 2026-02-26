@@ -143,19 +143,50 @@ class SLAHandler:
         Bulk update SLA statuses across all non-terminal cards.
 
         Called by a Celery periodic task (wired in 03-03).
-        Uses optimistic UPDATE WHERE — no row-level locks, safe for concurrent calls.
+        Identifies newly-breached cards and dispatches automations before updating.
 
         Priority: expired MUST be applied before late (CONTEXT.md rule).
         Cards in terminal (done) phases are excluded from all updates.
         """
-        # Import here to avoid circular imports at module load time
         from baserow.contrib.pipe.models import Card
 
         now = timezone.now()
 
-        # 1. Mark expired — pipe deadline breached (highest priority)
-        #    Filter: pipe deadline is set AND in the past AND not already expired
-        #    AND card is not in a terminal phase.
+        # 1. Identify and dispatch EXPIRED automations
+        #    Cards about to become expired: pipe deadline breached, not already expired.
+        newly_expired = list(
+            Card.objects.filter(
+                sla_pipe_deadline__lt=now,
+                sla_pipe_deadline__isnull=False,
+                sla_status__in=["on_time", "late"],
+                current_phase__is_done_phase=False,
+            ).select_related("pipe", "current_phase")
+        )
+
+        for card in newly_expired:
+            try:
+                from baserow.contrib.pipe.automation.tasks import (
+                    dispatch_pipe_sla_automations,
+                )
+
+                time_exceeded = now - card.sla_pipe_deadline
+                dispatch_pipe_sla_automations(
+                    card=card,
+                    pipe=card.pipe,
+                    sla_status="expired",
+                    deadline=card.sla_pipe_deadline,
+                    breach_time=now,
+                    time_exceeded=time_exceeded,
+                )
+            except Exception:
+                # Automation dispatch failure must not block SLA status update.
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    f"Failed to dispatch expired automation for card {card.id}"
+                )
+
+        # Bulk update expired statuses
         Card.objects.filter(
             sla_pipe_deadline__lt=now,
             sla_pipe_deadline__isnull=False,
@@ -163,8 +194,40 @@ class SLAHandler:
             current_phase__is_done_phase=False,
         ).update(sla_status="expired")
 
-        # 2. Mark late — phase deadline breached but not expired
-        #    Only update cards still "on_time" (expired cards are skipped).
+        # 2. Identify and dispatch LATE automations
+        #    Cards about to become late: phase deadline breached, still on_time.
+        newly_late = list(
+            Card.objects.filter(
+                sla_phase_deadline__lt=now,
+                sla_phase_deadline__isnull=False,
+                sla_status="on_time",
+                current_phase__is_done_phase=False,
+            ).select_related("pipe", "current_phase")
+        )
+
+        for card in newly_late:
+            try:
+                from baserow.contrib.pipe.automation.tasks import (
+                    dispatch_pipe_sla_automations,
+                )
+
+                time_exceeded = now - card.sla_phase_deadline
+                dispatch_pipe_sla_automations(
+                    card=card,
+                    pipe=card.pipe,
+                    sla_status="late",
+                    deadline=card.sla_phase_deadline,
+                    breach_time=now,
+                    time_exceeded=time_exceeded,
+                )
+            except Exception:
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    f"Failed to dispatch late automation for card {card.id}"
+                )
+
+        # Bulk update late statuses
         Card.objects.filter(
             sla_phase_deadline__lt=now,
             sla_phase_deadline__isnull=False,

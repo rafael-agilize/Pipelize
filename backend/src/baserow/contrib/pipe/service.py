@@ -84,6 +84,15 @@ class CardService:
             card.order = Decimal("0.5")  # Appears at top of destination phase
             card.save(update_fields=["current_phase", "order", "updated_on"])
 
+            # Reset SLA automation late_fired flag so the trigger can fire again
+            # in the new phase (Pitfall 6 prevention from 05-RESEARCH.md).
+            # expired_fired is NOT reset — pipe-level SLA is cumulative.
+            from baserow.contrib.pipe.automation.tasks import (
+                reset_pipe_automation_config_on_transition,
+            )
+
+            reset_pipe_automation_config_on_transition(card.id, card.pipe)
+
             CardPhaseHistory.objects.create(
                 card=card,
                 user_id=user.pk,
