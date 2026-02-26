@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Automations** - Wire phase transition and SLA alert events to the existing automation engine (completed 2026-02-26)
 - [x] **Phase 6: Start Form** - Build the pipe entry gate with public guest access (completed 2026-02-26)
 - [x] **Phase 7: Kanban View** - Deliver the full pipe-aware kanban board with SLA badges and drag-drop enforcement (completed 2026-02-26)
-- [ ] **Phase 8: Wire SLA Lifecycle** - Connect SLA deadline initialization, reset, and freeze to card creation and transition code paths (Gap Closure)
+- [x] **Phase 8: Wire SLA Lifecycle** - Connect SLA deadline initialization, reset, and freeze to card creation and transition code paths (Gap Closure) (completed 2026-02-26)
 - [ ] **Phase 9: Fix Rule Modal & Search** - Fix frontend/backend key mismatch in rule violation modal and broken kanban search (Gap Closure)
 
 ## Phase Details
@@ -166,7 +166,7 @@ Plans:
   3. Searching by card title in the kanban filter bar returns matching cards
   4. Search works regardless of how the title field is stored in the card data JSONField
 
-**Plans:** 2 plans in 1 wave
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 09-01-PLAN.md — Fix rule modal key mismatch + blur validation + partial save on cancel (frontend)
@@ -188,5 +188,5 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 | 5. Automations | 2/2 | Complete   | 2026-02-26 |
 | 6. Start Form | 2/2 | Complete   | 2026-02-26 |
 | 7. Kanban View | 4/4 | Complete   | 2026-02-26 |
-| 8. Wire SLA Lifecycle | 0/0 | Pending | |
+| 8. Wire SLA Lifecycle | 2/2 | Complete   | 2026-02-26 |
 | 9. Fix Rule Modal & Search | 0/2 | In Progress | |

@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T22:04:53.805Z"
+last_updated: "2026-02-26T22:08:13.056Z"
 progress:
   total_phases: 9
-  completed_phases: 7
+  completed_phases: 8
   total_plans: 25
-  completed_plans: 22
+  completed_plans: 23
 ---
 
 # Project State
@@ -23,9 +23,9 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 8 of 9 (Wire SLA Lifecycle) — In Progress
-Plan: 1 of 2 in current phase — Plan 08-01 complete
-Status: In Progress
-Last activity: 2026-02-26 — Plan 08-01 complete (SLA lifecycle wired: initialize_deadlines in create_card, freeze/reset/reinitialize in transition_card, approaching status + 75% sweep detection, 5-min interval)
+Plan: 2 of 2 in current phase — Plan 08-02 complete
+Status: Phase 08 Complete
+Last activity: 2026-02-26 — Plan 08-02 complete (Frontend SLA display: approaching amber badge variant, CardDetailPanel with phase/pipe deadlines, time remaining, phase transition timeline, sla_deadline bug fixed)
 
 Progress: [████████████████████] 100%
 
@@ -64,6 +64,7 @@ Progress: [████████████████████] 100%
 | Phase 07-kanban-view P07-03 | 6 | 3 tasks | 8 files |
 | Phase 07-kanban-view P04 | 2 | 2 tasks | 3 files |
 | Phase 08-wire-sla-lifecycle P01 | 8 | 2 tasks | 6 files |
+| Phase 08-wire-sla-lifecycle P02 | 1 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -147,6 +148,7 @@ Recent decisions affecting current work:
 - [Phase 08-wire-sla-lifecycle]: SLA hooks use local imports inside methods to avoid circular import chains
 - [Phase 08-wire-sla-lifecycle]: SLA hook in transition_card executes BEFORE reset_pipe_automation_config_on_transition to prevent stale status
 - [Phase 08-wire-sla-lifecycle]: SLA_CHECK_MINUTES changed from 1 to 5 — 5-minute interval sufficient for state detection accuracy
+- [Phase 08-02]: formatDateTime added alongside existing formatDate — backward compat preserved
 
 ### Pending Todos
 
@@ -161,5 +163,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 08-01-PLAN.md — SLA lifecycle wired into create_card (initialize_deadlines) and transition_card (freeze/reinitialize/reset based on phase type). Approaching status (75% threshold) added to sweep. SLA_CHECK_MINUTES=5. Migration 0016 created.
+Stopped at: Completed 08-02-PLAN.md — Frontend SLA display enhanced: SLABadge approaching amber variant, CardDetailPanel with full SLA context (phase/pipe deadlines, time remaining, phase transition timeline), sla_deadline bug fixed.
 Resume file: None
