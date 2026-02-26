@@ -23,9 +23,9 @@ export default defineNuxtPlugin({
     $registry.register('field', new CNPJFieldType(context))
     $registry.register('field', new ConnectorFieldType(context))
 
-    // Register the kanban Vuex store module
-    if ($store && !$store.hasModule(['pipe', 'kanban'])) {
-      $store.registerModule(['pipe', 'kanban'], kanbanStore)
+    // Register the kanban Vuex store module using the flat path convention
+    if ($store && !$store.hasModule('pipe/kanban')) {
+      $store.registerModuleNuxtSafe('pipe/kanban', kanbanStore)
     }
 
     // Register real-time WebSocket event handlers
