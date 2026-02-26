@@ -164,7 +164,11 @@ Plans: TBD
   3. Searching by card title in the kanban filter bar returns matching cards
   4. Search works regardless of how the title field is stored in the card data JSONField
 
-Plans: TBD
+**Plans:** 2 plans in 1 wave
+
+Plans:
+- [ ] 09-01-PLAN.md — Fix rule modal key mismatch + blur validation + partial save on cancel (frontend)
+- [ ] 09-02-PLAN.md — Fix backend search with dynamic field IDs + drop zone rule hints (backend + frontend)
 
 ## Progress
 
@@ -183,4 +187,4 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 | 6. Start Form | 2/2 | Complete   | 2026-02-26 |
 | 7. Kanban View | 4/4 | Complete   | 2026-02-26 |
 | 8. Wire SLA Lifecycle | 0/0 | Pending | |
-| 9. Fix Rule Modal & Search | 0/0 | Pending | |
+| 9. Fix Rule Modal & Search | 0/2 | In Progress | |
