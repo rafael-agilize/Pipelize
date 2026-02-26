@@ -101,3 +101,8 @@ class PipeConfig(AppConfig):
         from .trash_types import CardTrashableItemType
 
         trash_item_type_registry.register(CardTrashableItemType())
+
+        from baserow.contrib.pipe.registries import phase_rule_type_registry
+        from baserow.contrib.pipe.rule_types import RequiredFieldRuleType
+
+        phase_rule_type_registry.register(RequiredFieldRuleType())

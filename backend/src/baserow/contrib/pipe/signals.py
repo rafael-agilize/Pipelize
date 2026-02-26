@@ -31,3 +31,13 @@ card_restored = Signal()
 
 # sender: CardCommentHandler, comment, card, user
 comment_created = Signal()
+
+# Phase rule lifecycle signals
+# sender: PhaseRuleHandler, rule, user
+phase_rule_created = Signal()
+
+# sender: PhaseRuleHandler, rule, user
+phase_rule_updated = Signal()
+
+# sender: PhaseRuleHandler, rule_id, user
+phase_rule_deleted = Signal()

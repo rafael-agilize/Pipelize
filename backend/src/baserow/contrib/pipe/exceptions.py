@@ -32,3 +32,20 @@ class NestedReplyNotAllowedError(Exception):
 
 class CommentNotFoundError(Exception):
     """Raised when a comment with the given ID does not exist."""
+
+
+class PhaseRuleViolationError(Exception):
+    """
+    Raised when one or more phase rules prevent a card from transitioning.
+
+    Carries a structured payload with details on each failed rule.
+    """
+
+    def __init__(self, failed_rules: list):
+        self.failed_rules = failed_rules
+        count = len(failed_rules)
+        super().__init__(f"Phase rule violation: {count} rule(s) failed")
+
+
+class PhaseRuleNotFoundError(Exception):
+    """Raised when a phase rule with the given ID does not exist."""

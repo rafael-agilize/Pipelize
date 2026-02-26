@@ -12,8 +12,10 @@ from baserow.contrib.pipe.exceptions import (
     NestedReplyNotAllowedError,
     PhaseNotEmptyError,
     PhaseNotFoundError,
+    PhaseRuleNotFoundError,
+    PhaseRuleViolationError,
 )
-from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, Pipe
+from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, PhaseRule, Pipe
 from baserow.contrib.pipe.signals import (
     card_created,
     card_deleted,
@@ -21,6 +23,9 @@ from baserow.contrib.pipe.signals import (
     comment_created,
     phase_created,
     phase_deleted,
+    phase_rule_created,
+    phase_rule_deleted,
+    phase_rule_updated,
     phase_updated,
     phases_reordered,
 )
@@ -411,3 +416,179 @@ class CardCommentHandler:
             .prefetch_related("replies")
             .select_related("user")
         )
+
+
+class PhaseRuleHandler:
+    @classmethod
+    def get_active_rules_for_phase(cls, phase: Phase) -> list:
+        """
+        Returns all active rules for the given phase resolved to their concrete subtypes.
+
+        :param phase: The Phase to get rules for.
+        :return: List of concrete PhaseRule subtype instances.
+        """
+
+        from baserow.core.db import specific_iterator
+
+        qs = PhaseRule.objects.filter(phase=phase, is_active=True).select_related(
+            "content_type"
+        )
+        return list(specific_iterator(qs))
+
+    @classmethod
+    def validate_exit_rules(
+        cls, card, phase: Phase, to_phase: Phase, is_forward: bool
+    ) -> None:
+        """
+        Validates all active exit rules for the given phase.
+
+        Raises PhaseRuleViolationError with a structured payload if any rules fail.
+        Rules with direction="forward" are skipped for backward moves.
+        Rules referencing hidden fields are skipped (visibility safety net).
+
+        :param card: The Card instance being moved.
+        :param phase: The Phase the card is exiting.
+        :param to_phase: The Phase the card is moving to.
+        :param is_forward: True if the card is moving forward (higher order), False for backward.
+        :raises PhaseRuleViolationError: When one or more rules fail.
+        """
+
+        from baserow.contrib.pipe.models import RequiredFieldRule
+
+        active_rules = cls.get_active_rules_for_phase(phase)
+        if not active_rules:
+            return
+
+        visibility = phase.field_visibility or {}
+        failed = []
+
+        for rule in active_rules:
+            rule_type = rule.get_type()
+
+            # Skip forward-only rules when moving backward
+            if (
+                hasattr(rule, "direction")
+                and rule.direction == RequiredFieldRule.DIRECTION_FORWARD
+                and not is_forward
+            ):
+                continue
+
+            # Skip rules referencing hidden fields (visibility safety net)
+            if hasattr(rule, "field_id"):
+                field_visible = visibility.get(str(rule.field_id), True)
+                if not field_visible:
+                    continue
+
+            if not rule_type.validate_exit(card, rule):
+                failed.append(rule_type.get_error_payload(card, rule))
+
+        if failed:
+            raise PhaseRuleViolationError(failed_rules=failed)
+
+    @classmethod
+    def validate_entry_rules(cls, card, to_phase: Phase) -> None:
+        """
+        Validates entry rules for the target phase. Currently a no-op reserved
+        for future rule types.
+
+        :param card: The Card instance being moved.
+        :param to_phase: The Phase the card is entering.
+        """
+
+        pass  # Future extensibility
+
+    @classmethod
+    def get_rule(cls, rule_id: int) -> PhaseRule:
+        """
+        Returns a PhaseRule by its ID, resolved to its concrete subtype.
+
+        :param rule_id: The ID of the rule to retrieve.
+        :raises PhaseRuleNotFoundError: When no rule with the given ID exists.
+        :return: The concrete PhaseRule subtype instance.
+        """
+
+        from baserow.core.db import specific_iterator
+
+        try:
+            qs = PhaseRule.objects.filter(pk=rule_id).select_related("content_type")
+            results = list(specific_iterator(qs))
+            if not results:
+                raise PhaseRuleNotFoundError(
+                    f"PhaseRule with id {rule_id} does not exist."
+                )
+            return results[0]
+        except PhaseRule.DoesNotExist:
+            raise PhaseRuleNotFoundError(
+                f"PhaseRule with id {rule_id} does not exist."
+            )
+
+    @classmethod
+    def create_rule(cls, user, phase: Phase, rule_type_name: str, data: dict) -> PhaseRule:
+        """
+        Creates a new phase rule of the given type.
+
+        :param user: The user performing the operation.
+        :param phase: The Phase to create the rule for.
+        :param rule_type_name: The rule type identifier (e.g. "required_field").
+        :param data: Dict of rule-specific field values.
+        :return: The created concrete PhaseRule subtype instance.
+        """
+
+        from baserow.contrib.pipe.registries import phase_rule_type_registry
+
+        rule_type = phase_rule_type_registry.get(rule_type_name)
+        model_class = rule_type.model_class
+
+        with transaction.atomic():
+            create_kwargs = {"phase": phase}
+            allowed = set(rule_type.allowed_fields) - {"type"}
+            for field in allowed:
+                if field in data:
+                    create_kwargs[field] = data[field]
+            rule = model_class.objects.create(**create_kwargs)
+            phase_rule_created.send(PhaseRuleHandler, rule=rule, user=user)
+
+        return rule
+
+    @classmethod
+    def update_rule(cls, user, rule: PhaseRule, data: dict) -> PhaseRule:
+        """
+        Updates a phase rule with the provided data.
+
+        :param user: The user performing the operation.
+        :param rule: The concrete PhaseRule instance to update.
+        :param data: Dict of fields to update.
+        :return: The updated PhaseRule instance.
+        """
+
+        rule_type = rule.get_type()
+        allowed = set(rule_type.allowed_fields) - {"type"}
+
+        with transaction.atomic():
+            update_fields = []
+            for field in allowed:
+                if field in data:
+                    setattr(rule, field, data[field])
+                    update_fields.append(field)
+            if update_fields:
+                update_fields.append("updated_on")
+                rule.save(update_fields=update_fields)
+            phase_rule_updated.send(PhaseRuleHandler, rule=rule, user=user)
+
+        return rule
+
+    @classmethod
+    def delete_rule(cls, user, rule: PhaseRule) -> None:
+        """
+        Deletes a phase rule.
+
+        :param user: The user performing the operation.
+        :param rule: The concrete PhaseRule instance to delete.
+        """
+
+        with transaction.atomic():
+            rule_id = rule.pk
+            rule.delete()
+            phase_rule_deleted.send(
+                PhaseRuleHandler, rule_id=rule_id, user=user
+            )

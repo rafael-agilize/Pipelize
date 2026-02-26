@@ -1,6 +1,8 @@
 from datetime import time as dtime
 from decimal import Decimal
+from functools import cached_property
 
+from django.contrib.contenttypes.models import ContentType
 from django.conf import settings
 from django.db import models
 
@@ -8,7 +10,9 @@ from baserow.core.mixins import (
     CreatedAndUpdatedOnMixin,
     HierarchicalModelMixin,
     OrderableMixin,
+    PolymorphicContentTypeMixin,
     TrashableModelMixin,
+    WithRegistry,
 )
 from baserow.core.models import Application
 
@@ -214,6 +218,73 @@ class WorkCalendar(models.Model):
 
     def __str__(self):
         return f"WorkCalendar(pipe={self.pipe_id}, tz={self.timezone})"
+
+
+class PhaseRule(
+    CreatedAndUpdatedOnMixin, PolymorphicContentTypeMixin, models.Model, WithRegistry
+):
+    """
+    Base polymorphic model for phase transition rules.
+    Mirrors the FieldRule pattern — concrete subtypes extend this model.
+    """
+
+    phase = models.ForeignKey(
+        "pipe.Phase",
+        on_delete=models.CASCADE,
+        related_name="rules",
+        help_text="The phase this rule governs (exit rules).",
+    )
+    is_active = models.BooleanField(
+        default=True,
+        help_text="Allows to enable/disable a phase rule without deleting it.",
+    )
+    content_type = models.ForeignKey(
+        ContentType,
+        verbose_name="content type",
+        related_name="phase_rule",
+        on_delete=models.CASCADE,
+    )
+
+    @cached_property
+    def type(self):
+        return self.get_type().type
+
+    @staticmethod
+    def get_type_registry():
+        from baserow.contrib.pipe.registries import phase_rule_type_registry
+
+        return phase_rule_type_registry
+
+    class Meta:
+        db_table = "pipe_phase_rule"
+        ordering = ["id"]
+
+
+class RequiredFieldRule(PhaseRule):
+    """
+    A phase rule that requires a specific field to be non-empty before the card
+    can exit the phase.
+    """
+
+    DIRECTION_FORWARD = "forward"
+    DIRECTION_ANY = "any"
+    DIRECTION_CHOICES = [
+        (DIRECTION_FORWARD, "Forward only"),
+        (DIRECTION_ANY, "Any direction"),
+    ]
+
+    field_id = models.PositiveIntegerField(
+        help_text="The pipe field ID that must be non-empty before exit."
+    )
+    direction = models.CharField(
+        max_length=16,
+        choices=DIRECTION_CHOICES,
+        default=DIRECTION_FORWARD,
+        help_text="Whether this rule applies only to forward moves or any direction.",
+    )
+
+    class Meta:
+        db_table = "pipe_required_field_rule"
 
 
 class CardComment(
