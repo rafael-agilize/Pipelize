@@ -114,11 +114,11 @@ Plans:
   2. A logged-in user can fill the Start Form and a card is created in the first phase with the submitted field values
   3. An admin can generate a public shareable link for the Start Form that works without a Baserow account
   4. A guest user who submits the Start Form via the public link sees a confirmation and a card is created in the first phase automatically
-**Plans**: TBD
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 06-01: StartForm model (pipe-bound, locked to Phase 1), StartForm REST API, admin configuration UI for field selection
-- [ ] 06-02: Public guest access mode — shareable link generation, unauthenticated form submission endpoint, card creation in Phase 1 via CardService, submission confirmation UX
+- [ ] 06-01-PLAN.md — StartForm model + migration, StartFormHandler (get/update/submit), admin config REST API (GET/PATCH), authenticated submission endpoint, auto-create on pipe init, user=None safety in CardHandler (Wave 1)
+- [ ] 06-02-PLAN.md — Public guest access: AllowAny endpoints with IP rate limiting, standalone Vue form page at /start-form/:token, API service, confirmation UX, "Powered by Baserow" footer (Wave 2)
 
 ### Phase 7: Kanban View
 **Goal**: Users see all phases as columns with cards in each, can drag cards between phases (with rule enforcement), and see SLA status at a glance — the complete workflow experience is visible in one view
