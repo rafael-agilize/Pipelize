@@ -108,6 +108,7 @@ class Card(
         indexes = [
             models.Index(fields=["pipe", "current_phase", "order"]),
             models.Index(fields=["pipe", "card_number"]),
+            models.Index(fields=["current_phase", "trashed"], name="pipe_card_kanban_idx"),
         ]
         unique_together = [("pipe", "card_number")]
 
