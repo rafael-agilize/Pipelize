@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T17:35:43.202Z"
+last_updated: "2026-02-26T18:53:56.514Z"
 progress:
   total_phases: 7
   completed_phases: 7
-  total_plans: 20
-  completed_plans: 20
+  total_plans: 21
+  completed_plans: 21
 ---
 
 # Project State
@@ -23,9 +23,9 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 7 of 7 (Kanban View) — COMPLETE
-Plan: 3 of 3 in current phase — Plan 07-03 complete
+Plan: 4 of 4 in current phase — Plan 07-04 complete
 Status: Complete
-Last activity: 2026-02-26 — Plan 07-03 complete (Card interactions: CardPreviewPopover tippy hover, CardDetailPanel slide-in with inline editing, CardDetailTimeline unified feed, RuleFillModal phase rule gate, 4 files created)
+Last activity: 2026-02-26 — Plan 07-04 complete (UAT bug fixes: card-level API URL prefix, tippy popover CSS visibility, backend search filter. 4 UAT issues resolved: #5 #10 #11 #12)
 
 Progress: [████████████████████] 100%
 
@@ -62,6 +62,7 @@ Progress: [████████████████████] 100%
 | Phase 07-kanban-view P01 | 6 | 2 tasks | 10 files |
 | Phase 07-kanban-view P02 | 13 | 2 tasks | 14 files |
 | Phase 07-kanban-view P07-03 | 6 | 3 tasks | 8 files |
+| Phase 07-kanban-view P04 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -140,6 +141,8 @@ Recent decisions affecting current work:
 - [Phase 07-02]: extendPages consolidated into single callback; container restart required for route changes
 - [Phase 07-03]: [07-03]: tippy.js content uses function form for fresh DOM reference; CardPreviewPopover hidden via display:none for DOM access without lifecycle issues
 - [Phase 07-03]: [07-03]: KanbanService(this.$client) in components — matches core pattern; cancelDrag() before ruleFillData set (Pitfall 4 compliant)
+- [Phase 07-04]: Keep scoped display:none rule intact for popover - only override via global tippy selector when element is appended to document.body
+- [Phase 07-04]: data__title__icontains for backend search - Django JSONField supports nested key lookups with standard field lookups
 
 ### Pending Todos
 
@@ -154,5 +157,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 07-03-PLAN.md — Card interactions: CardPreviewPopover (tippy.js hover), CardDetailPanel (slide-in + inline editing), CardDetailTimeline (unified activity feed), RuleFillModal (phase rule gate). Phase 7 complete.
+Stopped at: Completed 07-04-PLAN.md — UAT bug fixes: card-level API URL prefix (/pipe/pipe/cards/), tippy popover CSS visibility (global override), backend title search filter. All 4 UAT issues closed. Phase 7 fully complete.
 Resume file: None
