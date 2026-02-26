@@ -1,10 +1,28 @@
+from django.utils import timezone
 from rest_framework import serializers
 
 from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory
 
+# SLA indicator color mapping (per CONTEXT.md: three colors for three statuses)
+_SLA_INDICATOR_COLORS = {
+    "on_time": "green",
+    "late": "yellow",
+    "expired": "red",
+}
+
 
 class CardSerializer(serializers.ModelSerializer):
-    """Serializer for full card detail responses."""
+    """
+    Serializer for full card detail responses.
+
+    Includes SLA status fields (sla_status, sla_phase_deadline, sla_pipe_deadline,
+    sla_time_remaining_seconds, sla_indicator_color) for card detail view.
+    SLA fields are intentionally NOT included in board/kanban list views to keep
+    the board view clean (per CONTEXT.md decision).
+    """
+
+    sla_time_remaining_seconds = serializers.SerializerMethodField(read_only=True)
+    sla_indicator_color = serializers.SerializerMethodField(read_only=True)
 
     class Meta:
         model = Card
@@ -18,6 +36,12 @@ class CardSerializer(serializers.ModelSerializer):
             "created_on",
             "updated_on",
             "order",
+            # SLA status fields (card detail only)
+            "sla_status",
+            "sla_phase_deadline",
+            "sla_pipe_deadline",
+            "sla_time_remaining_seconds",
+            "sla_indicator_color",
         ]
         read_only_fields = [
             "id",
@@ -27,7 +51,29 @@ class CardSerializer(serializers.ModelSerializer):
             "created_by_id",
             "created_on",
             "updated_on",
+            "sla_status",
+            "sla_phase_deadline",
+            "sla_pipe_deadline",
+            "sla_time_remaining_seconds",
+            "sla_indicator_color",
         ]
+
+    def get_sla_time_remaining_seconds(self, obj):
+        """
+        Compute seconds remaining until the most relevant deadline.
+
+        Phase deadline is used when available; falls back to pipe deadline.
+        Returns a negative integer when overdue. Returns None if no deadline.
+        """
+        now = timezone.now()
+        deadline = obj.sla_phase_deadline or obj.sla_pipe_deadline
+        if not deadline:
+            return None
+        return int((deadline - now).total_seconds())
+
+    def get_sla_indicator_color(self, obj):
+        """Return color code: green (on_time), yellow (late), red (expired)."""
+        return _SLA_INDICATOR_COLORS.get(obj.sla_status, "green")
 
 
 class CreateCardSerializer(serializers.Serializer):

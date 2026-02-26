@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 
 from baserow.contrib.pipe.api.cards.views import (
     CardCommentListView,
@@ -16,6 +16,9 @@ from baserow.contrib.pipe.api.phases.views import (
 app_name = "baserow.contrib.pipe.api"
 
 urlpatterns = [
+    # SLA settings endpoints
+    path("", include("baserow.contrib.pipe.api.sla.urls")),
+
     # Phase endpoints
     path(
         "pipe/<int:pipe_id>/phases/",
