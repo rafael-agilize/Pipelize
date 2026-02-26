@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T16:16:00.000Z"
+last_updated: "2026-02-26T16:26:00.000Z"
 progress:
   total_phases: 7
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 20
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 # Project State
@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 
 ## Current Position
 
-Phase: 6 of 7 (Start Form)
-Plan: 1 of 2 in current phase — Plan 06-01 complete
+Phase: 6 of 7 (Start Form) — COMPLETE
+Plan: 2 of 2 in current phase — Plan 06-02 complete
 Status: In progress
-Last activity: 2026-02-26 — Plan 06-01 complete (StartForm model, migration 0013, handler, REST API GET/PATCH/POST endpoints, auto-creation on pipe init)
+Last activity: 2026-02-26 — Plan 06-02 complete (Public AllowAny endpoints, IP throttling, standalone Vue form page at /start-form/:token, service, guest field components)
 
-Progress: [█████████████████] 80%
+Progress: [██████████████████] 85%
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Progress: [█████████████████] 80%
 | Phase 05-automations P02 | 6 | 2 tasks | 7 files |
 | Phase 05-automations P03 | 3 | 2 tasks | 3 files |
 | Phase 06-start-form P01 | 7 | 2 tasks | 11 files |
+| Phase 06-start-form P02 | 4 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -123,6 +124,10 @@ Recent decisions affecting current work:
 - [06-01]: field_options JSONField array order IS the form field order — no separate order column needed, drag-to-reorder is a PATCH with reordered array
 - [06-01]: user=None guarded in CardHandler.create_card() now (not deferred to 06-02) — cleaner than a last-minute patch
 - [06-01]: migration numbered 0013 (plan said 0007 — pre-existing migrations already used 0007-0012)
+- [06-02]: AllowAny + authentication_classes=[] on public views — disables JWT auth entirely for token-based endpoints
+- [06-02]: REST_FRAMEWORK.setdefault('DEFAULT_THROTTLE_RATES') — additive pattern ensures start_form_anon registered regardless of concurrent-user throttle config
+- [06-02]: /start-form/:token route path avoids collision with database module /form/:slug
+- [06-02]: definePageMeta({ layout: false }) — no Baserow app chrome for standalone public form page
 
 ### Pending Todos
 
@@ -137,5 +142,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 06-01-PLAN.md — StartForm model (migration 0013), handler with get/update/submit, REST API at /api/pipe/{id}/start-form/ and /submit/, auto-created on pipe init. user=None guarded in CardHandler.create_card().
+Stopped at: Completed 06-02-PLAN.md — Public AllowAny endpoints (GET meta + POST submit) with StartFormAnonThrottle, standalone Vue page /start-form/:token, startForm.js service, StartFormGuestField, StartFormSubmitted, StartFormPoweredBy components. Phase 6 complete.
 Resume file: None
