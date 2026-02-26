@@ -45,10 +45,10 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### SLA Governance
 
-- [ ] **SLA-01**: Admin can set a time limit (lead time) per phase
-- [ ] **SLA-02**: Admin can set an end-to-end time limit per pipe
-- [ ] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
-- [ ] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
+- [x] **SLA-01**: Admin can set a time limit (lead time) per phase
+- [x] **SLA-02**: Admin can set an end-to-end time limit per pipe
+- [x] **SLA-03**: System marks cards as "late" when phase lead time is exceeded
+- [x] **SLA-04**: System marks cards as "expired" when pipe-level time limit is exceeded
 - [x] **SLA-05**: Admin can configure a Work Calendar (business hours, weekends, holidays)
 - [x] **SLA-06**: SLA calculations respect business hours only (exclude non-working time)
 - [ ] **SLA-07**: Cards display visual SLA indicators (yellow for late, red for expired)
@@ -149,10 +149,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CARD-07 | Phase 2 | Complete |
 | CARD-08 | Phase 2 | Complete |
 | CARD-09 | Phase 2 | Complete |
-| SLA-01 | Phase 3 | Pending |
-| SLA-02 | Phase 3 | Pending |
-| SLA-03 | Phase 3 | Pending |
-| SLA-04 | Phase 3 | Pending |
+| SLA-01 | Phase 3 | Complete |
+| SLA-02 | Phase 3 | Complete |
+| SLA-03 | Phase 3 | Complete |
+| SLA-04 | Phase 3 | Complete |
 | SLA-05 | Phase 3 | Complete |
 | SLA-06 | Phase 3 | Complete |
 | SLA-07 | Phase 3 | Pending |

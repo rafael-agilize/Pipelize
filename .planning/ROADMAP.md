@@ -148,7 +148,7 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete | 2026-02-25 |
 | 2. Core Models | 4/4 | Complete   | 2026-02-25 |
-| 3. SLA Governance | 1/3 | In Progress|  |
+| 3. SLA Governance | 2/3 | In Progress|  |
 | 4. Phase Rules | 0/2 | Not started | - |
 | 5. Automations | 0/2 | Not started | - |
 | 6. Start Form | 0/2 | Not started | - |
