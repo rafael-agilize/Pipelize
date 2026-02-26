@@ -72,11 +72,11 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 
 ### Pipe Kanban View
 
-- [ ] **VIEW-01**: Dedicated Kanban board view showing cards grouped by phases as columns
+- [x] **VIEW-01**: Dedicated Kanban board view showing cards grouped by phases as columns
 - [ ] **VIEW-02**: Drag-and-drop card movement between phases (enforces phase rules)
 - [ ] **VIEW-03**: SLA visual indicators on kanban cards (color-coded status)
 - [ ] **VIEW-04**: Card preview on hover/click within kanban view
-- [ ] **VIEW-05**: Kanban view supports filtering and sorting cards
+- [x] **VIEW-05**: Kanban view supports filtering and sorting cards
 
 ## v1.1 Requirements
 
@@ -170,11 +170,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FORM-02 | Phase 6 | Complete |
 | FORM-03 | Phase 6 | Complete |
 | FORM-04 | Phase 6 | Complete |
-| VIEW-01 | Phase 7 | Pending |
+| VIEW-01 | Phase 7 | Complete |
 | VIEW-02 | Phase 7 | Pending |
 | VIEW-03 | Phase 7 | Pending |
 | VIEW-04 | Phase 7 | Pending |
-| VIEW-05 | Phase 7 | Pending |
+| VIEW-05 | Phase 7 | Complete |
 
 **Coverage:**
 - v1.0 requirements: 47 total

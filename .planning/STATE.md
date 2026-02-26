@@ -8,7 +8,7 @@ progress:
   total_phases: 7
   completed_phases: 6
   total_plans: 20
-  completed_plans: 17
+  completed_plans: 18
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 6 — Start Form
+**Current focus:** Phase 7 — Kanban View
 
 ## Current Position
 
-Phase: 6 of 7 (Start Form) — COMPLETE
-Plan: 2 of 2 in current phase — Plan 06-02 complete
+Phase: 7 of 7 (Kanban View) — In Progress
+Plan: 1 of 3 in current phase — Plan 07-01 complete
 Status: In progress
-Last activity: 2026-02-26 — Plan 06-02 complete (Public AllowAny endpoints, IP throttling, standalone Vue form page at /start-form/:token, service, guest field components)
+Last activity: 2026-02-26 — Plan 07-01 complete (Kanban board API endpoint with per-phase pagination, filter/sort, SLA graceful degradation, composite index migration, 11 tests)
 
-Progress: [██████████████████] 85%
+Progress: [███████████████████] 90%
 
 ## Performance Metrics
 
@@ -59,6 +59,7 @@ Progress: [██████████████████] 85%
 | Phase 05-automations P03 | 3 | 2 tasks | 3 files |
 | Phase 06-start-form P01 | 7 | 2 tasks | 11 files |
 | Phase 06-start-form P02 | 4 | 2 tasks | 10 files |
+| Phase 07-kanban-view P01 | 6 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -128,6 +129,9 @@ Recent decisions affecting current work:
 - [06-02]: REST_FRAMEWORK.setdefault('DEFAULT_THROTTLE_RATES') — additive pattern ensures start_form_anon registered regardless of concurrent-user throttle config
 - [06-02]: /start-form/:token route path avoids collision with database module /form/:slug
 - [06-02]: definePageMeta({ layout: false }) — no Baserow app chrome for standalone public form page
+- [07-01]: ListPhasesOperationType used for kanban permission check — pipe-scope context, not phase-scope (ListCardsOperationType requires pipe_phase context)
+- [07-01]: UserNotInWorkspace caught explicitly in kanban view and returned as 400 — consistent with other pipe API views
+- [07-01]: Kanban migration numbered 0014 (plan said 0004 — pre-existing migrations 0004-0013 already used)
 
 ### Pending Todos
 
@@ -142,5 +146,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 06-02-PLAN.md — Public AllowAny endpoints (GET meta + POST submit) with StartFormAnonThrottle, standalone Vue page /start-form/:token, startForm.js service, StartFormGuestField, StartFormSubmitted, StartFormPoweredBy components. Phase 6 complete.
+Stopped at: Completed 07-01-PLAN.md — Kanban board API endpoint (GET /api/pipe/pipe/{id}/kanban/) with serializers, per-phase pagination, filter/sort, SLA graceful degradation, composite index migration 0014, 11 pytest tests.
 Resume file: None
