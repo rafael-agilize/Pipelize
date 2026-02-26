@@ -235,12 +235,11 @@ export const actions = {
     commit('CLEAR_DRAG_STATE')
   },
 
-  async applyFilters({ commit, dispatch }, { filters = {}, orderBy = 'order' }) {
+  async applyFilters({ commit, dispatch, state: s }, { filters = {}, orderBy = 'order' }) {
     commit('SET_FILTERS', filters)
     commit('SET_ORDER_BY', orderBy)
-    const pipeId = useNuxtApp().$store?.state?.['pipe/kanban']?.pipeId
-    if (pipeId) {
-      await dispatch('fetchBoard', { pipeId })
+    if (s.pipeId) {
+      await dispatch('fetchBoard', { pipeId: s.pipeId })
     }
   },
 }
