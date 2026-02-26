@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T14:07:02.520Z"
+last_updated: "2026-02-26T14:14:21.704Z"
 progress:
   total_phases: 7
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 19
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 5 of 7 (Automations)
-Plan: 1 of 2 in current phase — Plan 05-01 complete
+Plan: 2 of 2 in current phase — Plan 05-02 complete (Phase 5 DONE)
 Status: In progress
-Last activity: 2026-02-26 — Plan 05-01 complete (Pipe automation trigger nodes: OnCardEntersPhaseTriggerNodeType, OnCardLeavesPhaseTriggerNodeType, PipeCardDataProviderType, signal-based dispatch from card_phase_changed, recursion depth cap 3, migration 0011 applied)
+Last activity: 2026-02-26 — Plan 05-02 complete (SLA automation nodes: SLALateTriggerNodeType, SLAExpiredTriggerNodeType, PipeAutomationConfig atomic once-only firing, dispatch_pipe_sla_automations Celery helper, migration 0012 applied)
 
-Progress: [███████████████] 72%
+Progress: [████████████████] 78%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [███████████████] 72%
 | Phase 04-phase-rules P01 | 4 | 2 tasks | 13 files |
 | Phase 04-phase-rules P02 | 2 | 2 tasks | 6 files |
 | Phase 05-automations P01 | 4 | 2 tasks | 9 files |
+| Phase 05-automations P02 | 6 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -109,6 +110,10 @@ Recent decisions affecting current work:
 - [Phase 05-01]: Service types registered BEFORE node types in PipeConfig.ready() — after_register() calls start_listening() which requires service_type_registry to already have the service type
 - [Phase 05-01]: card_phase_changed imported inside methods (not at module level) — avoids circular imports between pipe.signals and pipe.automation.service_types
 - [Phase 05-01]: Wildcard phase support via Q(phase__isnull=True) | Q(phase=target_phase) — allows admins to trigger on any phase transition
+- [05-02]: SLA trigger service types use programmatic dispatch (no signal) — SLA events originate from Celery sweep, not Django signals
+- [05-02]: PipeAutomationConfig.card_id is PositiveIntegerField (not FK) — avoids cascade complexity, consistent with ConnectorField pattern
+- [05-02]: dispatch_pipe_sla_automations wraps in transaction.atomic() with select_for_update — guarantees once-only firing under concurrent Celery workers
+- [05-02]: reset_pipe_automation_config_on_transition resets late_fired but NOT expired_fired — phase SLA is per-phase, pipe SLA is cumulative
 
 ### Pending Todos
 
@@ -123,5 +128,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 05-01-PLAN.md — Pipe automation trigger nodes registered: OnCardEntersPhaseTriggerNodeType, OnCardLeavesPhaseTriggerNodeType, PipeCardDataProviderType, signal-based dispatch from card_phase_changed, recursion depth cap 3, wildcard phase support, migration 0011 applied.
+Stopped at: Completed 05-02-PLAN.md — SLA automation nodes registered: SLALateTriggerNodeType, SLAExpiredTriggerNodeType, PipeAutomationConfig atomic once-only firing, dispatch_pipe_sla_automations Celery helper, reset_pipe_automation_config_on_transition, migration 0012 applied. Phase 5 complete.
 Resume file: None
