@@ -113,10 +113,16 @@ class PipeConfig(AppConfig):
         from baserow.contrib.pipe.automation.service_types import (
             PipeCardEntersPhaseTriggerServiceType,
             PipeCardLeavesPhaseTriggerServiceType,
+            SLAExpiredTriggerServiceType,
+            SLALateTriggerServiceType,
         )
 
         service_type_registry.register(PipeCardEntersPhaseTriggerServiceType())
         service_type_registry.register(PipeCardLeavesPhaseTriggerServiceType())
+
+        # --- SLA Automation: Service types FIRST ---
+        service_type_registry.register(SLALateTriggerServiceType())
+        service_type_registry.register(SLAExpiredTriggerServiceType())
 
         # --- Pipe Automation: Node types SECOND (after_register calls start_listening) ---
         from baserow.contrib.automation.nodes.registries import (
@@ -126,10 +132,16 @@ class PipeConfig(AppConfig):
         from baserow.contrib.pipe.automation.node_types import (
             OnCardEntersPhaseTriggerNodeType,
             OnCardLeavesPhaseTriggerNodeType,
+            SLAExpiredTriggerNodeType,
+            SLALateTriggerNodeType,
         )
 
         automation_node_type_registry.register(OnCardEntersPhaseTriggerNodeType())
         automation_node_type_registry.register(OnCardLeavesPhaseTriggerNodeType())
+
+        # --- SLA Automation: Node types SECOND ---
+        automation_node_type_registry.register(SLALateTriggerNodeType())
+        automation_node_type_registry.register(SLAExpiredTriggerNodeType())
 
         # --- Pipe Automation: Data provider ---
         from baserow.contrib.automation.data_providers.registries import (
