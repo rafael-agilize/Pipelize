@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T14:14:21.704Z"
+last_updated: "2026-02-26T15:06:30.333Z"
 progress:
   total_phases: 7
   completed_phases: 5
-  total_plans: 19
-  completed_plans: 14
+  total_plans: 20
+  completed_plans: 15
 ---
 
 # Project State
@@ -23,9 +23,9 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 ## Current Position
 
 Phase: 5 of 7 (Automations)
-Plan: 2 of 2 in current phase — Plan 05-02 complete (Phase 5 DONE)
+Plan: 3 of 3 in current phase — Plan 05-03 complete (Phase 5 DONE)
 Status: In progress
-Last activity: 2026-02-26 — Plan 05-02 complete (SLA automation nodes: SLALateTriggerNodeType, SLAExpiredTriggerNodeType, PipeAutomationConfig atomic once-only firing, dispatch_pipe_sla_automations Celery helper, migration 0012 applied)
+Last activity: 2026-02-26 — Plan 05-03 complete (Automation gap closure: recursion depth cap fixed, SLA sweep wired to dispatch_pipe_sla_automations, transition_card resets PipeAutomationConfig.late_fired)
 
 Progress: [████████████████] 78%
 
@@ -56,6 +56,7 @@ Progress: [████████████████] 78%
 | Phase 04-phase-rules P02 | 2 | 2 tasks | 6 files |
 | Phase 05-automations P01 | 4 | 2 tasks | 9 files |
 | Phase 05-automations P02 | 6 | 2 tasks | 7 files |
+| Phase 05-automations P03 | 3 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -114,6 +115,9 @@ Recent decisions affecting current work:
 - [05-02]: PipeAutomationConfig.card_id is PositiveIntegerField (not FK) — avoids cascade complexity, consistent with ConnectorField pattern
 - [05-02]: dispatch_pipe_sla_automations wraps in transaction.atomic() with select_for_update — guarantees once-only firing under concurrent Celery workers
 - [05-02]: reset_pipe_automation_config_on_transition resets late_fired but NOT expired_fired — phase SLA is per-phase, pipe SLA is cumulative
+- [Phase 05-03]: _dispatch_depth flows through Django signal kwargs — recursion depth cap now reads from signal, not hardcoded 0
+- [Phase 05-03]: run_sla_sweep uses identify-then-dispatch pattern — collect newly-breached cards before bulk update so automations fire once per breach
+- [Phase 05-03]: reset_pipe_automation_config_on_transition inside transaction.atomic() in transition_card — reset rolls back with failed transition
 
 ### Pending Todos
 
@@ -128,5 +132,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 05-02-PLAN.md — SLA automation nodes registered: SLALateTriggerNodeType, SLAExpiredTriggerNodeType, PipeAutomationConfig atomic once-only firing, dispatch_pipe_sla_automations Celery helper, reset_pipe_automation_config_on_transition, migration 0012 applied. Phase 5 complete.
+Stopped at: Completed 05-03-PLAN.md — Automation gap closure: recursion depth cap fixed (_dispatch_depth through signal kwargs), SLA sweep wired to dispatch_pipe_sla_automations, transition_card resets PipeAutomationConfig.late_fired. Phase 5 fully complete.
 Resume file: None
