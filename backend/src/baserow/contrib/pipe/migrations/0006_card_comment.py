@@ -6,7 +6,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("pipe", "0003_card_history"),
+        ("pipe", "0005_card_history"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

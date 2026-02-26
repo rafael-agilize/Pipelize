@@ -21,16 +21,27 @@ class PipeApplicationType(ApplicationType):
 
     def init_application(self, user, application: Pipe) -> None:
         """
-        Called after a new pipe application is created. Creates the three default
-        phases: To Do, In Progress, Done.
-
-        :param user: The user that created the pipe.
-        :param application: The newly created Pipe instance.
+        Called when init_with_data=True. Creates default phases.
+        Also called from after_create to ensure defaults always exist.
         """
 
         from baserow.contrib.pipe.handler import PhaseHandler
 
         PhaseHandler.create_default_phases(user=user, pipe=application)
+
+    def after_create(self, instance, values):
+        """
+        Always called after pipe creation. Ensures default phases exist
+        even when init_with_data=False.
+        """
+
+        from baserow.contrib.pipe.models import Phase
+
+        pipe = instance.specific
+        if not Phase.objects.filter(pipe=pipe).exists():
+            from baserow.contrib.pipe.handler import PhaseHandler
+
+            PhaseHandler.create_default_phases(user=None, pipe=pipe)
 
     def get_api_urls(self):
         from .api import urls as api_urls

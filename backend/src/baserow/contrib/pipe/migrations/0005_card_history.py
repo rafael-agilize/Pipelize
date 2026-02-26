@@ -8,7 +8,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("pipe", "0002_phase"),
+        ("pipe", "0004_phase"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

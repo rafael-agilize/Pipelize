@@ -5,7 +5,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("pipe", "0001_initial"),
+        ("pipe", "0003_cpf_cnpj_connector_fields"),
     ]
 
     operations = [
