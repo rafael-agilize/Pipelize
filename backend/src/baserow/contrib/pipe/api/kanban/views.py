@@ -7,7 +7,8 @@ from rest_framework.views import APIView
 
 from baserow.api.schemas import get_error_schema
 from baserow.contrib.pipe.models import Card, Pipe
-from baserow.contrib.pipe.operations import ListCardsOperationType
+from baserow.contrib.pipe.operations import ListPhasesOperationType
+from baserow.core.exceptions import UserNotInWorkspace
 from baserow.core.handler import CoreHandler
 
 from .serializers import KanbanBoardSerializer, KanbanColumnSerializer
@@ -61,13 +62,23 @@ class PipeKanbanBoardView(APIView):
                 status=404,
             )
 
-        # Permission check at pipe level — kanban reads all cards in the pipe
-        CoreHandler().check_permissions(
-            request.user,
-            ListCardsOperationType.type,
-            workspace=pipe.workspace,
-            context=pipe,
-        )
+        # Permission check at pipe level — kanban reads all phases and cards
+        # Uses ListPhasesOperationType (pipe-scope) since we read across all phases
+        try:
+            CoreHandler().check_permissions(
+                request.user,
+                ListPhasesOperationType.type,
+                workspace=pipe.workspace,
+                context=pipe,
+            )
+        except UserNotInWorkspace:
+            return Response(
+                {
+                    "error": "ERROR_USER_NOT_IN_GROUP",
+                    "detail": "The user does not belong to this workspace.",
+                },
+                status=400,
+            )
 
         # Parse pagination query params
         try:
@@ -91,6 +102,11 @@ class PipeKanbanBoardView(APIView):
                 if json_path.endswith("__isnull"):
                     value = value.lower() == "true"
                 base_card_qs = base_card_qs.filter(**{json_path: value})
+
+        # Apply search param (filter by card title)
+        search = request.GET.get("search", "").strip()
+        if search:
+            base_card_qs = base_card_qs.filter(data__title__icontains=search)
 
         # Apply order_by (same validation as CardListView)
         sort_field = request.GET.get("order_by", "order")
