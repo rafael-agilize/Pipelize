@@ -75,6 +75,35 @@ class CardSerializer(serializers.ModelSerializer):
         """Return color code: green (on_time), yellow (late), red (expired)."""
         return _SLA_INDICATOR_COLORS.get(obj.sla_status, "green")
 
+    def to_representation(self, instance):
+        """
+        Filters the card's data dict by the current phase's field_visibility config.
+
+        Fields explicitly set to False in the phase's field_visibility map are removed
+        from the response's data dict. Fields absent from the map default to visible
+        (locked decision: "All fields visible by default").
+
+        Only the `data` dict is filtered — system fields (id, card_number,
+        current_phase, etc.) are always included.
+
+        Visibility only affects READ responses — hidden fields can still be SET
+        via the API (locked decision from research).
+        """
+
+        data = super().to_representation(instance)
+        phase = getattr(instance, "current_phase", None)
+        if phase is not None and hasattr(phase, "field_visibility"):
+            vis_config = phase.field_visibility or {}
+            if vis_config and "data" in data and isinstance(data["data"], dict):
+                # Keep a field if it is absent from vis_config (default=visible)
+                # or if it is explicitly set to True.
+                data["data"] = {
+                    k: v
+                    for k, v in data["data"].items()
+                    if vis_config.get(k, True)
+                }
+        return data
+
 
 class CreateCardSerializer(serializers.Serializer):
     """Serializer for card creation requests."""

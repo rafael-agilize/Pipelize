@@ -181,8 +181,7 @@ class PhaseView(APIView):
         },
     )
     @map_exceptions({PhaseNotFoundError: ERROR_PHASE_NOT_FOUND})
-    @validate_body(UpdatePhaseSerializer)
-    def patch(self, request, data: dict, phase_id: int):
+    def patch(self, request, phase_id: int):
         """Update a single phase by ID."""
 
         phase = PhaseHandler.get_phase(phase_id)
@@ -192,6 +191,15 @@ class PhaseView(APIView):
             workspace=phase.pipe.workspace,
             context=phase,
         )
+
+        # Pass phase in serializer context so UpdatePhaseSerializer can validate
+        # the hidden+required contradiction (field_visibility cross-validation).
+        serializer = UpdatePhaseSerializer(
+            data=request.data, context={"phase": phase}
+        )
+        serializer.is_valid(raise_exception=True)
+        data = serializer.validated_data
+
         phase = PhaseHandler.update_phase(
             user=request.user,
             phase=phase,
