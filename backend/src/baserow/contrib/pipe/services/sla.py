@@ -15,6 +15,8 @@ Priority rule (CONTEXT.md):
   expired is set when pipe deadline is breached;
   late is set when phase deadline is breached but pipe deadline is still valid.
 """
+from datetime import timedelta
+
 from django.utils import timezone
 
 from baserow.contrib.pipe.services.business_hours import BusinessHoursCalculator
@@ -112,9 +114,9 @@ class SLAHandler:
         else:
             card.sla_phase_deadline = None
 
-        # Reset phase-late status — the card has a fresh window in the new phase.
-        # Keep "expired" if pipe deadline already breached (run_sla_sweep handles that).
-        if card.sla_status == "late":
+        # Reset phase-late or approaching status — the card has a fresh window in the
+        # new phase. Keep "expired" if pipe deadline already breached.
+        if card.sla_status in ("late", "approaching"):
             card.sla_status = "on_time"
 
         card.save(
@@ -148,9 +150,27 @@ class SLAHandler:
         Priority: expired MUST be applied before late (CONTEXT.md rule).
         Cards in terminal (done) phases are excluded from all updates.
         """
-        from baserow.contrib.pipe.models import Card
+        from baserow.contrib.pipe.models import Card, SLAPolicy
 
         now = timezone.now()
+
+        # 0. Identify "approaching" cards (75% of phase time elapsed, deadline not breached)
+        policies = SLAPolicy.objects.filter(
+            phase_limit_hours__isnull=False
+        ).select_related("pipe")
+
+        for policy in policies:
+            if not policy.phase_limit_hours:
+                continue
+            threshold_seconds = int(policy.phase_limit_hours * 0.75 * 3600)
+            Card.objects.filter(
+                pipe=policy.pipe,
+                sla_status="on_time",
+                sla_phase_deadline__gt=now,
+                sla_phase_entered_at__isnull=False,
+                current_phase__is_done_phase=False,
+                sla_phase_entered_at__lte=now - timedelta(seconds=threshold_seconds),
+            ).update(sla_status="approaching")
 
         # 1. Identify and dispatch EXPIRED automations
         #    Cards about to become expired: pipe deadline breached, not already expired.
@@ -158,7 +178,7 @@ class SLAHandler:
             Card.objects.filter(
                 sla_pipe_deadline__lt=now,
                 sla_pipe_deadline__isnull=False,
-                sla_status__in=["on_time", "late"],
+                sla_status__in=["on_time", "approaching", "late"],
                 current_phase__is_done_phase=False,
             ).select_related("pipe", "current_phase")
         )
@@ -190,17 +210,17 @@ class SLAHandler:
         Card.objects.filter(
             sla_pipe_deadline__lt=now,
             sla_pipe_deadline__isnull=False,
-            sla_status__in=["on_time", "late"],
+            sla_status__in=["on_time", "approaching", "late"],
             current_phase__is_done_phase=False,
         ).update(sla_status="expired")
 
         # 2. Identify and dispatch LATE automations
-        #    Cards about to become late: phase deadline breached, still on_time.
+        #    Cards about to become late: phase deadline breached, still on_time or approaching.
         newly_late = list(
             Card.objects.filter(
                 sla_phase_deadline__lt=now,
                 sla_phase_deadline__isnull=False,
-                sla_status="on_time",
+                sla_status__in=["on_time", "approaching"],
                 current_phase__is_done_phase=False,
             ).select_related("pipe", "current_phase")
         )
@@ -231,6 +251,6 @@ class SLAHandler:
         Card.objects.filter(
             sla_phase_deadline__lt=now,
             sla_phase_deadline__isnull=False,
-            sla_status="on_time",
+            sla_status__in=["on_time", "approaching"],
             current_phase__is_done_phase=False,
         ).update(sla_status="late")

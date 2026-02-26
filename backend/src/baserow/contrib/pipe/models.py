@@ -48,6 +48,7 @@ class Phase(
 
 SLA_STATUS_CHOICES = [
     ("on_time", "On Time"),
+    ("approaching", "Approaching"),
     ("late", "Late"),
     ("expired", "Expired"),
 ]
@@ -82,7 +83,7 @@ class Card(
     )
     # SLA tracking fields (managed by SLAHandler)
     sla_status = models.CharField(
-        max_length=10,
+        max_length=11,
         choices=SLA_STATUS_CHOICES,
         default="on_time",
         db_index=True,
@@ -322,6 +323,46 @@ class CardComment(
 
     def get_parent(self):
         return self.card
+
+
+PIPE_FIELD_TYPE_CHOICES = [
+    ("text", "Text"),
+    ("number", "Number"),
+    ("currency", "Currency"),
+    ("date", "Date"),
+    ("select", "Select"),
+    ("assignee", "Assignee"),
+    ("cpf", "CPF"),
+    ("cnpj", "CNPJ"),
+    ("email", "Email"),
+    ("url", "URL"),
+    ("phone", "Phone"),
+]
+
+
+class PipeField(
+    CreatedAndUpdatedOnMixin, OrderableMixin, HierarchicalModelMixin, models.Model
+):
+    """
+    Schema definition for a field on cards in a pipe.
+    Each PipeField defines a named, typed column that all cards in the pipe share.
+    Card.data stores values keyed by str(field.id).
+    """
+
+    pipe = models.ForeignKey(
+        "pipe.Pipe", on_delete=models.CASCADE, related_name="fields"
+    )
+    name = models.CharField(max_length=255)
+    field_type = models.CharField(max_length=50, choices=PIPE_FIELD_TYPE_CHOICES)
+    order = models.PositiveIntegerField(default=1)
+    required = models.BooleanField(default=False)
+    options = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        ordering = ("order",)
+
+    def get_parent(self):
+        return self.pipe
 
 
 class StartForm(models.Model):

@@ -1,7 +1,7 @@
 """
 Celery periodic tasks for the Pipe module.
 
-sla_check_task runs every minute as a Singleton to bulk-update card SLA statuses.
+sla_check_task runs every 5 minutes as a Singleton to bulk-update card SLA statuses.
 Duplicate invocations are silently dropped (raise_on_duplicate=False).
 """
 from datetime import timedelta
@@ -10,7 +10,7 @@ from celery_singleton import Singleton
 
 from baserow.config.celery import app
 
-SLA_CHECK_MINUTES = 1
+SLA_CHECK_MINUTES = 5
 SLA_CHECK_TIME_LIMIT = 60 * SLA_CHECK_MINUTES
 
 
@@ -26,7 +26,7 @@ def sla_check_task():
     """
     Bulk-sweep all active cards and update SLA statuses.
 
-    Runs every SLA_CHECK_MINUTES minute(s) as a Celery Singleton.
+    Runs every 5 minutes as a Celery Singleton.
     Duplicate invocations are silently dropped.
     """
     from baserow.contrib.pipe.services.sla import SLAHandler
