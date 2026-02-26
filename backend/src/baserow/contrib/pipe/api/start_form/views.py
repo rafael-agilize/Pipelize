@@ -1,0 +1,97 @@
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from baserow.api.decorators import map_exceptions
+from baserow.core.handler import CoreHandler
+from baserow.contrib.pipe.exceptions import (
+    NoPhaseAvailableError,
+    StartFormDisabledError,
+    StartFormNotFoundError,
+)
+from baserow.contrib.pipe.handler import StartFormHandler
+from baserow.contrib.pipe.operations import (
+    ReadStartFormOperationType,
+    SubmitStartFormOperationType,
+    UpdateStartFormOperationType,
+)
+
+from .errors import (
+    ERROR_NO_PHASE_AVAILABLE,
+    ERROR_START_FORM_DISABLED,
+    ERROR_START_FORM_NOT_FOUND,
+)
+from .serializers import (
+    StartFormSerializer,
+    StartFormSubmitSerializer,
+    StartFormUpdateSerializer,
+)
+
+
+class StartFormConfigView(APIView):
+    """
+    GET: retrieve start form config for a pipe.
+    PATCH: update start form config (title, description, field_options, public).
+    """
+
+    @map_exceptions({StartFormNotFoundError: ERROR_START_FORM_NOT_FOUND})
+    def get(self, request, pipe_id):
+        form = StartFormHandler.get_start_form(pipe_id)
+        CoreHandler().check_permissions(
+            request.user,
+            ReadStartFormOperationType.type,
+            workspace=form.pipe.workspace,
+            context=form.pipe,
+        )
+        serializer = StartFormSerializer(form)
+        return Response(serializer.data)
+
+    @map_exceptions({StartFormNotFoundError: ERROR_START_FORM_NOT_FOUND})
+    def patch(self, request, pipe_id):
+        form = StartFormHandler.get_start_form(pipe_id)
+        CoreHandler().check_permissions(
+            request.user,
+            UpdateStartFormOperationType.type,
+            workspace=form.pipe.workspace,
+            context=form.pipe,
+        )
+        update_serializer = StartFormUpdateSerializer(data=request.data, partial=True)
+        update_serializer.is_valid(raise_exception=True)
+        form = StartFormHandler.update_start_form(
+            request.user, form, **update_serializer.validated_data
+        )
+        serializer = StartFormSerializer(form)
+        return Response(serializer.data)
+
+
+class SubmitStartFormView(APIView):
+    """
+    POST: submit form data for a pipe to create a card in the first phase.
+    Requires authentication (guest access is handled in plan 06-02).
+    """
+
+    @map_exceptions(
+        {
+            StartFormNotFoundError: ERROR_START_FORM_NOT_FOUND,
+            NoPhaseAvailableError: ERROR_NO_PHASE_AVAILABLE,
+        }
+    )
+    def post(self, request, pipe_id):
+        form = StartFormHandler.get_start_form(pipe_id)
+        CoreHandler().check_permissions(
+            request.user,
+            SubmitStartFormOperationType.type,
+            workspace=form.pipe.workspace,
+            context=form.pipe,
+        )
+        submit_serializer = StartFormSubmitSerializer(data=request.data)
+        submit_serializer.is_valid(raise_exception=True)
+        card = StartFormHandler.submit(
+            request.user,
+            form,
+            submit_serializer.validated_data.get("data", {}),
+        )
+        return Response(
+            {"card_id": card.pk, "card_number": card.card_number},
+            status=status.HTTP_201_CREATED,
+        )

@@ -13,6 +13,10 @@ from baserow.contrib.pipe.api.phases.views import (
     PhasesOrderView,
     PhaseView,
 )
+from baserow.contrib.pipe.api.start_form.views import (
+    StartFormConfigView,
+    SubmitStartFormView,
+)
 
 app_name = "baserow.contrib.pipe.api"
 
@@ -73,5 +77,16 @@ urlpatterns = [
         "pipe/cards/<int:card_id>/comments/",
         CardCommentListView.as_view(),
         name="card_comments",
+    ),
+    # Start Form endpoints
+    path(
+        "pipe/<int:pipe_id>/start-form/",
+        StartFormConfigView.as_view(),
+        name="start_form_config",
+    ),
+    path(
+        "pipe/<int:pipe_id>/start-form/submit/",
+        SubmitStartFormView.as_view(),
+        name="start_form_submit",
     ),
 ]
