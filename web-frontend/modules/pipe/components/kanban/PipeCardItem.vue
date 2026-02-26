@@ -239,4 +239,9 @@ export default {
 .tippy-box[data-theme~='card-preview'] .tippy-arrow {
   color: #ffffff;
 }
+
+/* Override scoped display:none when tippy moves popover to body */
+.tippy-box[data-theme~='card-preview'] .pipe-card__popover-content {
+  display: block;
+}
 </style>

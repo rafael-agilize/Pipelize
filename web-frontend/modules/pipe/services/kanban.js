@@ -16,29 +16,29 @@ export default (client) => ({
   },
 
   moveCard({ cardId, toPhaseId }) {
-    return client.post(`/pipe/cards/${cardId}/move/`, {
+    return client.post(`/pipe/pipe/cards/${cardId}/move/`, {
       to_phase_id: toPhaseId,
     })
   },
 
   fetchCardDetail({ cardId }) {
-    return client.get(`/pipe/cards/${cardId}/`)
+    return client.get(`/pipe/pipe/cards/${cardId}/`)
   },
 
   updateCard({ cardId, data }) {
-    return client.patch(`/pipe/cards/${cardId}/`, { data })
+    return client.patch(`/pipe/pipe/cards/${cardId}/`, { data })
   },
 
   fetchCardHistory({ cardId }) {
-    return client.get(`/pipe/cards/${cardId}/history/`)
+    return client.get(`/pipe/pipe/cards/${cardId}/history/`)
   },
 
   fetchCardComments({ cardId }) {
-    return client.get(`/pipe/cards/${cardId}/comments/`)
+    return client.get(`/pipe/pipe/cards/${cardId}/comments/`)
   },
 
   createCardComment({ cardId, message, parentId = null }) {
-    return client.post(`/pipe/cards/${cardId}/comments/`, {
+    return client.post(`/pipe/pipe/cards/${cardId}/comments/`, {
       message,
       parent_id: parentId,
     })
