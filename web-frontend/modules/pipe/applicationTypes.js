@@ -36,4 +36,12 @@ export class PipeApplicationType extends ApplicationType {
   getOrder() {
     return 30
   }
+
+  /**
+   * Navigate to the kanban board view when a pipe application is selected
+   * from the sidebar.
+   */
+  select(application, { $router }) {
+    $router.push({ name: 'pipe-board', params: { pipeId: application.id } })
+  }
 }

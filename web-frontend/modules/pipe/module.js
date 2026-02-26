@@ -25,6 +25,16 @@ export default defineNuxtModule({
       })
     })
 
+    // Register the pipe kanban board page
+    const pipeBoardPage = resolve('./pages/pipe/[pipeId].vue')
+    extendPages((pages) => {
+      pages.push({
+        name: 'pipe-board',
+        path: '/pipe/:pipeId',
+        file: pipeBoardPage,
+      })
+    })
+
     nuxt.hook('i18n:registerModule', (register) => {
       register({
         langDir: resolve('./locales'),

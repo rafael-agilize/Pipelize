@@ -6,12 +6,14 @@ import {
   ConnectorFieldType,
   CurrencyFieldType,
 } from '@baserow/modules/pipe/fieldTypes'
+import kanbanStore from '@baserow/modules/pipe/store/kanban'
+import { registerRealtimeEvents } from '@baserow/modules/pipe/realtime'
 
 export default defineNuxtPlugin({
   name: 'pipe',
   dependsOn: ['core', 'store', 'database'],
   async setup(nuxtApp) {
-    const { $registry } = nuxtApp
+    const { $registry, $store } = nuxtApp
     const context = { app: nuxtApp }
 
     $registry.register('application', new PipeApplicationType(context))
@@ -20,5 +22,15 @@ export default defineNuxtPlugin({
     $registry.register('field', new CPFFieldType(context))
     $registry.register('field', new CNPJFieldType(context))
     $registry.register('field', new ConnectorFieldType(context))
+
+    // Register the kanban Vuex store module
+    if ($store && !$store.hasModule(['pipe', 'kanban'])) {
+      $store.registerModule(['pipe', 'kanban'], kanbanStore)
+    }
+
+    // Register real-time WebSocket event handlers
+    if (nuxtApp.$realtime) {
+      registerRealtimeEvents(nuxtApp.$realtime)
+    }
   },
 })

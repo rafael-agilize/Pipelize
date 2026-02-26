@@ -7,5 +7,15 @@
     "pipeSettings": "Settings",
     "pipeDuplicate": "Duplicate",
     "pipeDelete": "Delete"
+  },
+  "kanban": {
+    "loading": "Loading board...",
+    "emptyPhase": "No cards in this phase",
+    "filterPlaceholder": "Search cards...",
+    "cardCount": "{count} cards",
+    "lateSummary": "{count} late",
+    "expiredSummary": "{count} expired",
+    "dragError": "Cannot move card: {reason}",
+    "moveError": "Failed to move card. Please try again."
   }
 }
