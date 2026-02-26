@@ -141,7 +141,7 @@ export default {
   border-radius: 8px;
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 130px);
+  height: calc(100vh - 130px);
   border: 2px solid transparent;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -217,6 +217,7 @@ export default {
   overflow-y: auto;
   padding: 4px 8px 8px;
   min-height: 60px;
+  position: relative;
 }
 
 .phase-column__empty {
