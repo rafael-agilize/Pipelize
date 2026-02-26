@@ -64,7 +64,8 @@ def _local_to_utc(year, month, day, hour, minute=0, tz=SAO_PAULO):
 def test_same_day_business_hours():
     """
     Start: Mon 2026-01-05 09:00 local (12:00 UTC, America/Sao_Paulo is UTC-3).
-    Add 8h (full working day) -> deadline 18:00 local (21:00 UTC).
+    Work window is 09:00-18:00 (9 hours). Add 9h (full working day)
+    -> deadline 18:00 local (21:00 UTC) same day.
     """
     from baserow.contrib.pipe.services.business_hours import BusinessHoursCalculator
 
@@ -73,7 +74,7 @@ def test_same_day_business_hours():
 
     # 2026-01-05 is a Monday
     start_utc = _local_to_utc(2026, 1, 5, 9, 0)
-    result = calc.add_business_hours(start_utc, 8)
+    result = calc.add_business_hours(start_utc, 9)
 
     expected_local = datetime(2026, 1, 5, 18, 0, tzinfo=SAO_PAULO)
     assert result.astimezone(SAO_PAULO) == expected_local
@@ -135,23 +136,27 @@ def test_dst_boundary_sao_paulo():
     """
     Brazil suspended DST in 2019. Verify that America/Sao_Paulo stays at
     UTC-3 across the historical DST transition month (November).
-    A deadline computed across November 1-7 2026 should not have off-by-one-hour
-    errors, because the UTC offset is always -03:00.
+    A deadline computed in November 2026 should not have off-by-one-hour errors,
+    because the UTC offset is always -03:00 (no DST).
+
+    Nov 2 (Finados) and Nov 15 (Proclamação da República) are holidays.
+    Use Nov 9 2026 (Mon, no holiday) as the start date.
+    Work window: 09:00-18:00 (9h). Add 9h -> deadline 18:00 same day.
     """
     from baserow.contrib.pipe.services.business_hours import BusinessHoursCalculator
 
     cal = _make_calendar()
     calc = BusinessHoursCalculator(cal)
 
-    # Nov 2 2026 is a Monday, start at 09:00 local
-    start_utc = _local_to_utc(2026, 11, 2, 9, 0)
-    result = calc.add_business_hours(start_utc, 8)
+    # Nov 9 2026 is a Monday with no holiday
+    start_utc = _local_to_utc(2026, 11, 9, 9, 0)
+    result = calc.add_business_hours(start_utc, 9)
 
-    # Should be Mon 18:00 local (same day, full work day)
+    # Should be Mon 18:00 local (same day, full 9h work day)
     result_local = result.astimezone(SAO_PAULO)
     assert result_local.year == 2026
     assert result_local.month == 11
-    assert result_local.day == 2
+    assert result_local.day == 9
     assert result_local.hour == 18
     assert result_local.minute == 0
 
@@ -163,10 +168,16 @@ def test_dst_boundary_sao_paulo():
 def test_year_boundary():
     """
     Start: 2026-12-30 Wed 16:00 local. Add 16h.
-    2h left Dec 30 (16:00-18:00). Dec 31 Thu: 8h (09:00-18:00).
+    Work window: 09:00-18:00 (9h/day).
+
+    Dec 30 Wed: 2h left (16:00-18:00). Remaining: 14h.
+    Dec 31 Thu: full 9h day. Remaining: 5h.
     Jan 1 2027: New Year holiday, skip.
-    Jan 2 Fri: needs 6h more, so 09:00-15:00.
-    Total: 2 + 8 + 6 = 16h.
+    Jan 2 2027: Saturday, skip.
+    Jan 3 2027: Sunday, skip.
+    Jan 4 2027 Mon: 09:00 + 5h = 14:00.
+
+    Total: 2 + 9 + 5 = 16h.
     """
     from baserow.contrib.pipe.services.business_hours import BusinessHoursCalculator
 
@@ -176,7 +187,7 @@ def test_year_boundary():
     start_utc = _local_to_utc(2026, 12, 30, 16, 0)
     result = calc.add_business_hours(start_utc, 16)
 
-    expected_local = datetime(2027, 1, 2, 15, 0, tzinfo=SAO_PAULO)
+    expected_local = datetime(2027, 1, 4, 14, 0, tzinfo=SAO_PAULO)
     assert result.astimezone(SAO_PAULO) == expected_local
 
 
