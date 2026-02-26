@@ -130,3 +130,21 @@ class ListCardCommentsOperationType(CardOperationType):
 class ReadCardHistoryOperationType(CardOperationType):
     type = "pipe.card.history.read"
     object_scope_name = "pipe_card"
+
+
+# Start Form operation types
+# Context is "pipe" — the start form is pipe-scoped (one per pipe)
+
+class ReadStartFormOperationType(PipeOperationType):
+    type = "pipe.start_form.read"
+    object_scope_name = "pipe"
+
+
+class UpdateStartFormOperationType(PipeOperationType):
+    type = "pipe.start_form.update"
+    object_scope_name = "pipe"
+
+
+class SubmitStartFormOperationType(PipeOperationType):
+    type = "pipe.start_form.submit"
+    object_scope_name = "pipe"

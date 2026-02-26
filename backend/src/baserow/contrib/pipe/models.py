@@ -1,3 +1,4 @@
+import secrets
 from datetime import time as dtime
 from decimal import Decimal
 from functools import cached_property
@@ -320,3 +321,31 @@ class CardComment(
 
     def get_parent(self):
         return self.card
+
+
+class StartForm(models.Model):
+    """
+    A configurable intake form attached to a pipe.
+    Auto-created (disabled) when a pipe is created.
+    Admins select which fields appear and their order via field_options.
+    """
+
+    pipe = models.OneToOneField(
+        "pipe.Pipe", on_delete=models.CASCADE, related_name="start_form"
+    )
+    title = models.CharField(max_length=255, blank=True, db_default="")
+    description = models.TextField(blank=True, db_default="")
+    # Ordered list of enabled field configs:
+    # [{"field_id": 1, "help_text": "..."}, {"field_id": 3, "help_text": ""}]
+    # Array order IS the form field order (supports drag-to-reorder without a
+    # separate order column).
+    field_options = models.JSONField(default=list)
+    public = models.BooleanField(default=False, db_index=True)
+    token = models.SlugField(
+        default=secrets.token_urlsafe,
+        unique=True,
+        db_index=True,
+    )
+
+    class Meta:
+        app_label = "pipe"

@@ -10,12 +10,15 @@ from baserow.contrib.pipe.exceptions import (
     CardNotFoundError,
     CommentNotFoundError,
     NestedReplyNotAllowedError,
+    NoPhaseAvailableError,
     PhaseNotEmptyError,
     PhaseNotFoundError,
     PhaseRuleNotFoundError,
     PhaseRuleViolationError,
+    StartFormDisabledError,
+    StartFormNotFoundError,
 )
-from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, PhaseRule, Pipe
+from baserow.contrib.pipe.models import Card, CardComment, CardPhaseHistory, Phase, PhaseRule, Pipe, StartForm
 from baserow.contrib.pipe.signals import (
     card_created,
     card_deleted,
@@ -100,6 +103,9 @@ class PhaseHandler:
                 )
                 phase_created.send(PhaseHandler, phase=phase, user=user)
                 created_phases.append(phase)
+
+            # Auto-create a disabled StartForm so admins can configure it immediately.
+            StartForm.objects.create(pipe=pipe)
 
         return created_phases
 
@@ -279,8 +285,8 @@ class CardHandler:
             )
             CardPhaseHistory.objects.create(
                 card=card,
-                user_id=user.pk,
-                user_name=user.first_name,
+                user_id=user.pk if user else None,
+                user_name=user.first_name if user else "Guest",
                 event_type="card_created",
                 metadata={"phase_id": phase.pk, "phase_name": phase.name},
             )
@@ -592,3 +598,101 @@ class PhaseRuleHandler:
             phase_rule_deleted.send(
                 PhaseRuleHandler, rule_id=rule_id, user=user
             )
+
+
+class StartFormHandler:
+    @classmethod
+    def get_start_form(cls, pipe_id: int) -> "StartForm":
+        """
+        Get start form by pipe ID.
+
+        :param pipe_id: The ID of the pipe whose start form to retrieve.
+        :raises StartFormNotFoundError: When no start form exists for the given pipe.
+        :return: The StartForm instance.
+        """
+
+        try:
+            return StartForm.objects.select_related("pipe", "pipe__workspace").get(
+                pipe_id=pipe_id
+            )
+        except StartForm.DoesNotExist:
+            raise StartFormNotFoundError(
+                f"Start form for pipe {pipe_id} not found."
+            )
+
+    @classmethod
+    def get_public_form_by_token(cls, token: str) -> "StartForm":
+        """
+        Get start form by public token.
+
+        :param token: The public token of the start form.
+        :raises StartFormNotFoundError: When no start form with the given token exists.
+        :raises StartFormDisabledError: When the start form is not public.
+        :return: The StartForm instance.
+        """
+
+        try:
+            form = StartForm.objects.select_related("pipe", "pipe__workspace").get(
+                token=token
+            )
+        except StartForm.DoesNotExist:
+            raise StartFormNotFoundError("Start form not found.")
+        if not form.public:
+            raise StartFormDisabledError(
+                "This form is not currently accepting submissions."
+            )
+        return form
+
+    @classmethod
+    def update_start_form(cls, user, form: "StartForm", **kwargs) -> "StartForm":
+        """
+        Update start form configuration: title, description, field_options, public.
+
+        :param user: The user performing the update.
+        :param form: The StartForm instance to update.
+        :param kwargs: Fields to update (title, description, field_options, public).
+        :return: The updated StartForm instance.
+        """
+
+        for key in ("title", "description", "field_options", "public"):
+            if key in kwargs:
+                setattr(form, key, kwargs[key])
+        form.save()
+        return form
+
+    @classmethod
+    def get_first_phase(cls, pipe) -> "Phase":
+        """
+        Resolve the first phase of the pipe by order.
+
+        :param pipe: The Pipe instance.
+        :raises NoPhaseAvailableError: When the pipe has no phases configured.
+        :return: The Phase instance with the lowest order.
+        """
+
+        first = Phase.objects.filter(pipe=pipe).order_by("order").first()
+        if first is None:
+            raise NoPhaseAvailableError("The pipe has no phases configured.")
+        return first
+
+    @classmethod
+    def submit(cls, user, form: "StartForm", data: dict) -> "Card":
+        """
+        Submit form data to create a card in the first phase.
+
+        Filters the submitted data to only include field_ids that are enabled
+        in form.field_options. user can be None for guest submissions (plan 06-02).
+
+        :param user: The user submitting the form (or None for guest).
+        :param form: The StartForm instance.
+        :param data: Dict of field values {str(field_id): value}.
+        :return: The created Card instance.
+        """
+
+        # Only keep fields that are enabled in the form
+        allowed_field_ids = {str(opt["field_id"]) for opt in form.field_options}
+        filtered_data = {k: v for k, v in data.items() if k in allowed_field_ids}
+
+        first_phase = cls.get_first_phase(form.pipe)
+        card = CardHandler.create_card(user, form.pipe, first_phase, data=filtered_data)
+        return card

@@ -43,11 +43,14 @@ class PipeConfig(AppConfig):
             ReadCardOperationType,
             ReadPhaseOperationType,
             ReadPipeOperationType,
+            ReadStartFormOperationType,
             ReorderPhasesOperationType,
             RestoreCardOperationType,
+            SubmitStartFormOperationType,
             UpdateCardOperationType,
             UpdatePhaseOperationType,
             UpdatePipeOperationType,
+            UpdateStartFormOperationType,
         )
 
         operation_type_registry.register(ListPipesOperationType())
@@ -73,6 +76,9 @@ class PipeConfig(AppConfig):
         operation_type_registry.register(CreateCardCommentOperationType())
         operation_type_registry.register(ListCardCommentsOperationType())
         operation_type_registry.register(ReadCardHistoryOperationType())
+        operation_type_registry.register(ReadStartFormOperationType())
+        operation_type_registry.register(UpdateStartFormOperationType())
+        operation_type_registry.register(SubmitStartFormOperationType())
 
         from baserow.contrib.database.fields.registries import field_type_registry
 

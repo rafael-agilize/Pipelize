@@ -49,3 +49,15 @@ class PhaseRuleViolationError(Exception):
 
 class PhaseRuleNotFoundError(Exception):
     """Raised when a phase rule with the given ID does not exist."""
+
+
+class StartFormNotFoundError(Exception):
+    """Raised when a StartForm cannot be found."""
+
+
+class StartFormDisabledError(Exception):
+    """Raised when submitting to a disabled (non-public) start form via public endpoint."""
+
+
+class NoPhaseAvailableError(Exception):
+    """Raised when a pipe has no phases configured (cannot create card)."""
