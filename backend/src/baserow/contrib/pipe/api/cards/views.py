@@ -109,12 +109,12 @@ class CardListView(APIView):
 
         # Filter: Django JSONField lookups (NOT AdHocFilters — those require
         # GeneratedTableModel with real columns, not JSONField).
-        # Query params: ?filter__field_<id>=<value> or ?filter__field_<id>__contains=<value>
+        # Query params: ?filter__<key>=<value> or ?filter__<key>__contains=<value>
         # Supported operators: exact (default), contains, icontains, isnull
         for param, value in request.GET.items():
-            if param.startswith("filter__field_"):
-                # Translate filter__field_123=value → data__field_123=value
-                # Translate filter__field_123__contains=x → data__field_123__contains=x
+            if param.startswith("filter__"):
+                # Translate filter__priority=value → data__priority=value
+                # Translate filter__priority__contains=x → data__priority__contains=x
                 json_path = param.replace("filter__", "data__", 1)
                 if json_path.endswith("__isnull"):
                     value = value.lower() == "true"
@@ -126,8 +126,8 @@ class CardListView(APIView):
         sort_key = sort_field.lstrip("-")
         if sort_key in allowed_system:
             qs = qs.order_by(sort_field)
-        elif sort_key.startswith("data__field_"):
-            # Sort by JSONField value: order_by=data__field_123 or -data__field_123
+        elif sort_key.startswith("data__"):
+            # Sort by JSONField value: order_by=data__score or -data__score
             qs = qs.order_by(sort_field)
 
         serializer = CardSerializer(qs, many=True)
