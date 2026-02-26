@@ -39,6 +39,11 @@ export default {
   methods: {
     selected(application) {
       this.$store.dispatch('application/select', application)
+      // Navigate to the kanban board for this pipe
+      this.$router.push({
+        name: 'pipe-board',
+        params: { pipeId: application.id },
+      })
     },
   },
 }
