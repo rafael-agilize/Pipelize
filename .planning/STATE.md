@@ -18,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 2 — Core Models
+**Current focus:** Phase 3 — SLA Governance
 
 ## Current Position
 
-Phase: 2 of 7 (Core Models)
-Plan: 4 of 4 in current phase — Plan 02-04 complete (Phase 2 complete)
+Phase: 3 of 7 (SLA Governance)
+Plan: 1 of 3 in current phase — Plan 03-01 complete
 Status: In progress
-Last activity: 2026-02-25 — Plan 02-04 complete (RBAC permission scopes, operation types, export/import serialization, enterprise default roles, permission checks in API views)
+Last activity: 2026-02-26 — Plan 03-01 complete (WorkCalendar model, BusinessHoursCalculator service, 20 tests, holidays==0.83)
 
-Progress: [██████░░░░] 30%
+Progress: [████████░░] 38%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: 7.0 min
-- Total execution time: 42 min
+- Total plans completed: 7
+- Average duration: 8.0 min
+- Total execution time: 58 min
 
 **By Phase:**
 
@@ -42,6 +42,7 @@ Progress: [██████░░░░] 30%
 |-------|-------|-------|----------|
 | 01-foundation | 3 | 20 min | 6.7 min |
 | 02-core-models | 4 | 27 min | 6.8 min |
+| 03-sla-governance | 1 | 16 min | 16 min |
 
 **Recent Trend:**
 - Last 5 plans: 5.8 min avg
@@ -82,6 +83,10 @@ Recent decisions affecting current work:
 - [02-03]: CardTrashableItemType.restore() creates audit trail entry before sending card_restored signal — audit always consistent even if signal fails
 - [Phase 02-04]: context_scope_name for phase list/create/reorder ops is 'pipe'; read/update/delete phase ops use 'pipe_phase'
 - [Phase 02-04]: Permission checks go in views (not handlers) per Baserow convention; get_phase/get_card updated to select_related pipe__workspace
+- [03-01]: holidays==0.91 does not exist; use holidays==0.83 (latest available, identical API)
+- [03-01]: Work window 09:00-18:00 = 9h/day; add_business_hours(9) fills a full day, not add_business_hours(8)
+- [03-01]: Nov 2 (Finados) is a SP public holiday; DST boundary tests must avoid it
+- [03-01]: Migrations written manually; makemigrations blocked by premium/enterprise module absence
 
 ### Pending Todos
 
@@ -95,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-25
-Stopped at: Completed 02-04-PLAN.md — RBAC permission scope hierarchy (Phase, Card ObjectScopeTypes), all phase/card operation types, export/import serialization for pipe data, enterprise default roles, and permission checks in all Phase and Card API views.
+Last session: 2026-02-26
+Stopped at: Completed 03-01-PLAN.md — WorkCalendar model, BusinessHoursCalculator service, 20 tests passing (4 model + 16 calculator), holidays==0.83 installed.
 Resume file: None
