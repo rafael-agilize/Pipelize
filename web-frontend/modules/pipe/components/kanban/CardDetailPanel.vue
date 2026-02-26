@@ -42,11 +42,42 @@
 
         <!-- SLA section -->
         <div v-if="card.sla_status" class="card-detail-panel__sla">
-          <SLABadge :status="card.sla_status" />
-          <span class="card-detail-panel__sla-text">{{ slaLabel }}</span>
-          <span v-if="card.sla_deadline" class="card-detail-panel__sla-deadline">
-            &mdash; Due {{ formatDate(card.sla_deadline) }}
-          </span>
+          <div class="card-detail-panel__sla-header">
+            <SLABadge :status="card.sla_status" />
+            <span class="card-detail-panel__sla-text">{{ slaLabel }}</span>
+            <span v-if="timeRemaining" class="card-detail-panel__sla-remaining">
+              {{ timeRemaining }}
+            </span>
+          </div>
+
+          <!-- Phase deadline -->
+          <div v-if="card.sla_phase_deadline" class="card-detail-panel__sla-detail">
+            <span class="card-detail-panel__sla-detail-label">{{ $t('detail.phaseDeadline') }}</span>
+            <span class="card-detail-panel__sla-detail-value">{{ formatDateTime(card.sla_phase_deadline) }}</span>
+          </div>
+
+          <!-- Pipe deadline -->
+          <div v-if="card.sla_pipe_deadline" class="card-detail-panel__sla-detail">
+            <span class="card-detail-panel__sla-detail-label">{{ $t('detail.pipeDeadline') }}</span>
+            <span class="card-detail-panel__sla-detail-value">{{ formatDateTime(card.sla_pipe_deadline) }}</span>
+          </div>
+
+          <!-- Phase transition history (SLA timeline) -->
+          <div v-if="phaseTransitions.length" class="card-detail-panel__sla-timeline">
+            <div
+              v-for="(entry, idx) in phaseTransitions"
+              :key="idx"
+              class="card-detail-panel__sla-timeline-entry"
+            >
+              <span class="card-detail-panel__sla-timeline-dot"></span>
+              <span class="card-detail-panel__sla-timeline-text">
+                {{ entry.metadata.from_phase_name }} &rarr; {{ entry.metadata.to_phase_name }}
+              </span>
+              <span class="card-detail-panel__sla-timeline-time">
+                {{ formatDateTime(entry.timestamp) }}
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- Fields section -->
@@ -54,40 +85,78 @@
           <h4 class="card-detail-panel__section-title">{{ $t('detail.fields') }}</h4>
           <div class="card-detail-panel__fields">
             <div
-              v-for="[fieldKey, fieldValue] in cardDataEntries"
-              :key="fieldKey"
+              v-for="field in pipeFields"
+              :key="field.id"
               class="card-detail-panel__field"
-              @click="startEditing(fieldKey)"
+              @click="startEditing(String(field.id))"
             >
               <div class="card-detail-panel__field-label">
-                {{ formatFieldLabel(fieldKey) }}
+                {{ field.name }}
+                <span v-if="field.required" class="card-detail-panel__field-required">*</span>
               </div>
               <div class="card-detail-panel__field-value">
                 <!-- Edit mode -->
-                <input
-                  v-if="editingField === fieldKey"
-                  :ref="`field-${fieldKey}`"
-                  :value="editFieldValue"
-                  class="card-detail-panel__field-input"
-                  @input="editFieldValue = $event.target.value"
-                  @blur="saveField(fieldKey)"
-                  @keydown.enter="saveField(fieldKey)"
-                  @keydown.esc.stop="cancelEdit"
-                  @click.stop
-                />
+                <template v-if="editingField === String(field.id)">
+                  <select
+                    v-if="field.field_type === 'select'"
+                    :ref="`field-${field.id}`"
+                    :value="editFieldValue"
+                    class="card-detail-panel__field-input"
+                    @change="editFieldValue = $event.target.value; saveField(String(field.id))"
+                    @blur="saveField(String(field.id))"
+                    @keydown.esc.stop="cancelEdit"
+                    @click.stop
+                  >
+                    <option value="">—</option>
+                    <option
+                      v-for="opt in (field.options?.choices || [])"
+                      :key="opt"
+                      :value="opt"
+                    >{{ opt }}</option>
+                  </select>
+                  <input
+                    v-else
+                    :ref="`field-${field.id}`"
+                    :value="editFieldValue"
+                    :type="fieldInputType(field)"
+                    :step="field.field_type === 'number' || field.field_type === 'currency' ? 'any' : undefined"
+                    class="card-detail-panel__field-input"
+                    @input="editFieldValue = $event.target.value"
+                    @blur="saveField(String(field.id))"
+                    @keydown.enter="saveField(String(field.id))"
+                    @keydown.esc.stop="cancelEdit"
+                    @click.stop
+                  />
+                </template>
                 <!-- View mode -->
                 <span v-else class="card-detail-panel__field-display">
-                  {{ fieldValue !== null && fieldValue !== undefined && fieldValue !== ''
-                    ? String(fieldValue)
-                    : '—' }}
+                  <template v-if="field.field_type === 'currency'">
+                    {{ formatCurrency(getFieldValue(field), field) }}
+                  </template>
+                  <template v-else>
+                    {{ getFieldValue(field) || '—' }}
+                  </template>
                 </span>
                 <!-- Saving indicator -->
-                <span v-if="savingField === fieldKey" class="card-detail-panel__field-saving">
+                <span v-if="savingField === String(field.id)" class="card-detail-panel__field-saving">
                   {{ $t('detail.saving') }}
                 </span>
               </div>
             </div>
           </div>
+          <!-- Add field button -->
+          <AddFieldInline
+            v-if="showAddField"
+            @save="onAddField"
+            @cancel="showAddField = false"
+          />
+          <button
+            v-else
+            class="card-detail-panel__add-field-btn"
+            @click="showAddField = true"
+          >
+            + {{ $t('detail.addField') }}
+          </button>
         </div>
 
         <!-- Timeline section -->
@@ -114,11 +183,12 @@
 <script>
 import SLABadge from '@baserow/modules/pipe/components/kanban/SLABadge'
 import CardDetailTimeline from '@baserow/modules/pipe/components/kanban/CardDetailTimeline'
+import AddFieldInline from '@baserow/modules/pipe/components/kanban/AddFieldInline'
 import KanbanService from '@baserow/modules/pipe/services/kanban'
 
 export default {
   name: 'CardDetailPanel',
-  components: { SLABadge, CardDetailTimeline },
+  components: { SLABadge, CardDetailTimeline, AddFieldInline },
 
   props: {
     cardId: {
@@ -143,21 +213,24 @@ export default {
       editingField: null,
       editFieldValue: '',
       savingField: null,
+      showAddField: false,
     }
   },
 
   computed: {
     cardTitle() {
-      return (
-        this.card?.data?.title ||
-        this.card?.data?.name ||
-        `Card #${this.card?.card_number}`
-      )
+      // Use the first text field's value as title, fall back to card number
+      const fields = this.pipeFields
+      if (fields.length > 0 && this.card?.data) {
+        const firstField = fields[0]
+        const val = this.card.data[String(firstField.id)]
+        if (val) return String(val)
+      }
+      return `Card #${this.card?.card_number}`
     },
 
-    cardDataEntries() {
-      if (!this.card?.data) return []
-      return Object.entries(this.card.data)
+    pipeFields() {
+      return this.$store.getters['pipe/kanban/getFields'] || []
     },
 
     currentPhaseName() {
@@ -171,10 +244,30 @@ export default {
       const labels = {
         on_time: 'On time',
         on_track: 'On track',
+        approaching: 'Approaching deadline',
         late: 'Late',
         expired: 'Expired',
       }
       return labels[this.card?.sla_status] || this.card?.sla_status || ''
+    },
+
+    timeRemaining() {
+      const seconds = this.card?.sla_time_remaining_seconds
+      if (seconds == null) return null
+      if (seconds <= 0) return 'Overdue'
+      const hours = Math.floor(seconds / 3600)
+      const minutes = Math.floor((seconds % 3600) / 60)
+      if (hours > 24) {
+        const days = Math.floor(hours / 24)
+        const remainHours = hours % 24
+        return `${days}d ${remainHours}h remaining`
+      }
+      if (hours > 0) return `${hours}h ${minutes}m remaining`
+      return `${minutes}m remaining`
+    },
+
+    phaseTransitions() {
+      return this.history.filter((e) => e.event_type === 'phase_changed')
     },
 
     service() {
@@ -321,11 +414,55 @@ export default {
       }
     },
 
-    formatFieldLabel(key) {
-      return key
-        .replace(/^field_/, '')
-        .replace(/_/g, ' ')
-        .replace(/\b\w/g, (c) => c.toUpperCase())
+    getFieldValue(field) {
+      if (!this.card?.data) return ''
+      const val = this.card.data[String(field.id)]
+      if (val === null || val === undefined) return ''
+      return String(val)
+    },
+
+    fieldInputType(field) {
+      const typeMap = {
+        text: 'text',
+        number: 'number',
+        currency: 'number',
+        date: 'date',
+        email: 'email',
+        url: 'url',
+        phone: 'tel',
+        cpf: 'text',
+        cnpj: 'text',
+        assignee: 'text',
+        select: 'text',
+      }
+      return typeMap[field.field_type] || 'text'
+    },
+
+    formatCurrency(value, field) {
+      if (!value && value !== 0) return '—'
+      const currency = field.options?.currency || 'BRL'
+      try {
+        return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(Number(value))
+      } catch {
+        return value
+      }
+    },
+
+    async onAddField({ name, fieldType, options }) {
+      try {
+        await this.$store.dispatch('pipe/kanban/createField', {
+          name,
+          fieldType,
+          options: options || {},
+        })
+        this.showAddField = false
+      } catch (err) {
+        console.error('Failed to create field:', err)
+        this.$store.dispatch('toast/error', {
+          title: 'Error',
+          message: 'Could not create field. Please try again.',
+        })
+      }
     },
 
     formatDate(dateStr) {
@@ -335,6 +472,21 @@ export default {
           month: 'short',
           day: 'numeric',
           year: 'numeric',
+        })
+      } catch (e) {
+        return dateStr
+      }
+    },
+
+    formatDateTime(dateStr) {
+      if (!dateStr) return ''
+      try {
+        return new Date(dateStr).toLocaleString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
         })
       } catch (e) {
         return dateStr
@@ -366,7 +518,8 @@ export default {
 .card-detail-panel__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2px);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -381,12 +534,12 @@ export default {
   right: 0;
   top: 0;
   height: 100vh;
-  width: 420px;
+  width: 460px;
   max-width: 100vw;
   background: #ffffff;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.1), -2px 0 8px rgba(0, 0, 0, 0.04);
   transform: translateX(100%);
-  transition: transform 0.3s ease;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -397,6 +550,20 @@ export default {
   transform: translateX(0);
 }
 
+/* Custom scrollbar */
+.card-detail-panel__content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.card-detail-panel__content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-detail-panel__content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
 /* Loading */
 .card-detail-panel__loading {
   display: flex;
@@ -404,18 +571,19 @@ export default {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 12px;
-  color: var(--color-neutral-500, #6b7280);
-  font-size: 0.875rem;
+  gap: 14px;
+  color: #9ca3af;
+  font-size: 1.75rem;
+  font-weight: 450;
 }
 
 .card-detail-panel__loading-spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid var(--color-neutral-200, #e5e7eb);
-  border-top-color: var(--color-primary-600, #4f46e5);
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid #f3f4f6;
+  border-top-color: #6366f1;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
@@ -427,8 +595,8 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px 8px;
-  border-bottom: 1px solid var(--color-neutral-100, #f3f4f6);
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
   background: #ffffff;
@@ -438,85 +606,149 @@ export default {
 .card-detail-panel__header-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .card-detail-panel__number {
-  font-size: 0.75rem;
-  color: var(--color-neutral-400, #9ca3af);
-  font-weight: 500;
+  font-size: 1.25rem;
+  color: #9ca3af;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .card-detail-panel__phase-badge {
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  background: var(--color-primary-50, #eef2ff);
-  color: var(--color-primary-700, #4338ca);
-  border-radius: 12px;
+  font-size: 1.15rem;
+  padding: 3px 10px;
+  background: #f0f0ff;
+  color: #6366f1;
+  border-radius: 8px;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .card-detail-panel__close {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.95rem;
   line-height: 1;
-  color: var(--color-neutral-500, #6b7280);
+  color: #9ca3af;
   background: none;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.1s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .card-detail-panel__close:hover {
-  background: var(--color-neutral-100, #f3f4f6);
-  color: var(--color-neutral-900, #111827);
+  background: #f3f4f6;
+  color: #1a1d21;
 }
 
 /* Title */
 .card-detail-panel__title-row {
-  padding: 12px 20px 8px;
+  padding: 16px 24px 10px;
 }
 
 .card-detail-panel__title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-neutral-900, #111827);
+  font-size: 1.75rem;
+  font-weight: 650;
+  color: #1a1d21;
   margin: 0;
   line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 /* SLA */
 .card-detail-panel__sla {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 6px;
-  padding: 0 20px 12px;
-  font-size: 0.8rem;
-  color: var(--color-neutral-600, #4b5563);
+  padding: 0 24px 14px;
+  font-size: 1.3rem;
+  color: #4b5563;
+  font-weight: 450;
 }
 
-.card-detail-panel__sla-deadline {
-  color: var(--color-neutral-400, #9ca3af);
+.card-detail-panel__sla-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-detail-panel__sla-remaining {
+  margin-left: auto;
+  font-size: 1.1rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.card-detail-panel__sla-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 1.15rem;
+}
+
+.card-detail-panel__sla-detail-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.card-detail-panel__sla-detail-value {
+  color: #1a1d21;
+  font-weight: 450;
+}
+
+.card-detail-panel__sla-timeline {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card-detail-panel__sla-timeline-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 1.1rem;
+}
+
+.card-detail-panel__sla-timeline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d1d5db;
+  flex-shrink: 0;
+}
+
+.card-detail-panel__sla-timeline-text {
+  color: #4b5563;
+  font-weight: 450;
+}
+
+.card-detail-panel__sla-timeline-time {
+  margin-left: auto;
+  color: #9ca3af;
+  font-size: 1.05rem;
+  white-space: nowrap;
 }
 
 /* Sections */
 .card-detail-panel__section {
-  padding: 12px 20px;
-  border-top: 1px solid var(--color-neutral-100, #f3f4f6);
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .card-detail-panel__section-title {
-  font-size: 0.7rem;
+  font-size: 1.1rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-neutral-400, #9ca3af);
-  margin: 0 0 10px;
+  letter-spacing: 0.08em;
+  color: #b0b5be;
+  margin: 0 0 12px;
 }
 
 /* Fields */
@@ -528,23 +760,23 @@ export default {
 
 .card-detail-panel__field {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 8px;
+  grid-template-columns: 130px 1fr;
+  gap: 10px;
   align-items: start;
-  padding: 6px 8px;
-  border-radius: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.1s;
-  min-height: 30px;
+  transition: background 0.15s;
+  min-height: 34px;
 }
 
 .card-detail-panel__field:hover {
-  background: var(--color-neutral-50, #f9fafb);
+  background: #f8f9fa;
 }
 
 .card-detail-panel__field-label {
-  font-size: 0.75rem;
-  color: var(--color-neutral-500, #6b7280);
+  font-size: 1.25rem;
+  color: #6b7280;
   font-weight: 500;
   padding-top: 2px;
   overflow: hidden;
@@ -557,32 +789,62 @@ export default {
 }
 
 .card-detail-panel__field-display {
-  font-size: 0.8rem;
-  color: var(--color-neutral-800, #1f2937);
+  font-size: 1.3rem;
+  color: #1a1d21;
   display: block;
   word-break: break-word;
-  line-height: 1.4;
+  line-height: 1.45;
   padding: 2px 0;
+  font-weight: 450;
 }
 
 .card-detail-panel__field-input {
   width: 100%;
-  padding: 3px 6px;
-  font-size: 0.8rem;
-  border: 2px solid var(--color-primary-400, #818cf8);
-  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 1.3rem;
+  border: 2px solid #6366f1;
+  border-radius: 8px;
   outline: none;
-  color: var(--color-neutral-800, #1f2937);
+  color: #1a1d21;
   font-family: inherit;
   box-sizing: border-box;
+  transition: box-shadow 0.15s;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 .card-detail-panel__field-saving {
-  font-size: 0.65rem;
-  color: var(--color-neutral-400, #9ca3af);
+  font-size: 1.1rem;
+  color: #9ca3af;
   position: absolute;
   right: 0;
   top: 0;
+  font-weight: 500;
+}
+
+.card-detail-panel__field-required {
+  color: #ef4444;
+  font-size: 1.15rem;
+}
+
+.card-detail-panel__add-field-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #6366f1;
+  background: none;
+  border: 1.5px dashed rgba(99, 102, 241, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.card-detail-panel__add-field-btn:hover {
+  background: #f5f3ff;
+  border-color: rgba(99, 102, 241, 0.5);
 }
 
 /* Error */
@@ -592,20 +854,27 @@ export default {
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: 8px;
-  font-size: 0.875rem;
-  color: var(--color-neutral-500, #6b7280);
-  padding: 32px;
+  gap: 12px;
+  font-size: 1.75rem;
+  color: #9ca3af;
+  padding: 40px;
   text-align: center;
+  font-weight: 450;
 }
 
 .card-detail-panel__error button {
-  padding: 6px 14px;
-  background: var(--color-primary-600, #4f46e5);
+  padding: 8px 18px;
+  background: #6366f1;
   color: #ffffff;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 550;
+  transition: background 0.15s;
+}
+
+.card-detail-panel__error button:hover {
+  background: #5558e6;
 }
 </style>

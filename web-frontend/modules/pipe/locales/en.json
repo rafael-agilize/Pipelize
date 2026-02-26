@@ -1,6 +1,7 @@
 {
   "applicationType": {
     "pipe": "Pipe",
+    "pipes": "Pipes",
     "pipeDefaultName": "Pipe"
   },
   "sidebar": {
@@ -11,12 +12,17 @@
   "kanban": {
     "loading": "Loading board...",
     "emptyPhase": "No cards in this phase",
+    "addCard": "Add card",
     "filterPlaceholder": "Search cards...",
     "cardCount": "{count} cards",
     "lateSummary": "{count} late",
     "expiredSummary": "{count} expired",
     "dragError": "Cannot move card: {reason}",
-    "moveError": "Failed to move card. Please try again."
+    "moveError": "Failed to move card. Please try again.",
+    "addPhase": "Add phase",
+    "phaseNamePlaceholder": "Phase name...",
+    "renamePhase": "Rename phase",
+    "reorderPhase": "Drag to reorder"
   },
   "detail": {
     "title": "Card Detail",
@@ -27,7 +33,26 @@
     "commentPlaceholder": "Write a comment... (Ctrl+Enter to post)",
     "close": "Close",
     "editField": "Edit field",
-    "saving": "Saving..."
+    "saving": "Saving...",
+    "addField": "Add field",
+    "saveField": "Save",
+    "cancel": "Cancel",
+    "fieldNamePlaceholder": "Field name",
+    "phaseDeadline": "Phase deadline",
+    "pipeDeadline": "Pipe deadline"
+  },
+  "fieldTypes": {
+    "text": "Text",
+    "number": "Number",
+    "currency": "Currency",
+    "date": "Date",
+    "select": "Select",
+    "email": "Email",
+    "url": "URL",
+    "phone": "Phone",
+    "cpf": "CPF",
+    "cnpj": "CNPJ",
+    "assignee": "Assignee"
   },
   "timeline": {
     "cardCreated": "Created this card",
