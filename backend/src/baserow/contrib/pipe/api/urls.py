@@ -7,6 +7,7 @@ from baserow.contrib.pipe.api.cards.views import (
     CardMoveView,
     CardView,
 )
+from baserow.contrib.pipe.api.phase_rules.views import PhaseRuleListView, PhaseRuleView
 from baserow.contrib.pipe.api.phases.views import (
     PhaseListView,
     PhasesOrderView,
@@ -34,6 +35,18 @@ urlpatterns = [
         "pipe/<int:pipe_id>/phases/order/",
         PhasesOrderView.as_view(),
         name="order",
+    ),
+
+    # Phase rule endpoints
+    path(
+        "pipe/phases/<int:phase_id>/rules/",
+        PhaseRuleListView.as_view(),
+        name="phase_rule_list",
+    ),
+    path(
+        "pipe/phases/<int:phase_id>/rules/<int:rule_id>/",
+        PhaseRuleView.as_view(),
+        name="phase_rule_detail",
     ),
     # Card endpoints
     path(
