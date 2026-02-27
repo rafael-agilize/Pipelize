@@ -32,8 +32,8 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 ### Phase Rules
 
 - [x] **RULE-01**: Admin can define required fields per phase that must be filled before card progression
-- [ ] **RULE-02**: System blocks card movement to next phase if required fields are empty
-- [ ] **RULE-03**: User sees clear validation errors when attempting blocked transitions
+- [x] **RULE-02**: System blocks card movement to next phase if required fields are empty
+- [x] **RULE-03**: User sees clear validation errors when attempting blocked transitions
 - [x] **RULE-04**: Admin can configure conditional field visibility based on current phase
 
 ### Start Form
@@ -73,10 +73,10 @@ Requirements for the Core Workflow Engine milestone. Each maps to roadmap phases
 ### Pipe Kanban View
 
 - [x] **VIEW-01**: Dedicated Kanban board view showing cards grouped by phases as columns
-- [ ] **VIEW-02**: Drag-and-drop card movement between phases (enforces phase rules)
+- [x] **VIEW-02**: Drag-and-drop card movement between phases (enforces phase rules)
 - [x] **VIEW-03**: SLA visual indicators on kanban cards (color-coded status)
 - [x] **VIEW-04**: Card preview on hover/click within kanban view
-- [ ] **VIEW-05**: Kanban view supports filtering and sorting cards
+- [x] **VIEW-05**: Kanban view supports filtering and sorting cards
 
 ## v1.1 Requirements
 
@@ -158,8 +158,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SLA-07 | Phase 8 | Complete |
 | SLA-08 | Phase 8 | Complete |
 | RULE-01 | Phase 4 | Complete |
-| RULE-02 | Phase 9 | Pending |
-| RULE-03 | Phase 9 | Pending |
+| RULE-02 | Phase 9 | Complete |
+| RULE-03 | Phase 9 | Complete |
 | RULE-04 | Phase 4 | Complete |
 | AUTO-01 | Phase 5 | Complete |
 | AUTO-02 | Phase 5 | Complete |
@@ -171,10 +171,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FORM-03 | Phase 6 | Complete |
 | FORM-04 | Phase 6 | Complete |
 | VIEW-01 | Phase 7 | Complete |
-| VIEW-02 | Phase 9 | Pending |
+| VIEW-02 | Phase 9 | Complete |
 | VIEW-03 | Phase 7 | Complete |
 | VIEW-04 | Phase 7 | Complete |
-| VIEW-05 | Phase 9 | Pending |
+| VIEW-05 | Phase 9 | Complete |
 
 **Coverage:**
 - v1.0 requirements: 47 total

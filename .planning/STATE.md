@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-26T22:12:06.151Z"
+last_updated: "2026-02-27T00:42:41.538Z"
 progress:
   total_phases: 9
-  completed_phases: 8
+  completed_phases: 9
   total_plans: 25
-  completed_plans: 23
+  completed_plans: 25
 ---
 
 # Project State
@@ -22,10 +22,10 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 
 ## Current Position
 
-Phase: 8 of 9 (Wire SLA Lifecycle) — In Progress
-Plan: 2 of 2 in current phase — Plan 08-02 complete
-Status: Phase 08 Complete
-Last activity: 2026-02-26 — Plan 08-02 complete (Frontend SLA display: approaching amber badge variant, CardDetailPanel with phase/pipe deadlines, time remaining, phase transition timeline, sla_deadline bug fixed)
+Phase: 9 of 9 (Fix Rule Modal Search) — In Progress
+Plan: 2 of 2 in current phase — Plan 09-02 complete
+Status: Phase 09 Complete
+Last activity: 2026-02-26 — Plan 09-02 complete (Kanban search fixed to use dynamic field IDs, has_rules per phase added, amber drop zone hints for rule-guarded phases)
 
 Progress: [████████████████████] 100%
 
@@ -65,6 +65,8 @@ Progress: [████████████████████] 100%
 | Phase 07-kanban-view P04 | 2 | 2 tasks | 3 files |
 | Phase 08-wire-sla-lifecycle P01 | 8 | 2 tasks | 6 files |
 | Phase 08-wire-sla-lifecycle P02 | 1 | 2 tasks | 3 files |
+| Phase 09-fix-rule-modal-search P01 | 89 | 2 tasks | 2 files |
+| Phase 09-fix-rule-modal-search P02 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -149,6 +151,12 @@ Recent decisions affecting current work:
 - [Phase 08-wire-sla-lifecycle]: SLA hook in transition_card executes BEFORE reset_pipe_automation_config_on_transition to prevent stale status
 - [Phase 08-wire-sla-lifecycle]: SLA_CHECK_MINUTES changed from 1 to 5 — 5-minute interval sufficient for state detection accuracy
 - [Phase 08-02]: formatDateTime added alongside existing formatDate — backward compat preserved
+- [Phase 09-02]: Kanban search uses dynamic field IDs via Q() OR — card data uses str(field.id) keys, never literal "title"
+- [Phase 09-02]: TEXT_FIELD_TYPES = (text, email, url, phone, cpf, cnpj) — all store string values, number/currency/date/select/assignee excluded
+- [Phase 09-02]: Pure CSS amber border for rule-guarded drop zone — consistent with drop-valid/drop-source visual language, no emoji/locale key needed
+- [Phase 09-02]: pipe_fields fetched once early in kanban view and reused at bottom (eliminates duplicate DB query)
+- [Phase 09-01]: cancelAndSave triggered by cancel button, backdrop click, and ESC for consistent partial-save on all dismiss paths
+- [Phase 09-01]: UPDATE_CARD_IN_STACK does not exist; board refreshes on next fetch after partial cancel save
 
 ### Pending Todos
 
@@ -163,5 +171,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-26
-Stopped at: Completed 08-02-PLAN.md — Frontend SLA display enhanced: SLABadge approaching amber variant, CardDetailPanel with full SLA context (phase/pipe deadlines, time remaining, phase transition timeline), sla_deadline bug fixed.
+Stopped at: Completed 09-02-PLAN.md — Kanban search fixed to multi-field OR using dynamic PipeField IDs, has_rules per phase in board response, amber drop zone hints for rule-guarded columns during drag.
 Resume file: None
