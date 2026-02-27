@@ -46,6 +46,7 @@ class KanbanColumnSerializer(serializers.Serializer):
     name = serializers.CharField()
     order = serializers.IntegerField()
     is_done_phase = serializers.BooleanField()
+    has_rules = serializers.BooleanField(default=False)
     count = serializers.IntegerField()
     late_count = serializers.IntegerField(default=0)
     expired_count = serializers.IntegerField(default=0)

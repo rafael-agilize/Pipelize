@@ -111,15 +111,30 @@ class PipeKanbanBoardView(APIView):
                 base_card_qs = base_card_qs.filter(**{json_path: value})
 
         # Apply search across all text-type fields (replaces broken data__title__icontains)
-        # Card data uses numeric-string field IDs (e.g., "42") — never a literal "title" key
+        # Card data uses numeric-string field IDs (e.g., "42") — never a literal "title" key.
+        # Django JSONField treats purely-numeric path segments as array indices (data ->> 16),
+        # but our JSON keys are strings ("16"), so we use RawSQL with parameterized queries
+        # to emit the correct PostgreSQL syntax: data ->> '16' (string key lookup).
         search = request.GET.get("search", "").strip()
         if search:
+            from django.db.models import CharField
+            from django.db.models.expressions import RawSQL
+
             TEXT_FIELD_TYPES = ("text", "email", "url", "phone", "cpf", "cnpj")
             text_fields = [f for f in pipe_fields if f.field_type in TEXT_FIELD_TYPES]
             if text_fields:
+                base_card_qs = base_card_qs.annotate(
+                    **{
+                        f"field_{f.id}_val": RawSQL(
+                            "(data ->> %s)", [str(f.id)],
+                            output_field=CharField(),
+                        )
+                        for f in text_fields
+                    }
+                )
                 q = Q()
                 for f in text_fields:
-                    q |= Q(**{f"data__{f.id}__icontains": search})
+                    q |= Q(**{f"field_{f.id}_val__icontains": search})
                 base_card_qs = base_card_qs.filter(q)
             else:
                 # No text fields — search term present but nothing to search against
