@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-27T00:46:24.479Z"
+last_updated: "2026-02-27T21:51:38.344Z"
 progress:
-  total_phases: 9
-  completed_phases: 9
-  total_plans: 25
-  completed_plans: 25
+  total_phases: 12
+  completed_phases: 10
+  total_plans: 26
+  completed_plans: 26
 ---
 
 # Project State
@@ -18,14 +18,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 8 — Wire SLA Lifecycle
+**Current focus:** Phase 10 — Fix Celery SLA Queue
 
 ## Current Position
 
-Phase: 9 of 9 (Fix Rule Modal Search) — In Progress
-Plan: 2 of 2 in current phase — Plan 09-02 complete
-Status: Phase 09 Complete
-Last activity: 2026-02-26 — Plan 09-02 complete (Kanban search fixed to use dynamic field IDs, has_rules per phase added, amber drop zone hints for rule-guarded phases)
+Phase: 10 of 10 (Fix Celery SLA Queue) — Complete
+Plan: 1 of 1 in current phase — Plan 10-01 complete
+Status: Phase 10 Complete
+Last activity: 2026-02-27 — Plan 10-01 complete (pipe_sla queue added to both Celery worker branches; sla_check_task now executes every 5 minutes; SLA-03, SLA-04, AUTO-03, AUTO-04 satisfied)
 
 Progress: [████████████████████] 100%
 
@@ -67,6 +67,7 @@ Progress: [████████████████████] 100%
 | Phase 08-wire-sla-lifecycle P02 | 1 | 2 tasks | 3 files |
 | Phase 09-fix-rule-modal-search P01 | 89 | 2 tasks | 2 files |
 | Phase 09-fix-rule-modal-search P02 | 2 | 2 tasks | 3 files |
+| Phase 10 P01 | 1 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -157,6 +158,7 @@ Recent decisions affecting current work:
 - [Phase 09-02]: pipe_fields fetched once early in kanban view and reused at bottom (eliminates duplicate DB query)
 - [Phase 09-01]: cancelAndSave triggered by cancel button, backdrop click, and ESC for consistent partial-save on all dismiss paths
 - [Phase 09-01]: UPDATE_CARD_IN_STACK does not exist; board refreshes on next fetch after partial cancel save
+- [Phase 10-fix-celery-sla-queue]: pipe_sla queue added to both Celery worker branches in docker-entrypoint.sh — standard and combined mode must always be kept in sync
 
 ### Pending Todos
 
