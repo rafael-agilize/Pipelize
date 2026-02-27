@@ -21,6 +21,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 7: Kanban View** - Deliver the full pipe-aware kanban board with SLA badges and drag-drop enforcement (completed 2026-02-26)
 - [x] **Phase 8: Wire SLA Lifecycle** - Connect SLA deadline initialization, reset, and freeze to card creation and transition code paths (Gap Closure) (completed 2026-02-26)
 - [x] **Phase 9: Fix Rule Modal & Search** - Fix frontend/backend key mismatch in rule violation modal and broken kanban search (Gap Closure) (completed 2026-02-27)
+- [ ] **Phase 10: Fix Celery SLA Queue** - Add pipe_sla to Celery worker queue so SLA sweep runs automatically (Gap Closure)
+- [ ] **Phase 11: WebSocket Event Handlers** - Add frontend handlers for 6 missing WebSocket event types (Gap Closure)
+- [ ] **Phase 12: Admin Configuration UI** - Build frontend UI for WorkCalendar, SLAPolicy, StartForm, and PhaseRule config (Gap Closure)
 
 ## Phase Details
 
@@ -172,6 +175,48 @@ Plans:
 - [ ] 09-01-PLAN.md — Fix rule modal key mismatch + blur validation + partial save on cancel (frontend)
 - [ ] 09-02-PLAN.md — Fix backend search with dynamic field IDs + drop zone rule hints (backend + frontend)
 
+### Phase 10: Fix Celery SLA Queue
+**Goal:** The `pipe_sla` Celery queue is consumed by a worker so the SLA sweep task runs automatically — closing the last 4 unsatisfied requirements
+**Depends on:** Phase 8
+**Requirements:** SLA-03, SLA-04, AUTO-03, AUTO-04
+**Gap Closure:** Closes critical infrastructure gap from v1.0 re-audit
+**Success Criteria** (what must be TRUE):
+  1. The `pipe_sla` queue is listed in the Celery worker's `-Q` argument
+  2. The `sla_check_task` executes on schedule and marks overdue cards as late/expired
+  3. SLA automation triggers (AUTO-03, AUTO-04) fire when the sweep detects breached thresholds
+
+Plans:
+- [ ] 10-01-PLAN.md — Add pipe_sla to Celery worker queue config, verify sweep execution end-to-end
+
+### Phase 11: WebSocket Event Handlers
+**Goal:** All 10 WebSocket event types broadcast by the backend have corresponding frontend handlers — the kanban board updates in real-time for all card and phase operations
+**Depends on:** Phase 7
+**Requirements:** VIEW-01, CARD-08
+**Gap Closure:** Closes WebSocket integration gap from v1.0 re-audit (6 unhandled event types)
+**Success Criteria** (what must be TRUE):
+  1. Frontend handles phase_created, phase_updated, phase_deleted, and phases_reordered events
+  2. Frontend handles card_restored event
+  3. Frontend handles comment_created event
+  4. Kanban board reflects all changes without requiring a page reload
+
+Plans:
+- [ ] 11-01-PLAN.md — Add frontend WebSocket handlers for all 6 missing event types (phase lifecycle, card_restored, comment_created)
+
+### Phase 12: Admin Configuration UI
+**Goal:** Admins can configure WorkCalendar, SLAPolicy, StartForm, and PhaseRule settings from the frontend UI — no API-only configuration required
+**Depends on:** Phase 7
+**Requirements:** SLA-05, FORM-01
+**Gap Closure:** Closes admin UI integration gap from v1.0 re-audit
+**Success Criteria** (what must be TRUE):
+  1. Admin can configure Work Calendar (business hours, working days, holidays) from the pipe settings UI
+  2. Admin can configure SLA policies (phase/pipe time limits) from the pipe settings UI
+  3. Admin can configure Start Form fields from the pipe settings UI
+  4. Admin can manage Phase Rules from the phase settings UI
+
+Plans:
+- [ ] 12-01-PLAN.md — Pipe settings panel with WorkCalendar + SLAPolicy configuration tabs
+- [ ] 12-02-PLAN.md — StartForm configuration UI + PhaseRule management UI
+
 ## Progress
 
 **Execution Order:**
@@ -190,3 +235,6 @@ Note: Phase 3 (SLA Governance) and Phase 4 (Phase Rules) both depend only on Pha
 | 7. Kanban View | 4/4 | Complete   | 2026-02-26 |
 | 8. Wire SLA Lifecycle | 2/2 | Complete   | 2026-02-26 |
 | 9. Fix Rule Modal & Search | 2/2 | Complete   | 2026-02-27 |
+| 10. Fix Celery SLA Queue | 0/1 | Pending |  |
+| 11. WebSocket Event Handlers | 0/1 | Pending |  |
+| 12. Admin Configuration UI | 0/2 | Pending |  |
