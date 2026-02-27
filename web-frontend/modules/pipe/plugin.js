@@ -11,7 +11,7 @@ import { registerRealtimeEvents } from '@baserow/modules/pipe/realtime'
 
 export default defineNuxtPlugin({
   name: 'pipe',
-  dependsOn: ['core', 'store', 'database'],
+  dependsOn: ['core', 'store', 'database', 'realtime'],
   async setup(nuxtApp) {
     const { $registry, $store } = nuxtApp
     const context = { app: nuxtApp }
