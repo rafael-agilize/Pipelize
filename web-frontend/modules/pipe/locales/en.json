@@ -127,5 +127,28 @@
     "formDescription": "Form description",
     "publicToggle": "Public access",
     "publicHint": "Allow submissions without a Baserow account"
+  },
+  "phaseRules": {
+    "title": "Phase Rules — {phase}",
+    "addRule": "Add Rule",
+    "noRules": "No rules configured for this phase",
+    "noRulesHint": "Rules control which fields must be filled before a card can leave this phase",
+    "requiredField": "Required Field",
+    "fieldLabel": "Field",
+    "directionLabel": "Direction",
+    "forward": "Forward only",
+    "any": "Any direction",
+    "active": "Active",
+    "inactive": "Inactive",
+    "deleteRule": "Delete",
+    "deleteConfirm": "Delete this rule?",
+    "saving": "Saving...",
+    "selectField": "Select a field...",
+    "save": "Save"
+  },
+  "phaseMenu": {
+    "manageRules": "Manage Rules",
+    "deletePhase": "Delete Phase",
+    "deleteConfirm": "Delete this phase and all its cards?"
   }
 }

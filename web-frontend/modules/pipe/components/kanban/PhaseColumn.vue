@@ -51,6 +51,32 @@
               <path d="M12 5v14M5 12h14"/>
             </svg>
           </button>
+          <div class="phase-column__kebab-wrapper">
+            <button
+              class="phase-column__kebab-btn"
+              @click.stop="toggleMenu"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="12" cy="19" r="2"/>
+              </svg>
+            </button>
+            <div v-if="showMenu" v-click-outside="closeMenu" class="phase-column__menu">
+              <button class="phase-column__menu-item" @click="onManageRules">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                {{ $t('phaseMenu.manageRules') }}
+              </button>
+              <button class="phase-column__menu-item phase-column__menu-item--danger" @click="onDeletePhase">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+                {{ $t('phaseMenu.deletePhase') }}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <div v-if="hasSLASummary" class="phase-column__sla-summary">
@@ -104,10 +130,25 @@
 <script>
 import PipeCardItem from '@baserow/modules/pipe/components/kanban/PipeCardItem'
 import InfiniteScroll from '@baserow/modules/core/components/helpers/InfiniteScroll'
+import KanbanService from '@baserow/modules/pipe/services/kanban'
 
 export default {
   name: 'PhaseColumn',
   components: { PipeCardItem, InfiniteScroll },
+
+  directives: {
+    'click-outside': {
+      mounted(el, binding) {
+        el._clickOutside = (e) => {
+          if (!el.contains(e.target)) binding.value()
+        }
+        setTimeout(() => document.addEventListener('click', el._clickOutside), 0)
+      },
+      unmounted(el) {
+        document.removeEventListener('click', el._clickOutside)
+      },
+    },
+  },
 
   props: {
     phase: {
@@ -124,7 +165,7 @@ export default {
     },
   },
 
-  emits: ['card-down', 'filter-by-assignee', 'card-created', 'column-drag-start', 'phase-renamed'],
+  emits: ['card-down', 'filter-by-assignee', 'card-created', 'column-drag-start', 'phase-renamed', 'manage-rules'],
 
   data() {
     return {
@@ -132,6 +173,8 @@ export default {
       creatingCard: false,
       isRenaming: false,
       renameName: '',
+      showMenu: false,
+      deleting: false,
     }
   },
 
@@ -229,6 +272,37 @@ export default {
     cancelRename() {
       this.isRenaming = false
       this.renameName = ''
+    },
+
+    toggleMenu() {
+      this.showMenu = !this.showMenu
+    },
+
+    closeMenu() {
+      this.showMenu = false
+    },
+
+    onManageRules() {
+      this.$emit('manage-rules', this.phase)
+      this.showMenu = false
+    },
+
+    async onDeletePhase() {
+      this.showMenu = false
+      if (!window.confirm(this.$t('phaseMenu.deleteConfirm'))) return
+      if (this.deleting) return
+      this.deleting = true
+      try {
+        await KanbanService(this.$client).deletePhase({ phaseId: this.phase.id })
+        this.$store.commit('pipe/kanban/REMOVE_PHASE', this.phase.id)
+      } catch (e) {
+        this.$store.dispatch('toast/error', {
+          title: 'Delete failed',
+          message: e?.response?.data?.detail || 'Could not delete phase',
+        })
+      } finally {
+        this.deleting = false
+      }
     },
   },
 }
@@ -522,5 +596,77 @@ export default {
   color: #94a3b8;
   text-align: center;
   font-weight: 450;
+}
+
+.phase-column__kebab-wrapper {
+  position: relative;
+}
+
+.phase-column__kebab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.phase-column__kebab-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+}
+
+.phase-column__menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 50;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  padding: 4px;
+  animation: menuSlideIn 0.2s ease;
+}
+
+@keyframes menuSlideIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.phase-column__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #334155;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+}
+
+.phase-column__menu-item:hover {
+  background: #f1f5f9;
+}
+
+.phase-column__menu-item--danger {
+  color: #dc2626;
+}
+
+.phase-column__menu-item--danger:hover {
+  background: #fef2f2;
 }
 </style>
