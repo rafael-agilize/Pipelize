@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-27T22:49:01.587Z"
+last_updated: "2026-02-27T23:16:07.523Z"
 progress:
   total_phases: 12
   completed_phases: 11
-  total_plans: 27
-  completed_plans: 27
+  total_plans: 29
+  completed_plans: 28
 ---
 
 # Project State
@@ -18,16 +18,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 11 — WebSocket Event Handlers
+**Current focus:** Phase 12 — Admin Configuration UI
 
 ## Current Position
 
-Phase: 11 of 12 (WebSocket Event Handlers) — Complete
-Plan: 1 of 1 in current phase — Plan 11-01 complete
-Status: Phase 11 Complete
-Last activity: 2026-02-27 — Plan 11-01 complete (6 WS handlers added: phase_created, phase_updated, phase_deleted, phases_reordered, card_restored, comment_created; 8 store mutations; TransitionGroup animations; VIEW-01, CARD-08 satisfied)
+Phase: 12 of 12 (Admin Configuration UI) — In Progress
+Plan: 1 of 2 in current phase — Plan 12-01 complete
+Status: Phase 12 In Progress
+Last activity: 2026-02-27 — Plan 12-01 complete (PipeSettingsModal with 3 tabs: Calendar, SLA, Start Form; pipeSettings.js service; gear icon in KanbanFilterBar; SLA-05, FORM-01 satisfied)
 
-Progress: [████████████████████] 100%
+Progress: [████████████████████] 97%
 
 ## Performance Metrics
 
@@ -69,6 +69,7 @@ Progress: [████████████████████] 100%
 | Phase 09-fix-rule-modal-search P02 | 2 | 2 tasks | 3 files |
 | Phase 10 P01 | 1 | 2 tasks | 1 files |
 | Phase 11-websocket-event-handlers P01 | 2 | 2 tasks | 5 files |
+| Phase 12-admin-configuration-ui P01 | 4 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -162,6 +163,9 @@ Recent decisions affecting current work:
 - [Phase 10-fix-celery-sla-queue]: pipe_sla queue added to both Celery worker branches in docker-entrypoint.sh — standard and combined mode must always be kept in sync
 - [Phase 11-websocket-event-handlers]: RELOCATE_CARDS_FROM_PHASE must run before REMOVE_PHASE to preserve orphaned cards during WS phase deletion
 - [Phase 11-websocket-event-handlers]: highlightedPhaseIds uses plain object not Set for Vuex reactivity; phases_reordered debounced 200ms; cols-wrapper uses display:contents to preserve flex layout
+- [Phase 12-01]: SLA tab uses table layout with two rows mapping to global SLAPolicy fields (phase_limit_hours, pipe_limit_hours) — not per-phase individual limits
+- [Phase 12-01]: ISO weekday indices hardcoded as [{index:0,key:dayMon}...] array — prevents JS getDay() off-by-one bug
+- [Phase 12-01]: field_options stays as ordered array on save — array order equals form field display order, never convert to object
 
 ### Pending Todos
 
@@ -176,5 +180,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 11-01-PLAN.md — Added 6 WS event handlers (phase CRUD, card restore, comments), 8 store mutations, TransitionGroup animations, phase header flash, live comment append.
+Stopped at: Completed 12-01-PLAN.md — Built PipeSettingsModal with 3 tabs (Calendar work calendar, SLA two-row table, Start Form drag field picker), pipeSettings.js service with 10 methods, gear icon in KanbanFilterBar, showSettings state in PipeKanbanBoard. SLA-05, FORM-01 satisfied.
 Resume file: None
