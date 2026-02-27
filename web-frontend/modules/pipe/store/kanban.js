@@ -14,6 +14,9 @@ export const state = () => ({
   filters: {}, // { 'filter__field_{id}': value }
   orderBy: 'order',
   boardLoading: false,
+  pendingComment: null, // { cardId, comment } for CardDetailPanel live-append
+  highlightedPhaseIds: {}, // { [phaseId]: true } for header flash animation
+  deletedPhaseId: null, // integer, set when a phase is deleted via WS (drag conflict detection)
 })
 
 export const getters = {
@@ -117,7 +120,8 @@ export const mutations = {
     }
 
     if (toStack) {
-      toStack.results.unshift(card)
+      const safeCard = { ...card, comment_count: card.comment_count ?? 0 }
+      toStack.results.unshift(safeCard)
       toStack.count = (toStack.count || 0) + 1
     }
   },
@@ -125,7 +129,8 @@ export const mutations = {
   ADD_CARD_TO_PHASE(state, { card, phaseId }) {
     const stack = state.stacks[phaseId]
     if (stack) {
-      stack.results.unshift(card)
+      const safeCard = { ...card, comment_count: card.comment_count ?? 0 }
+      stack.results.unshift(safeCard)
       stack.count = (stack.count || 0) + 1
     }
   },
@@ -192,6 +197,61 @@ export const mutations = {
 
   SET_ORDER_BY(state, orderBy) {
     state.orderBy = orderBy
+  },
+
+  // WS event support mutations
+
+  RELOCATE_CARDS_FROM_PHASE(state, { fromPhaseId }) {
+    const deletedStack = state.stacks[fromPhaseId]
+    if (!deletedStack || deletedStack.results.length === 0) return
+
+    const fallbackPhase = state.phases.find((p) => p.id !== fromPhaseId)
+    if (!fallbackPhase) return
+
+    const fallbackStack = state.stacks[fallbackPhase.id]
+    if (!fallbackStack) return
+
+    deletedStack.results.forEach((card) => {
+      fallbackStack.results.unshift(card)
+    })
+    fallbackStack.count = (fallbackStack.count || 0) + deletedStack.results.length
+  },
+
+  INCREMENT_CARD_COMMENT_COUNT(state, { cardId }) {
+    for (const phaseId of Object.keys(state.stacks)) {
+      const stack = state.stacks[phaseId]
+      const card = stack.results.find((c) => c.id === cardId)
+      if (card) {
+        card.comment_count = (card.comment_count || 0) + 1
+        return
+      }
+    }
+  },
+
+  SET_PENDING_COMMENT(state, { cardId, comment }) {
+    state.pendingComment = { cardId, comment }
+  },
+
+  CLEAR_PENDING_COMMENT(state) {
+    state.pendingComment = null
+  },
+
+  SET_PHASE_HIGHLIGHT(state, { phaseId }) {
+    state.highlightedPhaseIds = { ...state.highlightedPhaseIds, [phaseId]: true }
+  },
+
+  CLEAR_PHASE_HIGHLIGHT(state, { phaseId }) {
+    const updated = { ...state.highlightedPhaseIds }
+    delete updated[phaseId]
+    state.highlightedPhaseIds = updated
+  },
+
+  SET_DELETED_PHASE_ID(state, { phaseId }) {
+    state.deletedPhaseId = phaseId
+  },
+
+  CLEAR_DELETED_PHASE_ID(state) {
+    state.deletedPhaseId = null
   },
 }
 
