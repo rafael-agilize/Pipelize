@@ -41,30 +41,17 @@
 <script>
 export default {
   name: 'AddFieldInline',
-
   emits: ['save', 'cancel'],
-
   data() {
-    return {
-      name: '',
-      fieldType: 'text',
-    }
+    return { name: '', fieldType: 'text' }
   },
-
   mounted() {
-    this.$nextTick(() => {
-      this.$refs.nameInput?.focus()
-    })
+    this.$nextTick(() => { this.$refs.nameInput?.focus() })
   },
-
   methods: {
     save() {
       if (!this.name.trim()) return
-      this.$emit('save', {
-        name: this.name.trim(),
-        fieldType: this.fieldType,
-        options: {},
-      })
+      this.$emit('save', { name: this.name.trim(), fieldType: this.fieldType, options: {} })
       this.name = ''
       this.fieldType = 'text'
     },
@@ -76,9 +63,9 @@ export default {
 .add-field-inline {
   margin-top: 8px;
   padding: 10px;
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  border-radius: 6px;
-  background: var(--color-neutral-50, #f9fafb);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
 }
 
 .add-field-inline__row {
@@ -89,25 +76,28 @@ export default {
 
 .add-field-inline__name {
   flex: 1;
-  padding: 6px 8px;
-  font-size: 1.25rem;
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 1.2rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
   outline: none;
   font-family: inherit;
+  color: #0f172a;
 }
 
 .add-field-inline__name:focus {
-  border-color: var(--color-primary-400, #818cf8);
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.1);
 }
 
 .add-field-inline__type {
-  padding: 6px 8px;
-  font-size: 1.25rem;
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 1.2rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
   background: #fff;
   font-family: inherit;
+  color: #334155;
 }
 
 .add-field-inline__actions {
@@ -116,27 +106,38 @@ export default {
 }
 
 .add-field-inline__save {
-  padding: 5px 12px;
+  padding: 6px 14px;
   font-size: 1.15rem;
-  background: var(--color-primary-600, #4f46e5);
+  font-weight: 600;
+  background: #0d9488;
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-field-inline__save:hover:not(:disabled) {
+  background: #0f766e;
 }
 
 .add-field-inline__save:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .add-field-inline__cancel {
-  padding: 5px 12px;
+  padding: 6px 14px;
   font-size: 1.15rem;
   background: none;
-  color: var(--color-neutral-600, #4b5563);
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 4px;
+  color: #64748b;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-field-inline__cancel:hover {
+  background: #f1f5f9;
 }
 </style>

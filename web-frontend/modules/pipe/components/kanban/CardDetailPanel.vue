@@ -5,7 +5,7 @@
     @keydown.esc="$emit('close')"
     tabindex="-1"
   >
-    <!-- Backdrop overlay (click outside to close) -->
+    <!-- Backdrop overlay -->
     <div class="card-detail-panel__backdrop" @click="$emit('close')"></div>
 
     <!-- Panel content -->
@@ -31,7 +31,9 @@
             :title="$t('detail.close')"
             @click="$emit('close')"
           >
-            &times;
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
           </button>
         </div>
 
@@ -44,7 +46,6 @@
         <div v-if="card.sla_status" class="card-detail-panel__sla">
           <div class="card-detail-panel__sla-header">
             <SLABadge :status="card.sla_status" />
-            <span class="card-detail-panel__sla-text">{{ slaLabel }}</span>
             <span v-if="timeRemaining" class="card-detail-panel__sla-remaining">
               {{ timeRemaining }}
             </span>
@@ -62,7 +63,7 @@
             <span class="card-detail-panel__sla-detail-value">{{ formatDateTime(card.sla_pipe_deadline) }}</span>
           </div>
 
-          <!-- Phase transition history (SLA timeline) -->
+          <!-- Phase transition history -->
           <div v-if="phaseTransitions.length" class="card-detail-panel__sla-timeline">
             <div
               v-for="(entry, idx) in phaseTransitions"
@@ -107,7 +108,7 @@
                     @keydown.esc.stop="cancelEdit"
                     @click.stop
                   >
-                    <option value="">—</option>
+                    <option value="">--</option>
                     <option
                       v-for="opt in (field.options?.choices || [])"
                       :key="opt"
@@ -134,7 +135,7 @@
                     {{ formatCurrency(getFieldValue(field), field) }}
                   </template>
                   <template v-else>
-                    {{ getFieldValue(field) || '—' }}
+                    {{ getFieldValue(field) || '--' }}
                   </template>
                 </span>
                 <!-- Saving indicator -->
@@ -219,7 +220,6 @@ export default {
 
   computed: {
     cardTitle() {
-      // Use the first text field's value as title, fall back to card number
       const fields = this.pipeFields
       if (fields.length > 0 && this.card?.data) {
         const firstField = fields[0]
@@ -285,11 +285,9 @@ export default {
   },
 
   mounted() {
-    // Trigger slide-in animation
     this.$nextTick(() => {
       this.isOpen = true
     })
-    // Listen for Escape key globally
     document.addEventListener('keydown', this.onKeyDown)
   },
 
@@ -327,7 +325,6 @@ export default {
       this.editingField = fieldKey
       this.editFieldValue = this.card.data[fieldKey] ?? ''
 
-      // Focus input after render
       await this.$nextTick()
       const refName = `field-${fieldKey}`
       const inputEl = this.$refs[refName]
@@ -347,7 +344,6 @@ export default {
       if (this.editingField !== fieldKey) return
       const newValue = this.editFieldValue
 
-      // Optimistic local update
       const oldValue = this.card.data[fieldKey]
       this.card.data = { ...this.card.data, [fieldKey]: newValue }
       this.editingField = null
@@ -360,12 +356,10 @@ export default {
           data: { [fieldKey]: newValue },
         })
 
-        // Sync board store — UPDATE_CARD takes { card } and merges into existing card
         this.$store.commit('pipe/kanban/UPDATE_CARD', {
           card: { id: this.cardId, data: { ...this.card.data } },
         })
       } catch (err) {
-        // Revert on failure
         console.error('Failed to save field:', err)
         this.card.data = { ...this.card.data, [fieldKey]: oldValue }
         this.$store.dispatch('toast/error', {
@@ -382,7 +376,6 @@ export default {
       try {
         const service = this.service
         await service.createCardComment({ cardId: this.cardId, message })
-        // Reload comments
         const res = await service.fetchCardComments({ cardId: this.cardId })
         this.comments = res.data?.results || res.data || []
       } catch (err) {
@@ -402,7 +395,6 @@ export default {
           message,
           parentId,
         })
-        // Reload comments
         const res = await service.fetchCardComments({ cardId: this.cardId })
         this.comments = res.data?.results || res.data || []
       } catch (err) {
@@ -439,7 +431,7 @@ export default {
     },
 
     formatCurrency(value, field) {
-      if (!value && value !== 0) return '—'
+      if (!value && value !== 0) return '--'
       const currency = field.options?.currency || 'BRL'
       try {
         return new Intl.NumberFormat('pt-BR', { style: 'currency', currency }).format(Number(value))
@@ -514,12 +506,11 @@ export default {
   pointer-events: all;
 }
 
-/* Semi-transparent backdrop */
 .card-detail-panel__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 23, 42, 0.2);
+  backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -528,18 +519,17 @@ export default {
   opacity: 1;
 }
 
-/* Sliding panel */
 .card-detail-panel__content {
   position: absolute;
   right: 0;
   top: 0;
   height: 100vh;
-  width: 460px;
+  width: 500px;
   max-width: 100vw;
   background: #ffffff;
-  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.1), -2px 0 8px rgba(0, 0, 0, 0.04);
+  box-shadow: -12px 0 48px rgba(15, 23, 42, 0.1), -2px 0 8px rgba(15, 23, 42, 0.04);
   transform: translateX(100%);
-  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -550,9 +540,8 @@ export default {
   transform: translateX(0);
 }
 
-/* Custom scrollbar */
 .card-detail-panel__content::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .card-detail-panel__content::-webkit-scrollbar-track {
@@ -560,8 +549,8 @@ export default {
 }
 
 .card-detail-panel__content::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 2px;
 }
 
 /* Loading */
@@ -572,16 +561,16 @@ export default {
   justify-content: center;
   flex: 1;
   gap: 14px;
-  color: #9ca3af;
-  font-size: 1.75rem;
+  color: #94a3b8;
+  font-size: 1.3rem;
   font-weight: 450;
 }
 
 .card-detail-panel__loading-spinner {
-  width: 28px;
-  height: 28px;
-  border: 2.5px solid #f3f4f6;
-  border-top-color: #6366f1;
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #f1f5f9;
+  border-top-color: #0d9488;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -595,8 +584,8 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 18px 24px 12px;
+  border-bottom: 1px solid #f1f5f9;
   position: sticky;
   top: 0;
   background: #ffffff;
@@ -610,55 +599,53 @@ export default {
 }
 
 .card-detail-panel__number {
-  font-size: 1.25rem;
-  color: #9ca3af;
+  font-size: 1.2rem;
+  color: #94a3b8;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .card-detail-panel__phase-badge {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   padding: 3px 10px;
-  background: #f0f0ff;
-  color: #6366f1;
-  border-radius: 8px;
+  background: #f0fdfa;
+  color: #0d9488;
+  border-radius: 6px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 .card-detail-panel__close {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.95rem;
-  line-height: 1;
-  color: #9ca3af;
+  color: #94a3b8;
   background: none;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
 
 .card-detail-panel__close:hover {
-  background: #f3f4f6;
-  color: #1a1d21;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 /* Title */
 .card-detail-panel__title-row {
-  padding: 16px 24px 10px;
+  padding: 14px 24px 10px;
 }
 
 .card-detail-panel__title {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 650;
-  color: #1a1d21;
+  color: #0f172a;
   margin: 0;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
 }
 
 /* SLA */
@@ -667,8 +654,8 @@ export default {
   flex-direction: column;
   gap: 6px;
   padding: 0 24px 14px;
-  font-size: 1.3rem;
-  color: #4b5563;
+  font-size: 1.25rem;
+  color: #475569;
   font-weight: 450;
 }
 
@@ -681,7 +668,7 @@ export default {
 .card-detail-panel__sla-remaining {
   margin-left: auto;
   font-size: 1.1rem;
-  color: #6b7280;
+  color: #64748b;
   font-weight: 500;
 }
 
@@ -693,19 +680,19 @@ export default {
 }
 
 .card-detail-panel__sla-detail-label {
-  color: #6b7280;
+  color: #64748b;
   font-weight: 500;
 }
 
 .card-detail-panel__sla-detail-value {
-  color: #1a1d21;
+  color: #0f172a;
   font-weight: 450;
 }
 
 .card-detail-panel__sla-timeline {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 1px solid #f1f5f9;
 }
 
 .card-detail-panel__sla-timeline-entry {
@@ -720,18 +707,18 @@ export default {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #d1d5db;
+  background: #cbd5e1;
   flex-shrink: 0;
 }
 
 .card-detail-panel__sla-timeline-text {
-  color: #4b5563;
+  color: #475569;
   font-weight: 450;
 }
 
 .card-detail-panel__sla-timeline-time {
   margin-left: auto;
-  color: #9ca3af;
+  color: #94a3b8;
   font-size: 1.05rem;
   white-space: nowrap;
 }
@@ -739,15 +726,15 @@ export default {
 /* Sections */
 .card-detail-panel__section {
   padding: 16px 24px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 1px solid #f1f5f9;
 }
 
 .card-detail-panel__section-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #b0b5be;
+  color: #94a3b8;
   margin: 0 0 12px;
 }
 
@@ -755,7 +742,7 @@ export default {
 .card-detail-panel__fields {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .card-detail-panel__field {
@@ -764,19 +751,19 @@ export default {
   gap: 10px;
   align-items: start;
   padding: 8px 10px;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s;
   min-height: 34px;
 }
 
 .card-detail-panel__field:hover {
-  background: #f8f9fa;
+  background: #f8fafc;
 }
 
 .card-detail-panel__field-label {
-  font-size: 1.25rem;
-  color: #6b7280;
+  font-size: 1.2rem;
+  color: #64748b;
   font-weight: 500;
   padding-top: 2px;
   overflow: hidden;
@@ -789,8 +776,8 @@ export default {
 }
 
 .card-detail-panel__field-display {
-  font-size: 1.3rem;
-  color: #1a1d21;
+  font-size: 1.25rem;
+  color: #0f172a;
   display: block;
   word-break: break-word;
   line-height: 1.45;
@@ -801,20 +788,20 @@ export default {
 .card-detail-panel__field-input {
   width: 100%;
   padding: 5px 8px;
-  font-size: 1.3rem;
-  border: 2px solid #6366f1;
-  border-radius: 8px;
+  font-size: 1.25rem;
+  border: 2px solid #0d9488;
+  border-radius: 6px;
   outline: none;
-  color: #1a1d21;
+  color: #0f172a;
   font-family: inherit;
   box-sizing: border-box;
   transition: box-shadow 0.15s;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
 }
 
 .card-detail-panel__field-saving {
-  font-size: 1.1rem;
-  color: #9ca3af;
+  font-size: 1.05rem;
+  color: #94a3b8;
   position: absolute;
   right: 0;
   top: 0;
@@ -823,7 +810,7 @@ export default {
 
 .card-detail-panel__field-required {
   color: #ef4444;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .card-detail-panel__add-field-btn {
@@ -831,20 +818,20 @@ export default {
   width: 100%;
   padding: 10px;
   margin-top: 10px;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 500;
-  color: #6366f1;
+  color: #0d9488;
   background: none;
-  border: 1.5px dashed rgba(99, 102, 241, 0.25);
-  border-radius: 10px;
+  border: 1.5px dashed rgba(13, 148, 136, 0.25);
+  border-radius: 8px;
   cursor: pointer;
   text-align: center;
   transition: background 0.15s, border-color 0.15s;
 }
 
 .card-detail-panel__add-field-btn:hover {
-  background: #f5f3ff;
-  border-color: rgba(99, 102, 241, 0.5);
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.5);
 }
 
 /* Error */
@@ -855,8 +842,8 @@ export default {
   justify-content: center;
   flex: 1;
   gap: 12px;
-  font-size: 1.75rem;
-  color: #9ca3af;
+  font-size: 1.3rem;
+  color: #94a3b8;
   padding: 40px;
   text-align: center;
   font-weight: 450;
@@ -864,17 +851,17 @@ export default {
 
 .card-detail-panel__error button {
   padding: 8px 18px;
-  background: #6366f1;
+  background: #0d9488;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 550;
   transition: background 0.15s;
 }
 
 .card-detail-panel__error button:hover {
-  background: #5558e6;
+  background: #0f766e;
 }
 </style>

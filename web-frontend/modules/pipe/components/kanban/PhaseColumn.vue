@@ -16,7 +16,13 @@
           class="phase-column__drag-handle"
           :title="$t('kanban.reorderPhase')"
           @mousedown="onDragHandleDown"
-        >⠿</span>
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="9" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/>
+            <circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>
+            <circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="19" r="1.5"/>
+          </svg>
+        </span>
         <h3
           v-if="!isRenaming"
           class="phase-column__name"
@@ -40,26 +46,29 @@
             :title="$t('kanban.addCard')"
             @click="addCard"
           >
-            +
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
           </button>
         </div>
       </div>
       <div v-if="hasSLASummary" class="phase-column__sla-summary">
         <span v-if="stack.late_count > 0" class="phase-column__sla-late">
-          {{ $t('kanban.lateSummary', { count: stack.late_count }) }}
+          {{ stack.late_count }} late
         </span>
         <span
           v-if="stack.late_count > 0 && stack.expired_count > 0"
           class="phase-column__sla-separator"
-        >,
+        >
+          &middot;
         </span>
         <span v-if="stack.expired_count > 0" class="phase-column__sla-expired">
-          {{ $t('kanban.expiredSummary', { count: stack.expired_count }) }}
+          {{ stack.expired_count }} expired
         </span>
       </div>
     </div>
 
-    <!-- Card list with infinite scroll — wrapping div avoids $attrs v-on issue -->
+    <!-- Card list with infinite scroll -->
     <div class="phase-column__cards">
     <InfiniteScroll
       :current-count="stack.results.length"
@@ -69,6 +78,10 @@
     >
       <!-- Empty state -->
       <div v-if="stack.count === 0" class="phase-column__empty">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="opacity: 0.35; margin-bottom: 6px;">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M12 8v8M8 12h8"/>
+        </svg>
         <span class="phase-column__empty-text">{{
           $t('kanban.emptyPhase')
         }}</span>
@@ -103,7 +116,6 @@ export default {
     stack: {
       type: Object,
       required: true,
-      // { count, late_count, expired_count, results: [], loading: false }
     },
     canCreateCard: {
       type: Boolean,
@@ -211,29 +223,31 @@ export default {
 
 <style scoped>
 .phase-column {
-  width: 320px;
-  min-width: 320px;
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: 14px;
+  width: 300px;
+  min-width: 300px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 140px);
-  border: 2px solid transparent;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  height: calc(100vh - 130px);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
 
 .phase-column--drop-valid {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.06);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  border-color: #0d9488;
+  background: rgba(13, 148, 136, 0.05);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
 }
 
 .phase-column--drop-source {
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
 .phase-column__header {
-  padding: 18px 16px 12px;
+  padding: 14px 14px 10px;
   flex-shrink: 0;
 }
 
@@ -241,13 +255,13 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .phase-column__header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -259,24 +273,21 @@ export default {
   height: 26px;
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
-  color: #9ca3af;
-  font-size: 1.6rem;
-  font-weight: 500;
-  line-height: 1;
+  color: #94a3b8;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, transform 0.15s;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
 }
 
 .phase-column__add-btn:hover {
-  background: #ede9fe;
-  color: #7c3aed;
-  transform: scale(1.05);
+  background: #f0fdfa;
+  color: #0d9488;
+  transform: scale(1.08);
 }
 
 .phase-column__add-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.92);
 }
 
 .phase-column__add-btn:disabled {
@@ -287,18 +298,19 @@ export default {
 
 .phase-column__drag-handle {
   cursor: grab;
-  color: #d1d5db;
-  font-size: 1.3rem;
+  color: #cbd5e1;
   line-height: 1;
-  padding: 2px;
+  padding: 3px;
   border-radius: 4px;
   user-select: none;
   flex-shrink: 0;
   transition: color 0.15s;
+  display: flex;
+  align-items: center;
 }
 
 .phase-column__drag-handle:hover {
-  color: #7c3aed;
+  color: #0d9488;
 }
 
 .phase-column__drag-handle:active {
@@ -306,30 +318,31 @@ export default {
 }
 
 .phase-column__name {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 650;
-  color: #1a1d21;
+  color: #0f172a;
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   cursor: default;
+  flex: 1;
 }
 
 .phase-column__rename-input {
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 650;
-  color: #1a1d21;
-  letter-spacing: -0.02em;
-  border: 1px solid #7c3aed;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  border: 1.5px solid #0d9488;
   border-radius: 6px;
   padding: 2px 8px;
   outline: none;
   background: #fff;
   min-width: 0;
   flex: 1;
-  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15);
 }
 
 .phase-column__count {
@@ -339,45 +352,45 @@ export default {
   min-width: 22px;
   height: 22px;
   padding: 0 7px;
-  background: rgba(0, 0, 0, 0.06);
-  border-radius: 7px;
-  font-size: 1.15rem;
+  background: #f1f5f9;
+  border-radius: 6px;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: #6b7280;
+  color: #64748b;
   flex-shrink: 0;
 }
 
 .phase-column__sla-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 6px;
-  font-size: 1.15rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-weight: 550;
 }
 
 .phase-column__sla-late {
-  color: #d97706;
-  font-weight: 600;
+  color: #ea580c;
 }
 
 .phase-column__sla-expired {
   color: #dc2626;
-  font-weight: 600;
 }
 
 .phase-column__sla-separator {
-  color: #d1d5db;
+  color: #cbd5e1;
 }
 
 .phase-column__cards {
   flex: 1;
   overflow-y: auto;
-  padding: 4px 12px 12px;
+  padding: 2px 10px 10px;
   min-height: 60px;
   position: relative;
 }
 
-/* Custom scrollbar for card list */
 .phase-column__cards::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .phase-column__cards::-webkit-scrollbar-track {
@@ -385,23 +398,24 @@ export default {
 }
 
 .phase-column__cards::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 2px;
 }
 
 .phase-column__empty {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 32px 16px;
-  border: 2px dashed rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  margin-top: 4px;
+  padding: 28px 16px;
+  border: 1.5px dashed #e2e8f0;
+  border-radius: 10px;
+  margin-top: 2px;
 }
 
 .phase-column__empty-text {
-  font-size: 1.3rem;
-  color: #b0b5be;
+  font-size: 1.2rem;
+  color: #94a3b8;
   text-align: center;
   font-weight: 450;
 }

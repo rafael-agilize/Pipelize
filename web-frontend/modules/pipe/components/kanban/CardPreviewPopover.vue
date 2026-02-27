@@ -26,12 +26,13 @@
     <!-- SLA status -->
     <div v-if="card.sla_status" class="card-preview-popover__sla">
       <SLABadge :status="card.sla_status" />
-      <span class="card-preview-popover__sla-label">{{ slaLabel }}</span>
     </div>
 
     <!-- Comment count -->
     <div v-if="card.comment_count > 0" class="card-preview-popover__comments">
-      <span class="card-preview-popover__comment-icon">&#x1F4AC;</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/>
+      </svg>
       <span class="card-preview-popover__comment-count">
         {{ card.comment_count }}
         {{ card.comment_count === 1 ? 'comment' : 'comments' }}
@@ -110,7 +111,6 @@ export default {
 
   methods: {
     formatFieldLabel(key) {
-      // Strip field_ prefix and convert underscores to spaces
       return key
         .replace(/^field_/, '')
         .replace(/_/g, ' ')
@@ -129,28 +129,28 @@ export default {
 
 <style scoped>
 .card-preview-popover {
-  max-width: 300px;
+  max-width: 280px;
   background: #ffffff;
   padding: 14px 16px;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1.45;
-  color: #1a1d21;
+  color: #0f172a;
 }
 
 .card-preview-popover__title {
   font-weight: 650;
-  font-size: 1.4rem;
-  color: #1a1d21;
+  font-size: 1.35rem;
+  color: #0f172a;
   margin-bottom: 10px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .card-preview-popover__fields {
   margin-bottom: 10px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid #f1f5f9;
   padding-top: 8px;
 }
 
@@ -162,23 +162,25 @@ export default {
 }
 
 .card-preview-popover__field-label {
-  color: #9ca3af;
+  color: #94a3b8;
   flex-shrink: 0;
-  min-width: 65px;
-  max-width: 95px;
+  min-width: 60px;
+  max-width: 90px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 500;
+  font-size: 1.15rem;
 }
 
 .card-preview-popover__field-value {
-  color: #374151;
+  color: #334155;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   flex: 1;
   font-weight: 450;
+  font-size: 1.15rem;
 }
 
 .card-preview-popover__assignee {
@@ -186,7 +188,7 @@ export default {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid #f1f5f9;
   padding-top: 8px;
 }
 
@@ -194,22 +196,23 @@ export default {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #e0e7ff, #ede9fe);
-  color: #6366f1;
-  font-size: 1.25rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #f0fdfa;
+  color: #0d9488;
+  font-size: 1.05rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .card-preview-popover__assignee-name {
-  color: #374151;
+  color: #334155;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 500;
+  font-size: 1.15rem;
 }
 
 .card-preview-popover__sla {
@@ -219,24 +222,15 @@ export default {
   margin-bottom: 8px;
 }
 
-.card-preview-popover__sla-label {
-  color: #4b5563;
-  font-weight: 500;
-}
-
 .card-preview-popover__comments {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #9ca3af;
-}
-
-.card-preview-popover__comment-icon {
-  font-size: 1.25rem;
+  color: #94a3b8;
 }
 
 .card-preview-popover__comment-count {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 500;
 }
 </style>

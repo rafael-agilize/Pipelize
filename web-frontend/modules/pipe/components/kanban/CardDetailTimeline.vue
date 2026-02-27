@@ -48,7 +48,9 @@
         <!-- Comment entry -->
         <template v-else-if="entry.type === 'comment'">
           <div class="card-timeline__entry-icon card-timeline__entry-icon--comment">
-            <span>&#x1F4AC;</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/>
+            </svg>
           </div>
           <div class="card-timeline__entry-body">
             <div class="card-timeline__entry-meta">
@@ -141,7 +143,6 @@ export default {
     mergedTimeline() {
       const entries = []
 
-      // Tag history entries
       for (const h of this.history) {
         entries.push({
           ...h,
@@ -151,7 +152,6 @@ export default {
         })
       }
 
-      // Tag comment entries (only top-level, replies are nested)
       for (const c of this.comments) {
         if (!c.parent_id) {
           entries.push({
@@ -163,7 +163,6 @@ export default {
         }
       }
 
-      // Sort descending (newest first)
       entries.sort((a, b) => b._sortDate - a._sortDate)
 
       return entries
@@ -174,13 +173,13 @@ export default {
     historyIcon(eventType) {
       const icons = {
         card_created: '+',
-        phase_changed: '→',
-        field_edited: '✎',
-        deleted: '🗑',
-        restored: '↩',
-        comment_added: '💬',
+        phase_changed: '\u2192',
+        field_edited: '\u270E',
+        deleted: '\u2716',
+        restored: '\u21A9',
+        comment_added: '\u2709',
       }
-      return icons[eventType] || '•'
+      return icons[eventType] || '\u2022'
     },
 
     historyLabel(entry) {
@@ -205,11 +204,9 @@ export default {
     },
 
     extractCommentText(message) {
-      // Handle both plain strings and rich text JSON objects
       if (!message) return ''
       if (typeof message === 'string') return message
       if (typeof message === 'object') {
-        // Try to extract text content from rich text JSON (Quill/ProseMirror format)
         if (message.ops) {
           return message.ops
             .filter((op) => typeof op.insert === 'string')
@@ -218,7 +215,6 @@ export default {
             .trim()
         }
         if (message.content) {
-          // ProseMirror-style
           const extractText = (node) => {
             if (node.type === 'text') return node.text || ''
             if (node.content) return node.content.map(extractText).join('')
@@ -293,15 +289,15 @@ export default {
 }
 
 .card-timeline__add-comment {
-  border: 1.5px solid #e8eaed;
-  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
   overflow: hidden;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .card-timeline__add-comment:focus-within {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08);
 }
 
 .card-timeline__comment-input {
@@ -313,7 +309,7 @@ export default {
   font-family: inherit;
   resize: none;
   background: #ffffff;
-  color: #1a1d21;
+  color: #0f172a;
   box-sizing: border-box;
 }
 
@@ -323,31 +319,31 @@ export default {
 }
 
 .card-timeline__comment-input::placeholder {
-  color: #b0b5be;
+  color: #94a3b8;
 }
 
 .card-timeline__comment-actions {
   display: flex;
   gap: 8px;
   padding: 8px 12px;
-  background: #f8f9fa;
-  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
 }
 
 .card-timeline__comment-submit {
   padding: 6px 14px;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  background: #6366f1;
+  background: #0d9488;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s;
 }
 
 .card-timeline__comment-submit:hover:not(:disabled) {
-  background: #5558e6;
+  background: #0f766e;
 }
 
 .card-timeline__comment-submit:disabled {
@@ -357,50 +353,50 @@ export default {
 
 .card-timeline__cancel-btn {
   padding: 6px 14px;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 500;
   background: transparent;
-  color: #6b7280;
-  border: 1.5px solid #e8eaed;
-  border-radius: 8px;
+  color: #64748b;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s;
 }
 
 .card-timeline__cancel-btn:hover {
-  background: #f3f4f6;
+  background: #f1f5f9;
 }
 
 .card-timeline__entries {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .card-timeline__entry {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
 }
 
 .card-timeline__entry-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #f3f4f6;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #f1f5f9;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: #9ca3af;
+  color: #94a3b8;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .card-timeline__entry-icon--comment {
-  background: #f0f0ff;
-  color: #6366f1;
+  background: #f0fdfa;
+  color: #0d9488;
 }
 
 .card-timeline__entry-body {
@@ -412,56 +408,56 @@ export default {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   flex-wrap: wrap;
 }
 
 .card-timeline__entry-user {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .card-timeline__entry-time {
-  font-size: 1.15rem;
-  color: #b0b5be;
+  font-size: 1.1rem;
+  color: #94a3b8;
   font-weight: 450;
 }
 
 .card-timeline__entry-text {
-  font-size: 1.3rem;
-  color: #4b5563;
+  font-size: 1.25rem;
+  color: #475569;
   line-height: 1.5;
   word-break: break-word;
 }
 
 .card-timeline__entry-text--comment {
-  color: #1a1d21;
-  background: #f8f9fa;
+  color: #0f172a;
+  background: #f8fafc;
   padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
   font-weight: 450;
 }
 
 .card-timeline__replies {
   margin-top: 8px;
   padding-left: 14px;
-  border-left: 2px solid #e8eaed;
+  border-left: 2px solid #e2e8f0;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
 .card-timeline__reply {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .card-timeline__reply-btn {
   margin-top: 6px;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 550;
-  color: #6366f1;
+  color: #0d9488;
   background: none;
   border: none;
   cursor: pointer;
@@ -475,14 +471,14 @@ export default {
 
 .card-timeline__reply-form {
   margin-top: 8px;
-  border: 1.5px solid #e8eaed;
-  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .card-timeline__empty {
-  font-size: 1.3rem;
-  color: #b0b5be;
+  font-size: 1.25rem;
+  color: #94a3b8;
   text-align: center;
   padding: 20px;
   font-weight: 450;

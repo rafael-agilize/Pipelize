@@ -1,35 +1,30 @@
 <template>
   <div class="start-form-page">
-    <!-- Loading state -->
     <div v-if="pending" class="start-form-page__loading">
+      <div class="start-form-page__spinner"></div>
       Loading form...
     </div>
 
-    <!-- Error: form not found -->
     <div v-else-if="formError === 'not_found'" class="start-form-page__message start-form-page__message--error">
       <h2>Form not found</h2>
       <p>The form you are looking for does not exist or the link is invalid.</p>
     </div>
 
-    <!-- Error: form disabled -->
     <div v-else-if="formError === 'disabled'" class="start-form-page__message">
       <h2>Form unavailable</h2>
       <p>This form is not currently accepting submissions.</p>
     </div>
 
-    <!-- Generic error -->
     <div v-else-if="formError" class="start-form-page__message start-form-page__message--error">
       <h2>Something went wrong</h2>
       <p>Unable to load the form. Please try again later.</p>
     </div>
 
-    <!-- Submitted confirmation -->
     <div v-else-if="submitted" class="start-form-page__container">
       <StartFormSubmitted @reset="resetForm" />
       <StartFormPoweredBy />
     </div>
 
-    <!-- Form -->
     <div v-else-if="formData" class="start-form-page__container">
       <div class="start-form-page__header">
         <h1 v-if="formData.title" class="start-form-page__title">{{ formData.title }}</h1>
@@ -84,7 +79,6 @@ const { $client } = nuxtApp
 
 const token = route.params.token
 
-// Reactive state
 const submitted = ref(false)
 const submitting = ref(false)
 const submitError = ref(null)
@@ -92,13 +86,11 @@ const fieldValues = reactive({})
 const fieldErrors = reactive({})
 const formError = ref(null)
 
-// Fetch form metadata
 const { data: formData, pending } = await useAsyncData(
   `pipe-start-form-${token}`,
   async () => {
     try {
       const { data } = await StartFormService($client).getMetaInformation(token)
-      // Initialize field values
       if (data.field_options) {
         data.field_options.forEach((opt) => {
           fieldValues[opt.field_id] = ''
@@ -130,11 +122,9 @@ useHead(() => ({
 async function handleSubmit() {
   if (submitting.value) return
 
-  // Clear previous errors
   submitError.value = null
   Object.keys(fieldErrors).forEach((k) => delete fieldErrors[k])
 
-  // Basic required field validation
   let hasError = false
   if (formData.value?.field_options) {
     for (const fieldOpt of formData.value.field_options) {
@@ -186,7 +176,7 @@ function resetForm() {
 <style scoped>
 .start-form-page {
   min-height: 100vh;
-  background-color: #f9fafb;
+  background: #f1f5f9;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -194,62 +184,89 @@ function resetForm() {
 }
 
 .start-form-page__loading {
-  color: var(--color-neutral-500, #6b7280);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #64748b;
   font-size: 1rem;
   padding: 48px;
+  font-weight: 450;
+}
+
+.start-form-page__spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #e2e8f0;
+  border-top-color: #0d9488;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .start-form-page__message {
-  max-width: 600px;
+  max-width: 560px;
   width: 100%;
   background: #fff;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 48px 32px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   text-align: center;
 }
 
 .start-form-page__message h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-neutral-900, #111827);
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: #0f172a;
   margin: 0 0 8px;
+  letter-spacing: -0.02em;
 }
 
 .start-form-page__message p {
-  color: var(--color-neutral-500, #6b7280);
+  color: #64748b;
   margin: 0;
+  font-size: 1rem;
 }
 
 .start-form-page__message--error h2 {
-  color: var(--color-error-600, #dc2626);
+  color: #dc2626;
 }
 
 .start-form-page__container {
-  max-width: 600px;
+  max-width: 560px;
   width: 100%;
   background: #fff;
-  border-radius: 8px;
-  padding: 48px 32px 32px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 40px 32px 32px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  animation: formFadeIn 0.4s ease;
+}
+
+@keyframes formFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .start-form-page__header {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .start-form-page__title {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--color-neutral-900, #111827);
-  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 650;
+  color: #0f172a;
+  margin: 0 0 6px;
+  letter-spacing: -0.025em;
 }
 
 .start-form-page__description {
-  color: var(--color-neutral-600, #4b5563);
-  font-size: 0.9rem;
+  color: #475569;
+  font-size: 0.95rem;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .start-form-page__form {
@@ -259,32 +276,34 @@ function resetForm() {
 .start-form-page__submit-error {
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: 4px;
-  color: var(--color-error-700, #b91c1c);
+  border-radius: 8px;
+  color: #991b1b;
   padding: 10px 12px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   margin-bottom: 16px;
+  font-weight: 450;
 }
 
 .start-form-page__submit {
   width: 100%;
   padding: 12px;
-  background: var(--color-primary-600, #4f46e5);
+  background: #0d9488;
   color: #fff;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
+  letter-spacing: -0.01em;
 }
 
 .start-form-page__submit:hover:not(:disabled) {
-  background: var(--color-primary-700, #4338ca);
+  background: #0f766e;
 }
 
 .start-form-page__submit:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 </style>

@@ -10,6 +10,7 @@
         <h3 class="rule-fill-modal__title">
           {{ $t('ruleModal.title', { phase: targetPhaseName }) }}
         </h3>
+        <p class="rule-fill-modal__subtitle">Fill the required fields to move this card.</p>
       </div>
 
       <!-- Fields to fill -->
@@ -88,7 +89,6 @@ export default {
     missingFields: {
       type: Array,
       default: () => [],
-      // Array of { field_id, field_name, message }
     },
   },
 
@@ -116,7 +116,6 @@ export default {
     },
 
     sourcePhaseId() {
-      // Find which phase the card is currently in
       const stacks = this.$store.state['pipe/kanban']?.stacks || {}
       for (const [phaseId, stack] of Object.entries(stacks)) {
         if (stack.results.some((c) => c.id === this.card.id)) {
@@ -128,7 +127,6 @@ export default {
   },
 
   mounted() {
-    // Trap focus in modal
     this.$nextTick(() => {
       const firstInput = this.$el.querySelector('input')
       firstInput?.focus()
@@ -144,7 +142,6 @@ export default {
     initFieldValues() {
       const values = {}
       for (const field of this.missingFields || []) {
-        // Pre-populate with existing card data if available
         values[field.field_id] =
           this.card?.data?.[`field_${field.field_id}`] ||
           this.card?.data?.[field.field_id] ||
@@ -161,7 +158,6 @@ export default {
       this.fieldErrors = {}
 
       try {
-        // Step 1: Patch the card with the new field values
         const patchData = {}
         for (const field of this.missingFields) {
           patchData[field.field_id] = this.fieldValues[field.field_id]
@@ -171,13 +167,11 @@ export default {
           data: patchData,
         })
 
-        // Step 2: Move the card to the target phase
         const { data: movedCard } = await this.service.moveCard({
           cardId: this.card.id,
           toPhaseId: this.targetPhaseId,
         })
 
-        // Step 3: Commit move to Vuex store
         const fromPhaseId = this.sourcePhaseId
         if (fromPhaseId) {
           this.$store.commit('pipe/kanban/MOVE_CARD_BETWEEN_PHASES', {
@@ -194,7 +188,6 @@ export default {
         const errorDetail = err?.response?.data?.detail
 
         if (errCode === 'ERROR_PHASE_RULE_VIOLATION') {
-          // Still has rule violations — show remaining fields
           this.moveError = this.$t('ruleModal.moveError')
           const remaining = err?.response?.data?.missing_fields || []
           for (const f of remaining) {
@@ -230,56 +223,75 @@ export default {
 .rule-fill-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(3px);
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(4px);
 }
 
 .rule-fill-modal__dialog {
   position: relative;
   z-index: 1;
   background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
-  width: 480px;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  width: 460px;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 64px);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  animation: modalSlideIn 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .rule-fill-modal__header {
   padding: 24px 28px 14px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .rule-fill-modal__title {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 650;
-  color: #1a1d21;
+  color: #0f172a;
   margin: 0;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.rule-fill-modal__subtitle {
+  font-size: 1.2rem;
+  color: #64748b;
+  margin: 4px 0 0;
+  font-weight: 450;
 }
 
 .rule-fill-modal__body {
   padding: 20px 28px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   flex: 1;
 }
 
 .rule-fill-modal__field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .rule-fill-modal__field-label {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: #374151;
+  color: #334155;
 }
 
 .rule-fill-modal__required {
@@ -288,18 +300,18 @@ export default {
 }
 
 .rule-fill-modal__field-hint {
-  font-size: 1.25rem;
-  color: #9ca3af;
+  font-size: 1.15rem;
+  color: #94a3b8;
   font-weight: 450;
 }
 
 .rule-fill-modal__field-input {
   padding: 10px 14px;
-  border: 1.5px solid #e8eaed;
-  border-radius: 10px;
-  font-size: 1.35rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1.3rem;
   font-family: inherit;
-  color: #1a1d21;
+  color: #0f172a;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
@@ -307,12 +319,12 @@ export default {
 }
 
 .rule-fill-modal__field-input:focus {
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
 }
 
 .rule-fill-modal__field-error {
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   color: #dc2626;
   font-weight: 500;
 }
@@ -320,10 +332,10 @@ export default {
 .rule-fill-modal__error {
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 12px 14px;
-  font-size: 1.3rem;
-  color: #b91c1c;
+  font-size: 1.25rem;
+  color: #991b1b;
   font-weight: 450;
 }
 
@@ -332,24 +344,24 @@ export default {
   gap: 10px;
   justify-content: flex-end;
   padding: 14px 28px 24px;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 1px solid #f1f5f9;
 }
 
 .rule-fill-modal__cancel {
   padding: 9px 18px;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 500;
   background: #ffffff;
-  color: #374151;
-  border: 1.5px solid #e8eaed;
-  border-radius: 10px;
+  color: #334155;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
   transition: background 0.15s;
 }
 
 .rule-fill-modal__cancel:hover:not(:disabled) {
-  background: #f3f4f6;
+  background: #f8fafc;
 }
 
 .rule-fill-modal__cancel:disabled {
@@ -359,19 +371,19 @@ export default {
 
 .rule-fill-modal__submit {
   padding: 9px 18px;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  background: #6366f1;
+  background: #0d9488;
   color: #ffffff;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
   transition: background 0.15s;
 }
 
 .rule-fill-modal__submit:hover:not(:disabled) {
-  background: #5558e6;
+  background: #0f766e;
 }
 
 .rule-fill-modal__submit:disabled {
