@@ -49,6 +49,7 @@
           @filter-by-assignee="onFilterByAssignee"
           @column-drag-start="onColumnDown"
           @phase-renamed="onPhaseRenamed"
+          @manage-rules="onManageRules"
         />
       </TransitionGroup>
 
@@ -132,6 +133,14 @@
       :pipe-id="pipeId"
       @close="showSettings = false"
     />
+
+    <!-- Phase rules modal — z-index 200, opens from phase kebab menu -->
+    <PhaseRulesModal
+      v-if="rulesPhase"
+      :phase="rulesPhase"
+      :pipe-id="pipeId"
+      @close="rulesPhase = null"
+    />
   </div>
 </template>
 
@@ -141,11 +150,12 @@ import PhaseColumn from '@baserow/modules/pipe/components/kanban/PhaseColumn'
 import CardDetailPanel from '@baserow/modules/pipe/components/kanban/CardDetailPanel'
 import RuleFillModal from '@baserow/modules/pipe/components/kanban/RuleFillModal'
 import PipeSettingsModal from '@baserow/modules/pipe/components/kanban/PipeSettingsModal'
+import PhaseRulesModal from '@baserow/modules/pipe/components/kanban/PhaseRulesModal'
 import autoScrollDirective from '@baserow/modules/core/directives/autoScroll'
 
 export default {
   name: 'PipeKanbanBoard',
-  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel, RuleFillModal, PipeSettingsModal },
+  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel, RuleFillModal, PipeSettingsModal, PhaseRulesModal },
 
   directives: {
     autoScroll: autoScrollDirective,
@@ -165,6 +175,7 @@ export default {
       selectedCardId: null,
       ruleFillData: null,
       showSettings: false,
+      rulesPhase: null,
       addingPhase: false,
       newPhaseName: '',
       creatingPhase: false,
@@ -394,6 +405,10 @@ export default {
         phaseId,
         data: { name },
       })
+    },
+
+    onManageRules(phase) {
+      this.rulesPhase = phase
     },
 
     onColumnDown(event, phase) {
