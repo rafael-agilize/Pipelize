@@ -12,7 +12,11 @@
     <div class="card-detail-panel__content">
       <!-- Loading state -->
       <div v-if="loading" class="card-detail-panel__loading">
-        <div class="card-detail-panel__loading-spinner"></div>
+        <div class="card-detail-panel__loading-orbit">
+          <span class="card-detail-panel__loading-dot"></span>
+          <span class="card-detail-panel__loading-dot"></span>
+          <span class="card-detail-panel__loading-dot"></span>
+        </div>
         <span>Loading card...</span>
       </div>
 
@@ -273,6 +277,10 @@ export default {
     service() {
       return KanbanService(this.$client)
     },
+
+    pendingComment() {
+      return this.$store.state['pipe/kanban'].pendingComment
+    },
   },
 
   watch: {
@@ -281,6 +289,16 @@ export default {
       handler(newId) {
         if (newId) this.loadCard()
       },
+    },
+
+    pendingComment(val) {
+      if (!val || val.cardId !== this.cardId) return
+
+      const exists = this.comments.some((c) => c.id === val.comment.id)
+      if (!exists) {
+        this.comments = [...this.comments, val.comment]
+      }
+      this.$store.commit('pipe/kanban/CLEAR_PENDING_COMMENT')
     },
   },
 
@@ -510,9 +528,9 @@ export default {
   position: absolute;
   inset: 0;
   background: rgba(15, 23, 42, 0.2);
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(4px) saturate(1.2);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s ease;
 }
 
 .card-detail-panel--open .card-detail-panel__backdrop {
@@ -529,7 +547,7 @@ export default {
   background: #ffffff;
   box-shadow: -12px 0 48px rgba(15, 23, 42, 0.1), -2px 0 8px rgba(15, 23, 42, 0.04);
   transform: translateX(100%);
-  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -566,20 +584,47 @@ export default {
   font-weight: 450;
 }
 
-.card-detail-panel__loading-spinner {
-  width: 24px;
+/* Orbiting dots loader */
+.card-detail-panel__loading-orbit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   height: 24px;
-  border: 2.5px solid #f1f5f9;
-  border-top-color: #0d9488;
+}
+
+.card-detail-panel__loading-dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  animation: spin 0.7s linear infinite;
+  background: #0d9488;
+  animation: orbitDot 1.4s ease-in-out infinite;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.card-detail-panel__loading-dot:nth-child(1) {
+  animation-delay: 0s;
 }
 
-/* Header */
+.card-detail-panel__loading-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.card-detail-panel__loading-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes orbitDot {
+  0%, 80%, 100% {
+    transform: scale(0.4);
+    opacity: 0.3;
+  }
+  40% {
+    transform: scale(1) translateY(-6px);
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(13, 148, 136, 0.3);
+  }
+}
+
+/* Header — staggered reveal */
 .card-detail-panel__header {
   display: flex;
   align-items: center;
@@ -590,6 +635,20 @@ export default {
   top: 0;
   background: #ffffff;
   z-index: 2;
+  animation: panelReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
 }
 
 .card-detail-panel__header-left {
@@ -613,6 +672,25 @@ export default {
   border-radius: 6px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-detail-panel__phase-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(13, 148, 136, 0.08), transparent);
+  animation: badgeShine 3s ease-in-out infinite;
+}
+
+@keyframes badgeShine {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
 }
 
 .card-detail-panel__close {
@@ -626,17 +704,24 @@ export default {
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.2s, color 0.2s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .card-detail-panel__close:hover {
   background: #f1f5f9;
   color: #0f172a;
+  transform: rotate(90deg) scale(1.1);
+}
+
+.card-detail-panel__close:active {
+  transform: rotate(90deg) scale(0.9);
+  transition-duration: 0.08s;
 }
 
 /* Title */
 .card-detail-panel__title-row {
   padding: 14px 24px 10px;
+  animation: panelReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 
 .card-detail-panel__title {
@@ -657,6 +742,7 @@ export default {
   font-size: 1.25rem;
   color: #475569;
   font-weight: 450;
+  animation: panelReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
 }
 
 .card-detail-panel__sla-header {
@@ -707,8 +793,15 @@ export default {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background: #0d9488;
   flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(13, 148, 136, 0.3);
+  animation: timelineDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes timelineDotPulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(13, 148, 136, 0.2); transform: scale(1); }
+  50% { box-shadow: 0 0 10px rgba(13, 148, 136, 0.4); transform: scale(1.3); }
 }
 
 .card-detail-panel__sla-timeline-text {
@@ -723,10 +816,15 @@ export default {
   white-space: nowrap;
 }
 
-/* Sections */
+/* Sections — staggered entry */
 .card-detail-panel__section {
   padding: 16px 24px;
   border-top: 1px solid #f1f5f9;
+  animation: panelReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+.card-detail-panel__section + .card-detail-panel__section {
+  animation-delay: 0.42s;
 }
 
 .card-detail-panel__section-title {
@@ -736,6 +834,23 @@ export default {
   letter-spacing: 0.08em;
   color: #94a3b8;
   margin: 0 0 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.card-detail-panel__section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, #0d9488, transparent);
+  animation: titleUnderline 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+@keyframes titleUnderline {
+  to { width: 100%; }
 }
 
 /* Fields */
@@ -795,8 +910,22 @@ export default {
   color: #0f172a;
   font-family: inherit;
   box-sizing: border-box;
-  transition: box-shadow 0.15s;
+  transition: box-shadow 0.2s;
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  animation: fieldEditAppear 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fieldEditAppear {
+  from {
+    opacity: 0;
+    transform: scaleY(0.9);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  }
 }
 
 .card-detail-panel__field-saving {

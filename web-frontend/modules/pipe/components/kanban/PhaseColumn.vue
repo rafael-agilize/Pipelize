@@ -11,7 +11,7 @@
     @mouseleave="onMouseLeave"
   >
     <!-- Column header -->
-    <div class="phase-column__header">
+    <div class="phase-column__header" :class="{ 'phase-column__header--highlighted': isHighlighted }">
       <div class="phase-column__header-row">
         <span
           class="phase-column__drag-handle"
@@ -166,6 +166,10 @@ export default {
     isDropZoneWithRules() {
       return this.isDragging && this.hasRules && !this.isSourceColumn
     },
+
+    isHighlighted() {
+      return !!this.$store.state['pipe/kanban'].highlightedPhaseIds?.[this.phase.id]
+    },
   },
 
   methods: {
@@ -242,17 +246,30 @@ export default {
   flex-direction: column;
   height: calc(100vh - 130px);
   border: 1.5px solid rgba(255, 255, 255, 0.7);
-  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s, transform 0.3s, opacity 0.3s, filter 0.3s;
+  will-change: transform;
 }
 
 .phase-column--drop-valid {
   border-color: #0d9488;
   background: rgba(13, 148, 136, 0.05);
-  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1), 0 0 30px rgba(13, 148, 136, 0.08);
+  animation: dropTargetPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dropTargetPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1), 0 0 30px rgba(13, 148, 136, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.15), 0 0 50px rgba(13, 148, 136, 0.12);
+  }
 }
 
 .phase-column--drop-source {
-  opacity: 0.4;
+  opacity: 0.3;
+  transform: scale(0.98);
+  filter: grayscale(0.3);
 }
 
 .phase-column--has-rules-drop {
@@ -264,6 +281,17 @@ export default {
 .phase-column__header {
   padding: 14px 14px 10px;
   flex-shrink: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.phase-column__header--highlighted {
+  animation: headerFlash 1.2s ease-out;
+}
+
+@keyframes headerFlash {
+  0%   { background: rgba(13, 148, 136, 0.15); }
+  60%  { background: rgba(13, 148, 136, 0.08); }
+  100% { background: transparent; }
 }
 
 .phase-column__header-row {
@@ -292,17 +320,29 @@ export default {
   background: transparent;
   color: #94a3b8;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, transform 0.1s;
+  transition: background 0.2s, color 0.2s, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
 }
 
 .phase-column__add-btn:hover {
   background: #f0fdfa;
   color: #0d9488;
-  transform: scale(1.08);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(13, 148, 136, 0.15);
+}
+
+.phase-column__add-btn:hover svg {
+  animation: addBtnPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes addBtnPop {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg) scale(1.1); }
+  100% { transform: rotate(90deg); }
 }
 
 .phase-column__add-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.88);
+  transition-duration: 0.08s;
 }
 
 .phase-column__add-btn:disabled {
@@ -319,13 +359,24 @@ export default {
   border-radius: 4px;
   user-select: none;
   flex-shrink: 0;
-  transition: color 0.15s;
+  transition: color 0.2s, transform 0.2s;
   display: flex;
   align-items: center;
 }
 
 .phase-column__drag-handle:hover {
   color: #0d9488;
+  transform: scale(1.1);
+}
+
+.phase-column__drag-handle:hover svg circle {
+  animation: gripDotWiggle 0.5s ease-in-out;
+}
+
+@keyframes gripDotWiggle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.5px); }
+  75% { transform: translateX(0.5px); }
 }
 
 .phase-column__drag-handle:active {
@@ -373,6 +424,17 @@ export default {
   font-weight: 700;
   color: #64748b;
   flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+}
+
+.phase-column__count:not(:empty) {
+  animation: countPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes countPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.2); }
+  100% { transform: scale(1); }
 }
 
 .phase-column__sla-summary {
@@ -386,10 +448,17 @@ export default {
 
 .phase-column__sla-late {
   color: #ea580c;
+  animation: slaCountGlow 2s ease-in-out infinite;
 }
 
 .phase-column__sla-expired {
   color: #dc2626;
+  animation: slaCountGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes slaCountGlow {
+  0%, 100% { text-shadow: none; opacity: 1; }
+  50% { text-shadow: 0 0 8px currentColor; opacity: 0.8; }
 }
 
 .phase-column__sla-separator {
@@ -426,6 +495,26 @@ export default {
   border: 1.5px dashed #e2e8f0;
   border-radius: 10px;
   margin-top: 2px;
+  animation: emptyBorderDash 8s linear infinite, emptyFadeIn 0.5s ease both;
+  background-image: radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.02), transparent 70%);
+}
+
+@keyframes emptyBorderDash {
+  to { border-color: rgba(13, 148, 136, 0.2); }
+}
+
+@keyframes emptyFadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.phase-column__empty svg {
+  animation: emptyIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes emptyIconFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(3deg); }
 }
 
 .phase-column__empty-text {

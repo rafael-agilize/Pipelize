@@ -33,20 +33,24 @@
       }"
       class="kanban-board"
     >
-      <PhaseColumn
-        v-for="(phase, idx) in phases"
-        :key="phase.id"
-        :phase="phase"
-        :stack="getStack(phase.id)"
-        :can-create-card="phase.id === firstPhaseId"
-        :style="{ animationDelay: `${idx * 0.06}s` }"
-        class="kanban-board__column-enter"
-        @card-down="onCardDown"
-        @card-created="onCardCreated"
-        @filter-by-assignee="onFilterByAssignee"
-        @column-drag-start="onColumnDown"
-        @phase-renamed="onPhaseRenamed"
-      />
+      <TransitionGroup
+        name="phase-col"
+        tag="div"
+        class="kanban-board__cols-wrapper"
+      >
+        <PhaseColumn
+          v-for="phase in phases"
+          :key="phase.id"
+          :phase="phase"
+          :stack="getStack(phase.id)"
+          :can-create-card="phase.id === firstPhaseId"
+          @card-down="onCardDown"
+          @card-created="onCardCreated"
+          @filter-by-assignee="onFilterByAssignee"
+          @column-drag-start="onColumnDown"
+          @phase-renamed="onPhaseRenamed"
+        />
+      </TransitionGroup>
 
       <!-- Column reorder drop indicator -->
       <div
@@ -173,6 +177,33 @@ export default {
 
     firstPhaseId() {
       return this.phases.length > 0 ? this.phases[0].id : null
+    },
+
+    deletedPhaseId() {
+      return this.$store.state['pipe/kanban'].deletedPhaseId
+    },
+  },
+
+  watch: {
+    deletedPhaseId(phaseId) {
+      if (!phaseId) return
+
+      const draggingCard = this.$store.state['pipe/kanban'].draggingCard
+      const draggingSourcePhaseId = this.$store.state['pipe/kanban'].draggingSourcePhaseId
+
+      if (
+        draggingCard &&
+        (draggingSourcePhaseId === phaseId || draggingCard.current_phase_id === phaseId)
+      ) {
+        this.cancelDrag()
+        this.$store.commit('pipe/kanban/CLEAR_DRAG_STATE')
+        this.$store.dispatch('toast/error', {
+          title: 'Phase removed',
+          message: 'The phase was removed by another user.',
+        })
+      }
+
+      this.$store.commit('pipe/kanban/CLEAR_DELETED_PHASE_ID')
     },
   },
 
@@ -586,9 +617,28 @@ export default {
   overflow: hidden;
 }
 
-/* Staggered column entrance — cinematic blur-to-sharp with 3D rise */
-.kanban-board__column-enter {
+/* TransitionGroup wrapper — inherits board flex layout */
+.kanban-board__cols-wrapper {
+  display: contents;
+}
+
+/* TransitionGroup column animations */
+.phase-col-enter-active {
   animation: columnSlideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.phase-col-leave-active {
+  animation: columnSlideOut 0.35s ease-in both;
+  pointer-events: none;
+}
+
+@keyframes columnSlideOut {
+  0%   { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.94) translateY(12px); }
+}
+
+.phase-col-move {
+  transition: transform 0.4s ease;
 }
 
 @keyframes columnSlideIn {
@@ -628,39 +678,64 @@ export default {
   50% { transform: translateY(-8px); }
 }
 
-/* Loading skeleton */
+/* Loading skeleton — holographic scan effect */
 .kanban-board__skeleton-column {
   width: 300px;
   min-width: 300px;
   background: rgba(255, 255, 255, 0.5);
   border-radius: 12px;
   padding: 16px;
-  animation: skeletonFadeIn 0.5s ease both;
+  animation: skeletonFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+  overflow: hidden;
+}
+
+.kanban-board__skeleton-column::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(13, 148, 136, 0.04) 45%,
+    rgba(13, 148, 136, 0.08) 50%,
+    rgba(13, 148, 136, 0.04) 55%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: scanLine 2.5s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+@keyframes scanLine {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 200%; }
 }
 
 @keyframes skeletonFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(16px) scale(0.97); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 .kanban-board__skeleton-header {
   height: 20px;
   width: 55%;
-  background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
-  background-size: 200% 100%;
+  background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 40%, rgba(13, 148, 136, 0.08) 50%, #f1f5f9 60%, #e2e8f0 100%);
+  background-size: 300% 100%;
   border-radius: 6px;
   margin-bottom: 14px;
-  animation: shimmer 1.8s ease-in-out infinite;
+  animation: shimmer 2.2s ease-in-out infinite;
 }
 
 .kanban-board__skeleton-card {
   height: 72px;
-  background: linear-gradient(90deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
-  background-size: 200% 100%;
+  background: linear-gradient(90deg, #ffffff 0%, #f8fafc 40%, rgba(13, 148, 136, 0.03) 50%, #f8fafc 60%, #ffffff 100%);
+  background-size: 300% 100%;
   border-radius: 8px;
   margin-bottom: 8px;
   border: 1px solid rgba(15, 23, 42, 0.04);
-  animation: shimmer 1.8s ease-in-out infinite;
+  animation: shimmer 2.2s ease-in-out infinite;
 }
 
 @keyframes shimmer {
@@ -668,7 +743,7 @@ export default {
   100% { background-position: -200% 0; }
 }
 
-/* Column drop indicator */
+/* Column drop indicator — pulsing glow */
 .kanban-board__col-drop-indicator {
   display: none;
   position: fixed;
@@ -677,7 +752,13 @@ export default {
   border-radius: 2px;
   z-index: 9998;
   pointer-events: none;
-  box-shadow: 0 0 8px rgba(13, 148, 136, 0.4);
+  box-shadow: 0 0 8px rgba(13, 148, 136, 0.4), 0 0 20px rgba(13, 148, 136, 0.2);
+  animation: dropIndicatorPulse 1s ease-in-out infinite;
+}
+
+@keyframes dropIndicatorPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(13, 148, 136, 0.4), 0 0 20px rgba(13, 148, 136, 0.2); }
+  50% { box-shadow: 0 0 16px rgba(13, 148, 136, 0.6), 0 0 40px rgba(13, 148, 136, 0.3); }
 }
 
 /* Add phase column */
@@ -702,13 +783,30 @@ export default {
   font-size: 1.3rem;
   font-weight: 550;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
 .kanban-board__add-phase-btn:hover {
   background: rgba(255, 255, 255, 0.5);
   border-color: #0d9488;
   color: #0d9488;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.08), 0 8px 24px rgba(13, 148, 136, 0.1);
+}
+
+.kanban-board__add-phase-btn:hover svg {
+  animation: addIconSpin 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes addIconSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(90deg) scale(1.2); }
+  100% { transform: rotate(90deg) scale(1); }
+}
+
+.kanban-board__add-phase-btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .kanban-board__add-phase-form {
@@ -718,6 +816,20 @@ export default {
   border: 2px solid #0d9488;
   border-radius: 12px;
   padding: 14px;
+  animation: formExpand 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes formExpand {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
 }
 
 .kanban-board__add-phase-input {
