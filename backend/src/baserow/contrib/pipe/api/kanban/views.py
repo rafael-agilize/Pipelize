@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from baserow.api.schemas import get_error_schema
-from baserow.contrib.pipe.models import Card, Pipe
+from baserow.contrib.pipe.models import Card, PhaseRule, Pipe
 from baserow.contrib.pipe.operations import ListPhasesOperationType
 from baserow.core.exceptions import UserNotInWorkspace
 from baserow.core.handler import CoreHandler
@@ -95,6 +95,11 @@ class PipeKanbanBoardView(APIView):
         # Build base card queryset (all non-trashed cards for this pipe)
         from django.db.models import Count, Q
 
+        # Fetch pipe fields EARLY — needed for search resolution and reused at bottom
+        from baserow.contrib.pipe.handler import PipeFieldHandler
+
+        pipe_fields = list(PipeFieldHandler.list_fields(pipe).order_by("order"))
+
         base_card_qs = Card.objects.filter(pipe=pipe, trashed=False)
 
         # Apply filter__field_* params (same logic as CardListView)
@@ -105,10 +110,21 @@ class PipeKanbanBoardView(APIView):
                     value = value.lower() == "true"
                 base_card_qs = base_card_qs.filter(**{json_path: value})
 
-        # Apply search param (filter by card title)
+        # Apply search across all text-type fields (replaces broken data__title__icontains)
+        # Card data uses numeric-string field IDs (e.g., "42") — never a literal "title" key
         search = request.GET.get("search", "").strip()
         if search:
-            base_card_qs = base_card_qs.filter(data__title__icontains=search)
+            TEXT_FIELD_TYPES = ("text", "email", "url", "phone", "cpf", "cnpj")
+            text_fields = [f for f in pipe_fields if f.field_type in TEXT_FIELD_TYPES]
+            if text_fields:
+                q = Q()
+                for f in text_fields:
+                    q |= Q(**{f"data__{f.id}__icontains": search})
+                base_card_qs = base_card_qs.filter(q)
+            else:
+                # No text fields — search term present but nothing to search against
+                # Return empty results: "non-matching cards hidden entirely"
+                base_card_qs = base_card_qs.none()
 
         # Apply order_by (same validation as CardListView)
         sort_field = request.GET.get("order_by", "order")
@@ -148,11 +164,16 @@ class PipeKanbanBoardView(APIView):
                 late = 0
                 expired = 0
 
+            active_rule_count = PhaseRule.objects.filter(
+                phase=phase, is_active=True
+            ).count()
+
             result[str(phase.id)] = {
                 "id": phase.id,
                 "name": phase.name,
                 "order": phase.order,
                 "is_done_phase": phase.is_done_phase,
+                "has_rules": active_rule_count > 0,
                 "count": total,
                 "late_count": late,
                 "expired_count": expired,
@@ -163,9 +184,7 @@ class PipeKanbanBoardView(APIView):
         response_data = serializer.data
 
         # Include pipe field definitions so frontend doesn't need an extra API call
-        from baserow.contrib.pipe.handler import PipeFieldHandler
-
-        fields = PipeFieldHandler.list_fields(pipe)
-        response_data["fields"] = PipeFieldSerializer(fields, many=True).data
+        # pipe_fields was already fetched at the top of this view — reuse it
+        response_data["fields"] = PipeFieldSerializer(pipe_fields, many=True).data
 
         return Response(response_data)
