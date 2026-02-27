@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-27T21:51:38.344Z"
+last_updated: "2026-02-27T22:45:20.693Z"
 progress:
   total_phases: 12
-  completed_phases: 10
-  total_plans: 26
-  completed_plans: 26
+  completed_phases: 11
+  total_plans: 27
+  completed_plans: 27
 ---
 
 # Project State
@@ -18,14 +18,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-02-25)
 
 **Core value:** Users can create visual workflow pipelines where Cards flow through sequential Phases with enforced rules, SLAs, and automated actions — built on Baserow's existing infrastructure
-**Current focus:** Phase 10 — Fix Celery SLA Queue
+**Current focus:** Phase 11 — WebSocket Event Handlers
 
 ## Current Position
 
-Phase: 10 of 10 (Fix Celery SLA Queue) — Complete
-Plan: 1 of 1 in current phase — Plan 10-01 complete
-Status: Phase 10 Complete
-Last activity: 2026-02-27 — Plan 10-01 complete (pipe_sla queue added to both Celery worker branches; sla_check_task now executes every 5 minutes; SLA-03, SLA-04, AUTO-03, AUTO-04 satisfied)
+Phase: 11 of 12 (WebSocket Event Handlers) — Complete
+Plan: 1 of 1 in current phase — Plan 11-01 complete
+Status: Phase 11 Complete
+Last activity: 2026-02-27 — Plan 11-01 complete (6 WS handlers added: phase_created, phase_updated, phase_deleted, phases_reordered, card_restored, comment_created; 8 store mutations; TransitionGroup animations; VIEW-01, CARD-08 satisfied)
 
 Progress: [████████████████████] 100%
 
@@ -68,6 +68,7 @@ Progress: [████████████████████] 100%
 | Phase 09-fix-rule-modal-search P01 | 89 | 2 tasks | 2 files |
 | Phase 09-fix-rule-modal-search P02 | 2 | 2 tasks | 3 files |
 | Phase 10 P01 | 1 | 2 tasks | 1 files |
+| Phase 11-websocket-event-handlers P01 | 2 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -159,6 +160,8 @@ Recent decisions affecting current work:
 - [Phase 09-01]: cancelAndSave triggered by cancel button, backdrop click, and ESC for consistent partial-save on all dismiss paths
 - [Phase 09-01]: UPDATE_CARD_IN_STACK does not exist; board refreshes on next fetch after partial cancel save
 - [Phase 10-fix-celery-sla-queue]: pipe_sla queue added to both Celery worker branches in docker-entrypoint.sh — standard and combined mode must always be kept in sync
+- [Phase 11-websocket-event-handlers]: RELOCATE_CARDS_FROM_PHASE must run before REMOVE_PHASE to preserve orphaned cards during WS phase deletion
+- [Phase 11-websocket-event-handlers]: highlightedPhaseIds uses plain object not Set for Vuex reactivity; phases_reordered debounced 200ms; cols-wrapper uses display:contents to preserve flex layout
 
 ### Pending Todos
 
@@ -173,5 +176,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 09-01-PLAN.md — Fixed rule modal key mismatch (failed_rules), blur validation, partial save on cancel in RuleFillModal.vue.
+Stopped at: Completed 11-01-PLAN.md — Added 6 WS event handlers (phase CRUD, card restore, comments), 8 store mutations, TransitionGroup animations, phase header flash, live comment append.
 Resume file: None
