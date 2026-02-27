@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-02-27T23:16:07.523Z"
+last_updated: "2026-02-27T23:21:09.829Z"
 progress:
   total_phases: 12
-  completed_phases: 11
+  completed_phases: 12
   total_plans: 29
-  completed_plans: 28
+  completed_plans: 29
 ---
 
 # Project State
@@ -22,12 +22,12 @@ See: .planning/PROJECT.md (updated 2026-02-25)
 
 ## Current Position
 
-Phase: 12 of 12 (Admin Configuration UI) — In Progress
-Plan: 1 of 2 in current phase — Plan 12-01 complete
-Status: Phase 12 In Progress
-Last activity: 2026-02-27 — Plan 12-01 complete (PipeSettingsModal with 3 tabs: Calendar, SLA, Start Form; pipeSettings.js service; gear icon in KanbanFilterBar; SLA-05, FORM-01 satisfied)
+Phase: 12 of 12 (Admin Configuration UI) — Complete
+Plan: 2 of 2 in current phase — Plan 12-02 complete
+Status: Phase 12 Complete — All phases done
+Last activity: 2026-02-27 — Plan 12-02 complete (PhaseRulesModal with CRUD for RequiredFieldRule entries; kebab menu on PhaseColumn with Manage Rules and Delete Phase; PipeKanbanBoard wired with rulesPhase state)
 
-Progress: [████████████████████] 97%
+Progress: [████████████████████] 100%
 
 ## Performance Metrics
 
@@ -70,6 +70,7 @@ Progress: [████████████████████] 97%
 | Phase 10 P01 | 1 | 2 tasks | 1 files |
 | Phase 11-websocket-event-handlers P01 | 2 | 2 tasks | 5 files |
 | Phase 12-admin-configuration-ui P01 | 4 | 2 tasks | 8 files |
+| Phase 12 P02 | 3 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -166,6 +167,9 @@ Recent decisions affecting current work:
 - [Phase 12-01]: SLA tab uses table layout with two rows mapping to global SLAPolicy fields (phase_limit_hours, pipe_limit_hours) — not per-phase individual limits
 - [Phase 12-01]: ISO weekday indices hardcoded as [{index:0,key:dayMon}...] array — prevents JS getDay() off-by-one bug
 - [Phase 12-01]: field_options stays as ordered array on save — array order equals form field display order, never convert to object
+- [Phase 12]: [12-02]: click-outside directive registered locally in PhaseColumn — no global registration needed
+- [Phase 12]: [12-02]: drag-to-reorder is frontend-only (PhaseRule has no order field) — resets on reload, documented in modal
+- [Phase 12]: [12-02]: add rule form and inline edit within modal — no nested modals per CONTEXT.md locked decision
 
 ### Pending Todos
 
@@ -180,5 +184,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-27
-Stopped at: Completed 12-01-PLAN.md — Built PipeSettingsModal with 3 tabs (Calendar work calendar, SLA two-row table, Start Form drag field picker), pipeSettings.js service with 10 methods, gear icon in KanbanFilterBar, showSettings state in PipeKanbanBoard. SLA-05, FORM-01 satisfied.
+Stopped at: Completed 12-02-PLAN.md — Built PhaseRulesModal with full CRUD for RequiredFieldRule (drag-to-reorder, click-to-expand edit, add/delete/toggle-active), PhaseColumn kebab menu (Manage Rules + Delete Phase), PipeKanbanBoard wired with rulesPhase state. Phase 12 complete — all 29 plans done.
 Resume file: None
