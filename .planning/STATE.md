@@ -170,6 +170,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-26
-Stopped at: Completed 09-02-PLAN.md — Kanban search fixed to multi-field OR using dynamic PipeField IDs, has_rules per phase in board response, amber drop zone hints for rule-guarded columns during drag.
+Last session: 2026-02-27
+Stopped at: Completed 09-01-PLAN.md — Fixed rule modal key mismatch (failed_rules), blur validation, partial save on cancel in RuleFillModal.vue.
 Resume file: None
