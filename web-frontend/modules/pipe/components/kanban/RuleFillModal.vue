@@ -230,16 +230,17 @@ export default {
 .rule-fill-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(3px);
 }
 
 .rule-fill-modal__dialog {
   position: relative;
   z-index: 1;
   background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  width: 460px;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+  width: 480px;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 64px);
   overflow-y: auto;
@@ -248,128 +249,133 @@ export default {
 }
 
 .rule-fill-modal__header {
-  padding: 20px 24px 12px;
-  border-bottom: 1px solid var(--color-neutral-100, #f3f4f6);
+  padding: 24px 28px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .rule-fill-modal__title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-neutral-900, #111827);
+  font-size: 1.6rem;
+  font-weight: 650;
+  color: #1a1d21;
   margin: 0;
   line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 .rule-fill-modal__body {
-  padding: 16px 24px;
+  padding: 20px 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   flex: 1;
 }
 
 .rule-fill-modal__field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .rule-fill-modal__field-label {
-  font-size: 0.8rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-neutral-700, #374151);
+  color: #374151;
 }
 
 .rule-fill-modal__required {
-  color: var(--color-error-500, #ef4444);
+  color: #ef4444;
   margin-left: 2px;
 }
 
 .rule-fill-modal__field-hint {
-  font-size: 0.75rem;
-  color: var(--color-neutral-500, #6b7280);
+  font-size: 1.25rem;
+  color: #9ca3af;
+  font-weight: 450;
 }
 
 .rule-fill-modal__field-input {
-  padding: 8px 10px;
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 6px;
-  font-size: 0.875rem;
+  padding: 10px 14px;
+  border: 1.5px solid #e8eaed;
+  border-radius: 10px;
+  font-size: 1.35rem;
   font-family: inherit;
-  color: var(--color-neutral-800, #1f2937);
+  color: #1a1d21;
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
   width: 100%;
 }
 
 .rule-fill-modal__field-input:focus {
-  border-color: var(--color-primary-500, #6366f1);
+  border-color: #6366f1;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 .rule-fill-modal__field-error {
-  font-size: 0.75rem;
-  color: var(--color-error-600, #dc2626);
+  font-size: 1.35rem;
+  color: #dc2626;
+  font-weight: 500;
 }
 
 .rule-fill-modal__error {
-  background: var(--color-error-50, #fef2f2);
-  border: 1px solid var(--color-error-200, #fecaca);
-  border-radius: 6px;
-  padding: 10px 12px;
-  font-size: 0.8rem;
-  color: var(--color-error-700, #b91c1c);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1.3rem;
+  color: #b91c1c;
+  font-weight: 450;
 }
 
 .rule-fill-modal__footer {
   display: flex;
   gap: 10px;
   justify-content: flex-end;
-  padding: 12px 24px 20px;
-  border-top: 1px solid var(--color-neutral-100, #f3f4f6);
+  padding: 14px 28px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .rule-fill-modal__cancel {
-  padding: 8px 16px;
-  font-size: 0.875rem;
+  padding: 9px 18px;
+  font-size: 1.35rem;
+  font-weight: 500;
   background: #ffffff;
-  color: var(--color-neutral-700, #374151);
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 6px;
+  color: #374151;
+  border: 1.5px solid #e8eaed;
+  border-radius: 10px;
   cursor: pointer;
   font-family: inherit;
-  transition: background 0.1s;
+  transition: background 0.15s;
 }
 
 .rule-fill-modal__cancel:hover:not(:disabled) {
-  background: var(--color-neutral-50, #f9fafb);
+  background: #f3f4f6;
 }
 
 .rule-fill-modal__cancel:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .rule-fill-modal__submit {
-  padding: 8px 16px;
-  font-size: 0.875rem;
+  padding: 9px 18px;
+  font-size: 1.35rem;
   font-weight: 600;
-  background: var(--color-primary-600, #4f46e5);
+  background: #6366f1;
   color: #ffffff;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   cursor: pointer;
   font-family: inherit;
-  transition: background 0.1s;
+  transition: background 0.15s;
 }
 
 .rule-fill-modal__submit:hover:not(:disabled) {
-  background: var(--color-primary-700, #4338ca);
+  background: #5558e6;
 }
 
 .rule-fill-modal__submit:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 </style>

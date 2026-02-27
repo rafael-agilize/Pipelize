@@ -8,6 +8,7 @@ export const state = () => ({
   pipeId: null,
   phases: [], // ordered Phase objects [{id, name, order, is_done_phase}]
   stacks: {}, // { [phase_id]: { count, late_count, expired_count, results: [], loading: false } }
+  fields: [], // PipeField definitions [{id, name, field_type, order, required, options}]
   draggingCard: null,
   draggingSourcePhaseId: null,
   filters: {}, // { 'filter__field_{id}': value }
@@ -36,15 +37,41 @@ export const getters = {
     return state.phases
   },
 
+  getFields(state) {
+    return state.fields
+  },
+
   isBoardLoading(state) {
     return state.boardLoading
   },
 }
 
 export const mutations = {
-  SET_BOARD(state, { phases, stacks }) {
+  SET_BOARD(state, { phases, stacks, fields }) {
     state.phases = phases
     state.stacks = stacks
+    if (fields) {
+      state.fields = fields
+    }
+  },
+
+  SET_FIELDS(state, fields) {
+    state.fields = fields
+  },
+
+  ADD_FIELD(state, field) {
+    state.fields.push(field)
+  },
+
+  UPDATE_FIELD(state, updatedField) {
+    const idx = state.fields.findIndex((f) => f.id === updatedField.id)
+    if (idx !== -1) {
+      state.fields.splice(idx, 1, updatedField)
+    }
+  },
+
+  REMOVE_FIELD(state, fieldId) {
+    state.fields = state.fields.filter((f) => f.id !== fieldId)
   },
 
   SET_PIPE_ID(state, pipeId) {
@@ -126,6 +153,39 @@ export const mutations = {
     }
   },
 
+  ADD_PHASE(state, phase) {
+    state.phases.push(phase)
+    state.stacks[phase.id] = {
+      count: 0,
+      late_count: 0,
+      expired_count: 0,
+      results: [],
+      loading: false,
+    }
+  },
+
+  REMOVE_PHASE(state, phaseId) {
+    state.phases = state.phases.filter((p) => p.id !== phaseId)
+    delete state.stacks[phaseId]
+  },
+
+  REORDER_PHASES(state, phaseIds) {
+    const phaseMap = {}
+    state.phases.forEach((p) => {
+      phaseMap[p.id] = p
+    })
+    state.phases = phaseIds
+      .map((id) => phaseMap[id])
+      .filter(Boolean)
+  },
+
+  UPDATE_PHASE(state, updatedPhase) {
+    const idx = state.phases.findIndex((p) => p.id === updatedPhase.id)
+    if (idx !== -1) {
+      state.phases.splice(idx, 1, { ...state.phases[idx], ...updatedPhase })
+    }
+  },
+
   SET_FILTERS(state, filters) {
     state.filters = filters
   },
@@ -152,6 +212,8 @@ export const actions = {
       const stacks = {}
 
       for (const phaseId of Object.keys(data)) {
+        // Skip non-phase keys (e.g. "fields")
+        if (phaseId === 'fields') continue
         const col = data[phaseId]
         phases.push({
           id: col.id,
@@ -169,7 +231,8 @@ export const actions = {
       }
 
       phases.sort((a, b) => a.order - b.order)
-      commit('SET_BOARD', { phases, stacks })
+      const fields = data.fields || []
+      commit('SET_BOARD', { phases, stacks, fields })
     } finally {
       commit('SET_BOARD_LOADING', false)
     }
@@ -233,6 +296,87 @@ export const actions = {
     })
 
     commit('CLEAR_DRAG_STATE')
+  },
+
+  async createCard({ commit, state: s }, { phaseId }) {
+    const { $client } = useNuxtApp()
+    const { data } = await KanbanService($client).createCard({
+      pipeId: s.pipeId,
+      phaseId,
+    })
+    commit('ADD_CARD_TO_PHASE', { card: data, phaseId })
+    return data
+  },
+
+  async createField({ commit, state: s }, { name, fieldType, required = false, options = {} }) {
+    const { $client } = useNuxtApp()
+    const { data } = await KanbanService($client).createField({
+      pipeId: s.pipeId,
+      name,
+      field_type: fieldType,
+      required,
+      options,
+    })
+    commit('ADD_FIELD', data)
+    return data
+  },
+
+  async updateField({ commit }, { fieldId, data: fieldData }) {
+    const { $client } = useNuxtApp()
+    const { data } = await KanbanService($client).updateField({
+      fieldId,
+      data: fieldData,
+    })
+    commit('UPDATE_FIELD', data)
+    return data
+  },
+
+  async deleteField({ commit }, { fieldId }) {
+    const { $client } = useNuxtApp()
+    await KanbanService($client).deleteField({ fieldId })
+    commit('REMOVE_FIELD', fieldId)
+  },
+
+  async createPhase({ commit, state: s }, { name }) {
+    const { $client } = useNuxtApp()
+    const { data } = await KanbanService($client).createPhase({
+      pipeId: s.pipeId,
+      name,
+    })
+    commit('ADD_PHASE', data)
+    return data
+  },
+
+  async deletePhase({ commit }, { phaseId }) {
+    const { $client } = useNuxtApp()
+    await KanbanService($client).deletePhase({ phaseId })
+    commit('REMOVE_PHASE', phaseId)
+  },
+
+  async reorderPhases({ commit, state: s }, { phaseIds }) {
+    const previousPhases = [...s.phases]
+    commit('REORDER_PHASES', phaseIds)
+    try {
+      const { $client } = useNuxtApp()
+      await KanbanService($client).reorderPhases({
+        pipeId: s.pipeId,
+        phaseIds,
+      })
+    } catch (error) {
+      // Rollback on failure
+      commit('REORDER_PHASES', previousPhases.map((p) => p.id))
+      throw error
+    }
+  },
+
+  async updatePhase({ commit }, { phaseId, data }) {
+    const { $client } = useNuxtApp()
+    const { data: updated } = await KanbanService($client).updatePhase({
+      phaseId,
+      data,
+    })
+    commit('UPDATE_PHASE', updated)
+    return updated
   },
 
   async applyFilters({ commit, dispatch, state: s }, { filters = {}, orderBy = 'order' }) {

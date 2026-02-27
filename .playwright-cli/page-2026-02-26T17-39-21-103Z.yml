@@ -1,0 +1,111 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e59]:
+    - generic [ref=e61]:
+      - generic [ref=e62] [cursor=pointer]:
+        - generic [ref=e64]: SW
+        - generic [ref=e65]: staff-dev's workspace
+      - list [ref=e68]:
+        - listitem [ref=e69]:
+          - generic [ref=e71] [cursor=pointer]:
+            - generic [ref=e73]: Search...
+            - generic [ref=e74]:
+              - generic [ref=e75]: ⌘
+              - generic [ref=e76]: K
+        - listitem [ref=e77]:
+          - link "Home" [ref=e79] [cursor=pointer]:
+            - /url: /workspace/118
+            - generic [ref=e82]: Home
+        - listitem [ref=e83]:
+          - generic [ref=e87] [cursor=pointer]: Notifications
+        - listitem [ref=e88]:
+          - link "Members 1" [ref=e90] [cursor=pointer]:
+            - /url: /workspace/118/settings/members
+            - generic [ref=e93]: Members
+            - generic [ref=e94]: "1"
+        - listitem [ref=e95]:
+          - generic [ref=e100] [cursor=pointer]: Invite others
+        - listitem [ref=e101]:
+          - link "Direct support" [ref=e103] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e105]: Direct support
+        - listitem [ref=e106]:
+          - link "Audit log" [ref=e108] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e110]: Audit log
+        - listitem [ref=e111]:
+          - generic [ref=e116] [cursor=pointer]: Trash
+      - generic [ref=e117]:
+        - list [ref=e120]:
+          - listitem [ref=e121]:
+            - generic [ref=e123]: Databases
+            - list [ref=e126]:
+              - listitem [ref=e127]:
+                - generic "staff-dev's company" [ref=e129] [cursor=pointer]:
+                  - generic [ref=e132]: staff-dev's company
+          - listitem [ref=e134]:
+            - list [ref=e138]:
+              - listitem [ref=e140]:
+                - generic "My Test Pipe" [ref=e142] [cursor=pointer]:
+                  - generic [ref=e145]: My Test Pipe
+              - listitem [ref=e147]:
+                - generic "UAT Test Pipe" [ref=e149] [cursor=pointer]:
+                  - generic [ref=e152]: UAT Test Pipe
+              - listitem [ref=e154]:
+                - generic "Test Pipeline E2E" [ref=e156] [cursor=pointer]:
+                  - generic [ref=e159]: Test Pipeline E2E
+              - listitem [ref=e161]:
+                - generic "E2E Test Pipe" [ref=e163] [cursor=pointer]:
+                  - generic [ref=e166]: E2E Test Pipe
+              - listitem [ref=e168]:
+                - generic "API Test Pipeline" [ref=e170] [cursor=pointer]:
+                  - generic [ref=e173]: API Test Pipeline
+              - listitem [ref=e175]:
+                - generic "UAT Test Pipe" [ref=e177] [cursor=pointer]:
+                  - generic [ref=e180]: UAT Test Pipe
+              - listitem [ref=e182]:
+                - generic "Stress Test Pipe" [ref=e184] [cursor=pointer]:
+                  - generic [ref=e187]: Stress Test Pipe
+              - listitem [ref=e189]:
+                - generic "Browser Created Pipe" [ref=e191] [cursor=pointer]:
+                  - generic [ref=e194]: Browser Created Pipe
+              - listitem [ref=e196]:
+                - generic "UAT Phase 06 Test" [ref=e198] [cursor=pointer]:
+                  - generic [ref=e201]: UAT Phase 06 Test
+          - listitem [ref=e203]:
+            - generic [ref=e205]: Applications
+            - list
+          - listitem [ref=e209]:
+            - generic [ref=e211]: Dashboards
+            - list
+          - listitem [ref=e215]:
+            - generic [ref=e217]: Automations
+            - list
+        - generic [ref=e221] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e226] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e228]
+    - generic [ref=e480]:
+      - generic [ref=e481]:
+        - textbox "Search cards..." [ref=e483]
+        - combobox [ref=e485] [cursor=pointer]:
+          - option "Order" [selected]
+          - 'option "Card #"'
+          - option "Created"
+          - option "Updated"
+      - paragraph [ref=e488]: No phases found for this pipe.
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e45]:
+    - button "Toggle Nuxt DevTools" [ref=e46] [cursor=pointer]:
+      - img [ref=e47]
+    - generic "Page load time" [ref=e50]:
+      - generic [ref=e51]: "35"
+      - generic [ref=e52]: ms
+    - button "Toggle Component Inspector" [ref=e54] [cursor=pointer]:
+      - img [ref=e55]

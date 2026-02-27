@@ -62,6 +62,14 @@ export default {
 
   computed: {
     cardTitle() {
+      // Try field-schema based title (first field value)
+      const fields = this.$store.getters['pipe/kanban/getFields'] || []
+      if (fields.length > 0 && this.card.data) {
+        const firstField = fields[0]
+        const val = this.card.data[String(firstField.id)]
+        if (val) return String(val)
+      }
+      // Legacy fallback for old data format
       return (
         this.card.data?.title ||
         this.card.data?.name ||
@@ -127,24 +135,30 @@ export default {
 <style scoped>
 .pipe-card {
   background: #ffffff;
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  border-radius: 6px;
-  padding: 10px 12px;
-  margin-bottom: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
   cursor: grab;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
   user-select: none;
-  transition: box-shadow 0.1s, opacity 0.1s;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
   position: relative;
 }
 
 .pipe-card:hover {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  border-color: var(--color-primary-300, #a5b4fc);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.pipe-card:active {
+  cursor: grabbing;
+  transform: translateY(0);
 }
 
 .pipe-card--dragging {
-  opacity: 0.3;
+  opacity: 0.25;
 }
 
 /* Hide popover content from normal card layout */
@@ -156,22 +170,25 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .pipe-card__number {
-  font-size: 0.7rem;
-  color: var(--color-neutral-400, #9ca3af);
-  font-weight: 500;
+  font-size: 1.15rem;
+  color: #9ca3af;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .pipe-card__title {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-neutral-900, #111827);
-  line-height: 1.4;
-  margin-bottom: 8px;
+  font-size: 1.4rem;
+  font-weight: 550;
+  color: #1a1d21;
+  line-height: 1.45;
+  margin-bottom: 10px;
   word-break: break-word;
+  letter-spacing: -0.01em;
 }
 
 .pipe-card__footer {
@@ -184,40 +201,44 @@ export default {
 .pipe-card__assignee {
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform 0.15s;
+}
+
+.pipe-card__assignee:hover {
+  transform: scale(1.08);
 }
 
 .pipe-card__assignee-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: var(--color-primary-100, #e0e7ff);
-  color: var(--color-primary-700, #4338ca);
-  font-size: 0.65rem;
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+  color: #6366f1;
+  font-size: 1.1rem;
   font-weight: 700;
-}
-
-.pipe-card__assignee:hover .pipe-card__assignee-avatar {
-  background: var(--color-primary-200, #c7d2fe);
+  letter-spacing: 0.02em;
 }
 
 .pipe-card__comments {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   margin-left: auto;
 }
 
 .pipe-card__comment-icon {
-  font-size: 0.75rem;
+  font-size: 1.25rem;
   line-height: 1;
+  opacity: 0.7;
 }
 
 .pipe-card__comment-count {
-  font-size: 0.7rem;
-  color: var(--color-neutral-500, #6b7280);
+  font-size: 1.15rem;
+  color: #9ca3af;
+  font-weight: 550;
 }
 </style>
 
@@ -225,10 +246,10 @@ export default {
 /* Global tippy theme for card preview — must be non-scoped */
 .tippy-box[data-theme~='card-preview'] {
   background-color: #ffffff;
-  color: var(--color-neutral-800, #1f2937);
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  color: #1a1d21;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
   padding: 0;
 }
 

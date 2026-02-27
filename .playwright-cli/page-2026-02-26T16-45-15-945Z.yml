@@ -1,0 +1,9 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - heading "UAT Test Form" [level=1] [ref=e6]
+    - paragraph [ref=e7]: Submit your request here
+  - button "Submit" [ref=e9] [cursor=pointer]
+  - generic [ref=e10]:
+    - text: Powered by
+    - link "Baserow" [ref=e11] [cursor=pointer]:
+      - /url: https://baserow.io

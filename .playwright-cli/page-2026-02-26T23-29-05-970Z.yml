@@ -1,0 +1,91 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5] [cursor=pointer]:
+        - generic [ref=e7]: RW
+        - generic [ref=e8]: Rafael's workspace
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - generic [ref=e14] [cursor=pointer]:
+            - generic [ref=e16]: Search...
+            - generic [ref=e17]:
+              - generic [ref=e18]: Ctrl
+              - generic [ref=e19]: K
+        - listitem [ref=e20]:
+          - link "Home" [ref=e22] [cursor=pointer]:
+            - /url: /workspace/119
+            - generic [ref=e25]: Home
+        - listitem [ref=e26]:
+          - generic [ref=e30] [cursor=pointer]: Notifications
+        - listitem [ref=e31]:
+          - link "Members 1" [ref=e33] [cursor=pointer]:
+            - /url: /workspace/119/settings/members
+            - generic [ref=e36]: Members
+            - generic [ref=e37]: "1"
+        - listitem [ref=e38]:
+          - generic [ref=e43] [cursor=pointer]: Invite others
+        - listitem [ref=e44]:
+          - link "Direct support" [ref=e46] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e48]: Direct support
+        - listitem [ref=e49]:
+          - link "Audit log" [ref=e51] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e53]: Audit log
+        - listitem [ref=e54]:
+          - generic [ref=e59] [cursor=pointer]: Trash
+      - generic [ref=e60]:
+        - list [ref=e63]:
+          - listitem [ref=e64]:
+            - generic [ref=e66]: Databases
+            - list [ref=e69]:
+              - listitem [ref=e70]:
+                - generic "Rafael's database" [ref=e72] [cursor=pointer]:
+                  - generic [ref=e75]: Rafael's database
+          - listitem [ref=e77]:
+            - generic [ref=e79]: Pipes
+            - list [ref=e82]:
+              - listitem [ref=e84]:
+                - generic "Viana Pipe" [ref=e86] [cursor=pointer]:
+                  - generic [ref=e89]: Viana Pipe
+          - listitem [ref=e91]:
+            - generic [ref=e93]: Applications
+            - list
+          - listitem [ref=e97]:
+            - generic [ref=e99]: Dashboards
+            - list
+          - listitem [ref=e103]:
+            - generic [ref=e105]: Automations
+            - list
+        - generic [ref=e109] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e114] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e116]
+    - generic [ref=e126]:
+      - generic [ref=e127]:
+        - textbox "Search cards..." [ref=e129]
+        - combobox [ref=e131] [cursor=pointer]:
+          - option "Order" [selected]
+          - 'option "Card #"'
+          - option "Created"
+          - option "Updated"
+      - generic [ref=e132]:
+        - button "+ Add phase" [ref=e134] [cursor=pointer]:
+          - generic [ref=e135]: +
+          - text: Add phase
+        - paragraph [ref=e137]: No phases found for this pipe.
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e139]:
+    - button "Toggle Nuxt DevTools" [ref=e140] [cursor=pointer]:
+      - img [ref=e141]
+    - generic "load time" [ref=e144]:
+      - generic [ref=e145]: "-"
+    - button "Toggle Component Inspector" [ref=e147] [cursor=pointer]:
+      - img [ref=e148]

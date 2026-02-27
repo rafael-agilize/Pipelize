@@ -44,13 +44,13 @@ class RequiredFieldRuleType(PhaseRuleType):
 
     def _get_field_name(self, field_id: int) -> str:
         """
-        Looks up the field name from the database. Falls back to 'field_{field_id}'
+        Looks up the field name from PipeField. Falls back to 'field_{field_id}'
         if the field no longer exists.
         """
 
         try:
-            from baserow.contrib.database.fields.models import Field
+            from baserow.contrib.pipe.models import PipeField
 
-            return Field.objects.values_list("name", flat=True).get(pk=field_id)
+            return PipeField.objects.values_list("name", flat=True).get(pk=field_id)
         except Exception:
             return f"field_{field_id}"

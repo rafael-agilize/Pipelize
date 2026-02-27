@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]: Loading form...
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e5]:
+    - button "Toggle Nuxt DevTools" [ref=e6] [cursor=pointer]:
+      - img [ref=e7]
+    - generic "Page load time" [ref=e10]:
+      - generic [ref=e11]: "6"
+      - generic [ref=e12]: ms
+    - button "Toggle Component Inspector" [ref=e14] [cursor=pointer]:
+      - img [ref=e15]

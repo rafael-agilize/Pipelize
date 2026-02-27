@@ -129,108 +129,114 @@ export default {
 
 <style scoped>
 .card-preview-popover {
-  max-width: 280px;
+  max-width: 300px;
   background: #ffffff;
-  padding: 10px 12px;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--color-neutral-800, #1f2937);
+  padding: 14px 16px;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: #1a1d21;
 }
 
 .card-preview-popover__title {
-  font-weight: 600;
-  font-size: 0.875rem;
-  color: var(--color-neutral-900, #111827);
-  margin-bottom: 8px;
+  font-weight: 650;
+  font-size: 1.4rem;
+  color: #1a1d21;
+  margin-bottom: 10px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .card-preview-popover__fields {
-  margin-bottom: 8px;
-  border-top: 1px solid var(--color-neutral-100, #f3f4f6);
-  padding-top: 6px;
+  margin-bottom: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 8px;
 }
 
 .card-preview-popover__field {
   display: flex;
-  gap: 6px;
-  margin-bottom: 3px;
+  gap: 8px;
+  margin-bottom: 4px;
   overflow: hidden;
 }
 
 .card-preview-popover__field-label {
-  color: var(--color-neutral-400, #9ca3af);
+  color: #9ca3af;
   flex-shrink: 0;
-  min-width: 60px;
-  max-width: 90px;
+  min-width: 65px;
+  max-width: 95px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 500;
 }
 
 .card-preview-popover__field-value {
-  color: var(--color-neutral-700, #374151);
+  color: #374151;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   flex: 1;
+  font-weight: 450;
 }
 
 .card-preview-popover__assignee {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
-  border-top: 1px solid var(--color-neutral-100, #f3f4f6);
-  padding-top: 6px;
+  gap: 8px;
+  margin-bottom: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 8px;
 }
 
 .card-preview-popover__assignee-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: var(--color-primary-100, #e0e7ff);
-  color: var(--color-primary-700, #4338ca);
-  font-size: 0.6rem;
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+  color: #6366f1;
+  font-size: 1.25rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .card-preview-popover__assignee-name {
-  color: var(--color-neutral-700, #374151);
+  color: #374151;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 500;
 }
 
 .card-preview-popover__sla {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: 7px;
+  margin-bottom: 8px;
 }
 
 .card-preview-popover__sla-label {
-  color: var(--color-neutral-600, #4b5563);
+  color: #4b5563;
+  font-weight: 500;
 }
 
 .card-preview-popover__comments {
   display: flex;
   align-items: center;
-  gap: 4px;
-  color: var(--color-neutral-500, #6b7280);
+  gap: 5px;
+  color: #9ca3af;
 }
 
 .card-preview-popover__comment-icon {
-  font-size: 0.75rem;
+  font-size: 1.25rem;
 }
 
 .card-preview-popover__comment-count {
-  font-size: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 </style>

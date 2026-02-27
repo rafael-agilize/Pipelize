@@ -16,6 +16,11 @@ export class PipeApplicationType extends ApplicationType {
     return i18n.t('applicationType.pipe')
   }
 
+  getNamePlural() {
+    const { $i18n: i18n } = this.app
+    return i18n.t('applicationType.pipes')
+  }
+
   getDefaultName() {
     const { $i18n: i18n } = this.app
     return i18n.t('applicationType.pipeDefaultName')

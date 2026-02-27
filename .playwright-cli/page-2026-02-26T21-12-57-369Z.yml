@@ -1,0 +1,351 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e297]:
+    - generic [ref=e298]:
+      - generic [ref=e301]: Project Management 🔥 Most Popular
+      - button "Use this template" [ref=e303] [cursor=pointer]:
+        - generic [ref=e304]: Use this template
+    - generic [ref=e305]:
+      - generic [ref=e309]: Templates
+      - textbox "Search templates" [ref=e314]
+      - list [ref=e315]:
+        - listitem [ref=e316]:
+          - generic [ref=e317] [cursor=pointer]: Application Themes
+        - listitem [ref=e319]:
+          - generic [ref=e320] [cursor=pointer]: Baserow
+        - listitem [ref=e322]:
+          - generic [ref=e323] [cursor=pointer]: Business Continuity
+        - listitem [ref=e325]:
+          - generic [ref=e326] [cursor=pointer]: Business Operations
+        - listitem [ref=e328]:
+          - generic [ref=e329] [cursor=pointer]: Business Strategy
+        - listitem [ref=e331]:
+          - generic [ref=e332] [cursor=pointer]: Finance and Accounting
+        - listitem [ref=e334]:
+          - generic [ref=e335] [cursor=pointer]: Food and Restaurants
+        - listitem [ref=e337]:
+          - generic [ref=e338] [cursor=pointer]: Governance
+        - listitem [ref=e340]:
+          - generic [ref=e341] [cursor=pointer]: Health and Wellness
+        - listitem [ref=e343]:
+          - generic [ref=e344] [cursor=pointer]: HR and Recruiting
+        - listitem [ref=e346]:
+          - generic [ref=e347] [cursor=pointer]: Legal
+        - listitem [ref=e349]:
+          - generic [ref=e350] [cursor=pointer]: Marketing
+        - listitem [ref=e352]:
+          - generic [ref=e353] [cursor=pointer]: 🔥 Most Popular
+          - list [ref=e355]:
+            - listitem [ref=e356]:
+              - generic [ref=e359] [cursor=pointer]: Action Plan Management
+            - listitem [ref=e360]:
+              - generic [ref=e363] [cursor=pointer]: Asset Management
+            - listitem [ref=e364]:
+              - generic [ref=e367] [cursor=pointer]: Business Goal Tracker (OKRs)
+            - listitem [ref=e368]:
+              - generic [ref=e371] [cursor=pointer]: Campaign Management
+            - listitem [ref=e372]:
+              - generic [ref=e375] [cursor=pointer]: Commercial Property Management
+            - listitem [ref=e376]:
+              - generic [ref=e379] [cursor=pointer]: Compliance Assessment Builder
+            - listitem [ref=e380]:
+              - generic [ref=e383] [cursor=pointer]: Custom code demos
+            - listitem [ref=e384]:
+              - generic [ref=e387] [cursor=pointer]: ESG Management
+            - listitem [ref=e388]:
+              - generic [ref=e391] [cursor=pointer]: GEMBA Walks
+            - listitem [ref=e392]:
+              - generic [ref=e395] [cursor=pointer]: Incident Management
+            - listitem [ref=e396]:
+              - generic [ref=e399] [cursor=pointer]: Objectives & Key Results
+            - listitem [ref=e400]:
+              - generic [ref=e403] [cursor=pointer]: Policy Management
+            - listitem [ref=e404]:
+              - generic [ref=e407] [cursor=pointer]: Project Management
+            - listitem [ref=e408]:
+              - generic [ref=e411] [cursor=pointer]: Risk Assessment and Management
+            - listitem [ref=e412]:
+              - generic [ref=e415] [cursor=pointer]: SQCDP - Safety, Quality, Cost, Delivery, People
+            - listitem [ref=e416]:
+              - generic [ref=e419] [cursor=pointer]: Standard Operating Procedures
+            - listitem [ref=e420]:
+              - generic [ref=e423] [cursor=pointer]: Task Management
+        - listitem [ref=e424]:
+          - generic [ref=e425] [cursor=pointer]: Nonprofits
+        - listitem [ref=e427]:
+          - generic [ref=e428] [cursor=pointer]: Personal and Hobbies
+        - listitem [ref=e430]:
+          - generic [ref=e431] [cursor=pointer]: Product Management
+        - listitem [ref=e433]:
+          - generic [ref=e434] [cursor=pointer]: Project Management
+        - listitem [ref=e436]:
+          - generic [ref=e437] [cursor=pointer]: Public Sector
+        - listitem [ref=e439]:
+          - generic [ref=e440] [cursor=pointer]: Real Estate
+        - listitem [ref=e442]:
+          - generic [ref=e443] [cursor=pointer]: Sales and CRM
+        - listitem [ref=e445]:
+          - generic [ref=e446] [cursor=pointer]: Software Development
+        - listitem [ref=e448]:
+          - generic [ref=e449] [cursor=pointer]: Students
+        - listitem [ref=e451]:
+          - generic [ref=e452] [cursor=pointer]: Teachers
+        - listitem [ref=e454]:
+          - generic [ref=e455] [cursor=pointer]: Travel and Outdoors
+    - generic [ref=e458]:
+      - generic [ref=e460]:
+        - list [ref=e464]:
+          - listitem [ref=e465]:
+            - generic [ref=e469] [cursor=pointer]: Project Management
+            - list [ref=e470]:
+              - listitem [ref=e471]:
+                - generic [ref=e472] [cursor=pointer]: Projects
+              - listitem [ref=e473]:
+                - generic [ref=e474] [cursor=pointer]: Tasks
+              - listitem [ref=e475]:
+                - generic [ref=e476] [cursor=pointer]: Clients
+              - listitem [ref=e477]:
+                - generic [ref=e478] [cursor=pointer]: Team
+        - img "Baserow logo" [ref=e483]
+      - generic [ref=e486]:
+        - generic:
+          - banner [ref=e487]:
+            - list [ref=e488]:
+              - listitem [ref=e489]:
+                - generic [ref=e492] [cursor=pointer]: All projects
+              - listitem [ref=e494]:
+                - generic [ref=e498] [cursor=pointer]: Filter
+              - listitem [ref=e499]:
+                - generic [ref=e503] [cursor=pointer]: 1 Sort
+              - listitem [ref=e504]:
+                - generic [ref=e508] [cursor=pointer]: Group
+              - listitem [ref=e509]:
+                - generic [ref=e513] [cursor=pointer]: Color
+            - list [ref=e514]:
+              - listitem [ref=e515]:
+                - generic [ref=e519] [cursor=pointer]: 2 hidden fields
+              - listitem [ref=e520]:
+                - generic [ref=e521]:
+                  - generic [ref=e524] [cursor=pointer]: Height
+                  - list
+              - listitem [ref=e525]
+          - generic [ref=e530]:
+            - generic [ref=e533]:
+              - generic "Name" [ref=e541]
+              - generic [ref=e545]:
+                - generic [ref=e546]:
+                  - generic "3" [ref=e549]:
+                    - generic [ref=e550]: "3"
+                  - generic [ref=e553]: Brand Identity Development
+                - generic [ref=e554]:
+                  - generic "5" [ref=e557]:
+                    - generic [ref=e558]: "5"
+                  - generic [ref=e561]: Social Media Marketing Campaign
+                - generic [ref=e572]: Branding Workshop Facilitation
+                - generic [ref=e573]:
+                  - generic "7" [ref=e576]:
+                    - generic [ref=e577]: "7"
+                  - generic [ref=e580]: Digital Advertising Campaign Management
+                - generic [ref=e581]:
+                  - generic "4" [ref=e584]:
+                    - generic [ref=e585]: "4"
+                  - generic [ref=e588]: Market Entry Strategy Consulting
+              - generic [ref=e591]: 5 rows
+            - generic [ref=e596]:
+              - generic [ref=e597]:
+                - generic "Description" [ref=e603]
+                - generic "Category" [ref=e610]
+                - generic "Budget" [ref=e617]
+                - generic "Start" [ref=e624]
+                - generic "End" [ref=e631]
+                - generic "Contract" [ref=e638]
+                - generic "Client" [ref=e645]
+                - generic "Client contact" [ref=e652]
+                - generic "Project lead" [ref=e659]
+                - generic "Project team" [ref=e666]
+                - generic "Tasks count" [ref=e673]
+                - generic "Tasks completed" [ref=e680]
+                - generic "Completion ratio %" [ref=e687]
+                - generic "Completed" [ref=e694]
+                - generic "Active" [ref=e701]
+              - generic [ref=e721]:
+                - generic [ref=e722]:
+                  - generic [ref=e725]: Create a unique brand identity including logo
+                  - generic [ref=e729]: Development
+                  - generic [ref=e732]: "12000"
+                  - generic [ref=e736]: 2023-11-17
+                - generic [ref=e737]:
+                  - generic [ref=e740]: Plan and execute a targeted social media campaign to increase brand visibility
+                  - generic [ref=e744]: Research
+                  - generic [ref=e747]: "14000"
+                  - generic [ref=e751]: 2024-02-04
+                - generic [ref=e752]:
+                  - generic [ref=e755]: Facilitate a workshop to help the client define their brand identity and positioning
+                  - generic [ref=e759]: Design
+                  - generic [ref=e762]: "23000"
+                  - generic [ref=e766]: 2024-03-06
+                - generic [ref=e767]:
+                  - generic [ref=e770]: Manage and optimize digital advertising campaigns across various platforms
+                  - generic [ref=e774]: Marketing
+                  - generic [ref=e777]: "1000"
+                  - generic [ref=e781]: 2024-03-12
+                - generic [ref=e782]:
+                  - generic [ref=e785]: Provide strategic guidance for the client's entry into a new market or industry
+                  - generic [ref=e789]: Marketing
+                  - generic [ref=e792]: "1700"
+                  - generic [ref=e796]: 2024-03-06
+              - generic [ref=e798]:
+                - generic [ref=e805]:
+                  - generic [ref=e806]: Sum
+                  - generic [ref=e807]: "51700"
+                - generic [ref=e810]:
+                  - generic [ref=e811]: Earliest
+                  - generic [ref=e812]: 2023-11-17
+                - generic [ref=e815]:
+                  - generic [ref=e816]: Latest
+                  - generic [ref=e817]: 2024-04-05
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5] [cursor=pointer]:
+        - generic [ref=e7]: RW
+        - generic [ref=e8]: Rafael's workspace
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - generic [ref=e14] [cursor=pointer]:
+            - generic [ref=e16]: Search...
+            - generic [ref=e838]:
+              - generic [ref=e839]: ⌘
+              - generic [ref=e840]: K
+        - listitem [ref=e20]:
+          - link "Home" [ref=e22] [cursor=pointer]:
+            - /url: /workspace/119
+            - generic [ref=e25]: Home
+        - listitem [ref=e26]:
+          - generic [ref=e30] [cursor=pointer]: Notifications
+        - listitem [ref=e31]:
+          - link "Members 1" [ref=e33] [cursor=pointer]:
+            - /url: /workspace/119/settings/members
+            - generic [ref=e36]: Members
+            - generic [ref=e37]: "1"
+        - listitem [ref=e38]:
+          - generic [ref=e43] [cursor=pointer]: Invite others
+        - listitem [ref=e44]:
+          - link "Direct support" [ref=e46] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e48]: Direct support
+        - listitem [ref=e49]:
+          - link "Audit log" [ref=e51] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e53]: Audit log
+        - listitem [ref=e54]:
+          - generic [ref=e59] [cursor=pointer]: Trash
+      - generic [ref=e60]:
+        - list [ref=e63]:
+          - listitem [ref=e64]:
+            - generic [ref=e66]: Databases
+            - list [ref=e69]:
+              - listitem [ref=e70]:
+                - generic "Rafael's database" [ref=e72] [cursor=pointer]:
+                  - generic [ref=e75]: Rafael's database
+          - listitem [ref=e77]:
+            - generic [ref=e79]: Pipes
+            - list [ref=e82]:
+              - listitem [ref=e84]:
+                - generic "Viana Pipe" [ref=e86] [cursor=pointer]:
+                  - generic [ref=e89]: Viana Pipe
+          - listitem [ref=e91]:
+            - generic [ref=e93]: Applications
+            - list
+          - listitem [ref=e97]:
+            - generic [ref=e99]: Dashboards
+            - list
+          - listitem [ref=e103]:
+            - generic [ref=e105]: Automations
+            - list
+        - generic [ref=e109] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e114] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e116]
+    - generic [ref=e126]:
+      - generic [ref=e127]:
+        - heading "Rafael's workspace" [level=1] [ref=e129] [cursor=pointer]:
+          - generic [ref=e130]: Rafael's workspace
+        - generic [ref=e136] [cursor=pointer]: Add new...
+      - generic [ref=e138]:
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - heading "Suggested templates" [level=4] [ref=e141]
+            - generic [ref=e142]:
+              - generic [ref=e143] [cursor=pointer]:
+                - img [ref=e146]
+                - heading "Project Management" [level=4] [ref=e170]:
+                  - generic [ref=e171]: Project Management
+              - generic [ref=e172] [cursor=pointer]:
+                - img [ref=e175]
+                - heading "Performance Reviews" [level=4] [ref=e207]:
+                  - generic [ref=e208]: Performance Reviews
+              - generic [ref=e209] [cursor=pointer]:
+                - img "View more" [ref=e211]
+                - heading "View more" [level=4] [ref=e212]:
+                  - generic [ref=e213]: View more
+          - generic [ref=e214]:
+            - heading "Resources" [level=4] [ref=e215]
+            - generic [ref=e216]:
+              - link "Knowledge base Find answers to all of your questions" [ref=e217] [cursor=pointer]:
+                - /url: https://baserow.io/user-docs
+                - generic [ref=e221]:
+                  - heading "Knowledge base" [level=4] [ref=e222]
+                  - paragraph [ref=e223]: Find answers to all of your questions
+              - link "API documentation Learn more about our code" [ref=e224] [cursor=pointer]:
+                - /url: /api-docs
+                - generic [ref=e228]:
+                  - heading "API documentation" [level=4] [ref=e229]
+                  - paragraph [ref=e230]: Learn more about our code
+              - link "Tutorials Discover the potential of Baserow" [ref=e231] [cursor=pointer]:
+                - /url: https://baserow.io/blog/category/tutorials
+                - generic [ref=e235]:
+                  - heading "Tutorials" [level=4] [ref=e236]
+                  - paragraph [ref=e237]: Discover the potential of Baserow
+        - list [ref=e239]:
+          - listitem [ref=e240]:
+            - generic [ref=e245] [cursor=pointer]:
+              - generic [ref=e247]: Rafael's database
+              - generic [ref=e248]: Database • created hours ago
+          - listitem [ref=e250]:
+            - generic [ref=e255] [cursor=pointer]:
+              - generic [ref=e257]: Viana Pipe
+              - generic [ref=e258]: Pipe • created hours ago
+      - generic [ref=e260]:
+        - img [ref=e261]
+        - generic [ref=e262]:
+          - generic [ref=e263]:
+            - heading "We need your help!" [level=4] [ref=e265]
+            - paragraph [ref=e267]: By sharing Baserow you are helping us to improve the product and to make it more useful for you.
+            - generic [ref=e268]:
+              - link "Star us on GitHub" [ref=e269] [cursor=pointer]:
+                - /url: https://github.com/baserow/baserow
+                - generic [ref=e271]: Star us on GitHub
+              - link [ref=e272] [cursor=pointer]:
+                - /url: https://twitter.com/intent/tweet?url=https://baserow.io&hashtags=opensource,nocode,database,baserow&text=Check%20out%20@baserow%20an%20open%20source%20no-code%20database%20tool%20and%20Airtable%20alternative!
+              - link [ref=e274] [cursor=pointer]:
+                - /url: https://www.reddit.com/submit?url=https://baserow.io&title='Baserow%20-%20An%20open%20source%20no-code%20database
+              - link [ref=e276] [cursor=pointer]:
+                - /url: https://www.facebook.com/sharer/sharer.php?u=https://baserow.io
+              - link [ref=e278] [cursor=pointer]:
+                - /url: https://www.linkedin.com/sharing/share-offsite/?url=https://baserow.io
+          - button [ref=e280] [cursor=pointer]
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e283]:
+    - button "Toggle Nuxt DevTools" [ref=e284] [cursor=pointer]:
+      - img [ref=e285]
+    - generic "Page load time" [ref=e841]:
+      - generic [ref=e842]: "44"
+      - generic [ref=e289]: ms
+    - button "Toggle Component Inspector" [ref=e291] [cursor=pointer]:
+      - img [ref=e292]

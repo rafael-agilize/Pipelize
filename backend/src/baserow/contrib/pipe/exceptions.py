@@ -61,3 +61,7 @@ class StartFormDisabledError(Exception):
 
 class NoPhaseAvailableError(Exception):
     """Raised when a pipe has no phases configured (cannot create card)."""
+
+
+class PipeFieldNotFoundError(Exception):
+    """Raised when a PipeField with the given ID does not exist."""

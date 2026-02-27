@@ -78,51 +78,73 @@ export default {
 .kanban-filter-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  background: var(--color-neutral-50, #f9fafb);
-  border-bottom: 1px solid var(--color-neutral-200, #e5e7eb);
+  gap: 14px;
+  padding: 14px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   flex-shrink: 0;
 }
 
 .kanban-filter-bar__search {
   flex: 1;
-  max-width: 320px;
+  max-width: 380px;
 }
 
 .kanban-filter-bar__input {
   width: 100%;
-  padding: 6px 10px;
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: var(--color-neutral-900, #111827);
-  background: #fff;
+  padding: 9px 14px;
+  border: 1.5px solid #e8eaed;
+  border-radius: 10px;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #1a1d21;
+  background: #f8f9fa;
   outline: none;
-  transition: border-color 0.15s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  letter-spacing: -0.01em;
+}
+
+.kanban-filter-bar__input:hover {
+  background: #f3f4f6;
+  border-color: #d0d5dd;
 }
 
 .kanban-filter-bar__input:focus {
-  border-color: var(--color-primary-400, #818cf8);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 .kanban-filter-bar__input::placeholder {
-  color: var(--color-neutral-400, #9ca3af);
+  color: #9ca3af;
+  font-weight: 400;
 }
 
 .kanban-filter-bar__select {
-  padding: 6px 10px;
-  border: 1px solid var(--color-neutral-300, #d1d5db);
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: var(--color-neutral-700, #374151);
-  background: #fff;
+  padding: 9px 32px 9px 14px;
+  border: 1.5px solid #e8eaed;
+  border-radius: 10px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #374151;
+  background: #f8f9fa;
   cursor: pointer;
   outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  letter-spacing: -0.01em;
+}
+
+.kanban-filter-bar__select:hover {
+  background-color: #f3f4f6;
+  border-color: #d0d5dd;
 }
 
 .kanban-filter-bar__select:focus {
-  border-color: var(--color-primary-400, #818cf8);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 </style>

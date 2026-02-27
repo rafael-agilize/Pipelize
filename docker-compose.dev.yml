@@ -39,7 +39,7 @@ services:
         UID: $UID
         GID: $GID
     ports:
-      - "${HOST_PUBLISH_IP:-127.0.0.1}:8000:8000"
+      - "${HOST_PUBLISH_IP:-127.0.0.1}:${BASEROW_BACKEND_PORT:-9000}:8000"
       - "${HOST_PUBLISH_IP:-127.0.0.1}:${BASEROW_BACKEND_DEBUGGER_PORT:-5678}:${BASEROW_BACKEND_DEBUGGER_PORT:-5678}"
     volumes:
       - ./docs:/baserow/docs
@@ -67,7 +67,7 @@ services:
         GID: $GID
     command: "nuxt-dev"
     ports:
-      - "${HOST_PUBLISH_IP:-127.0.0.1}:3000:3000"
+      - "${HOST_PUBLISH_IP:-127.0.0.1}:${BASEROW_WEBFRONTEND_PORT:-3900}:3000"
     volumes:
       - ./web-frontend:/baserow/web-frontend
       - ./premium/web-frontend/:/baserow/premium/web-frontend

@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e380]:
+    - link [ref=e382] [cursor=pointer]:
+      - /url: /
+      - img [ref=e384]
+    - heading "this.$registry.get(...).getApplicationContextComponent is not a function" [level=1] [ref=e385]
+    - paragraph [ref=e386]: Something went wrong while loading the page. Our developers have been notified of the issue. Please try to refresh or return to the dashboard.
+    - link "Back to dashboard" [ref=e388] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=e390]: Back to dashboard
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e42]:
+    - button "Toggle Nuxt DevTools" [ref=e43] [cursor=pointer]:
+      - img [ref=e44]
+    - generic "Page load time" [ref=e47]:
+      - generic [ref=e48]: "64"
+      - generic [ref=e49]: ms
+    - button "Toggle Component Inspector" [ref=e51] [cursor=pointer]:
+      - img [ref=e52]

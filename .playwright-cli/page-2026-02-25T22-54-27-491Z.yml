@@ -1,0 +1,135 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - img [ref=e6]
+        - img [ref=e7]
+      - generic [ref=e11]:
+        - generic [ref=e13]:
+          - heading "Create your first database" [level=1] [ref=e14]
+          - paragraph [ref=e15]: "Select where you'd like to start from:"
+          - generic [ref=e17]:
+            - button "Scratch" [ref=e18] [cursor=pointer]:
+              - generic [ref=e19]: Scratch
+            - button "File" [ref=e20] [cursor=pointer]:
+              - generic [ref=e21]: File
+            - button "Airtable" [ref=e22] [cursor=pointer]:
+              - generic [ref=e23]: Airtable
+            - button "Template" [ref=e24] [cursor=pointer]:
+              - generic [ref=e25]: Template
+          - generic [ref=e26]:
+            - generic [ref=e28]: Database name
+            - textbox "Database name" [active] [ref=e34]: staff-dev's database
+        - button "Continue" [ref=e36] [cursor=pointer]:
+          - generic [ref=e37]: Continue
+      - generic [ref=e40] [cursor=pointer]: I don't want help setting up
+    - generic [ref=e41]:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic: SW
+                  - generic: staff-dev's workspace
+                - generic:
+                  - list:
+                    - listitem:
+                      - generic:
+                        - generic:
+                          - generic: Search...
+                          - generic:
+                            - generic: ⌘
+                            - generic: K
+                    - listitem:
+                      - generic:
+                        - link "Home":
+                          - /url: /workspace/0
+                          - generic:
+                            - generic: Home
+                    - listitem:
+                      - generic:
+                        - generic:
+                          - generic: Notifications
+                    - listitem:
+                      - generic:
+                        - link "Members":
+                          - /url: /workspace/0/settings/members
+                          - generic:
+                            - generic: Members
+                    - listitem:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic: Invite others
+                    - listitem:
+                      - generic:
+                        - link "Direct support":
+                          - /url: "#"
+                          - generic: Direct support
+                    - listitem:
+                      - generic:
+                        - link "Audit log":
+                          - /url: "#"
+                          - generic: Audit log
+                    - listitem:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic: Trash
+                - generic:
+                  - generic:
+                    - generic:
+                      - list:
+                        - listitem:
+                          - generic:
+                            - generic: Databases
+                          - list:
+                            - listitem:
+                              - generic:
+                                - generic "staff-dev's database":
+                                  - generic:
+                                    - generic: staff-dev's database
+                              - list
+                            - listitem
+                            - listitem
+                        - listitem:
+                          - list
+                        - listitem:
+                          - generic:
+                            - generic: Applications
+                          - list
+                        - listitem:
+                          - generic:
+                            - generic: Dashboards
+                          - list
+                        - listitem:
+                          - generic:
+                            - generic: Automations
+                          - list
+                  - generic:
+                    - generic: Add new...
+                - generic:
+                  - generic:
+                    - generic:
+                      - link "Baserow - open source no-code database tool and Airtable alternative":
+                        - /url: https://baserow.io
+                        - generic:
+                          - img "Baserow - open source no-code database tool and Airtable alternative"
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e42]:
+    - button "Toggle Nuxt DevTools" [ref=e43] [cursor=pointer]:
+      - img [ref=e44]
+    - generic "Page load time" [ref=e47]:
+      - generic [ref=e48]: "17"
+      - generic [ref=e49]: ms
+    - button "Toggle Component Inspector" [ref=e51] [cursor=pointer]:
+      - img [ref=e52]

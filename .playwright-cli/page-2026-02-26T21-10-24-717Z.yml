@@ -1,0 +1,151 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e59]:
+    - generic [ref=e61]:
+      - generic [ref=e62] [cursor=pointer]:
+        - generic [ref=e64]: RW
+        - generic [ref=e65]: Rafael's workspace
+      - list [ref=e68]:
+        - listitem [ref=e69]:
+          - generic [ref=e71] [cursor=pointer]:
+            - generic [ref=e73]: Search...
+            - generic [ref=e74]:
+              - generic [ref=e75]: ⌘
+              - generic [ref=e76]: K
+        - listitem [ref=e77]:
+          - link "Home" [ref=e79] [cursor=pointer]:
+            - /url: /workspace/119
+            - generic [ref=e82]: Home
+        - listitem [ref=e83]:
+          - generic [ref=e87] [cursor=pointer]: Notifications
+        - listitem [ref=e88]:
+          - link "Members 1" [ref=e90] [cursor=pointer]:
+            - /url: /workspace/119/settings/members
+            - generic [ref=e93]: Members
+            - generic [ref=e94]: "1"
+        - listitem [ref=e95]:
+          - generic [ref=e100] [cursor=pointer]: Invite others
+        - listitem [ref=e101]:
+          - link "Direct support" [ref=e103] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e105]: Direct support
+        - listitem [ref=e106]:
+          - link "Audit log" [ref=e108] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e110]: Audit log
+        - listitem [ref=e111]:
+          - generic [ref=e116] [cursor=pointer]: Trash
+      - generic [ref=e117]:
+        - list [ref=e120]:
+          - listitem [ref=e121]:
+            - generic [ref=e123]: Databases
+            - list [ref=e126]:
+              - listitem [ref=e127]:
+                - generic "Rafael's database" [ref=e129] [cursor=pointer]:
+                  - generic [ref=e132]: Rafael's database
+          - listitem [ref=e134]:
+            - generic [ref=e136]: Pipes
+            - list [ref=e139]:
+              - listitem [ref=e141]:
+                - generic "Viana Pipe" [ref=e143] [cursor=pointer]:
+                  - generic [ref=e146]: Viana Pipe
+          - listitem [ref=e148]:
+            - generic [ref=e150]: Applications
+            - list
+          - listitem [ref=e154]:
+            - generic [ref=e156]: Dashboards
+            - list
+          - listitem [ref=e160]:
+            - generic [ref=e162]: Automations
+            - list
+        - generic [ref=e166] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e171] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e173]
+    - generic [ref=e345]:
+      - generic [ref=e346]:
+        - textbox "Search cards..." [ref=e348]
+        - combobox [ref=e350] [cursor=pointer]:
+          - option "Order" [selected]
+          - 'option "Card #"'
+          - option "Created"
+          - option "Updated"
+      - generic [ref=e351]:
+        - generic [ref=e352]:
+          - generic [ref=e354]:
+            - generic "Drag to reorder" [ref=e355]: ⠿
+            - heading "To Do" [level=3] [ref=e356]
+            - generic [ref=e357]:
+              - generic [ref=e358]: "3"
+              - button "+" [ref=e359] [cursor=pointer]
+          - generic [ref=e361]:
+            - generic [ref=e415]:
+              - generic [ref=e416]:
+                - generic [ref=e417]: "#4"
+                - generic "On time" [ref=e418]
+              - generic [ref=e419]: "Card #4"
+            - generic [ref=e362]:
+              - generic [ref=e363]:
+                - generic [ref=e364]: "#3"
+                - generic "On time" [ref=e365]
+              - generic [ref=e366]: "Card #3"
+            - generic [ref=e367]:
+              - generic [ref=e368]:
+                - generic [ref=e369]: "#2"
+                - generic "On time" [ref=e370]
+              - generic [ref=e371]: "Card #2"
+        - generic [ref=e372]:
+          - generic [ref=e374]:
+            - generic "Drag to reorder" [ref=e375]: ⠿
+            - heading "In Progress" [level=3] [ref=e376]
+            - generic [ref=e378]: "1"
+          - generic [ref=e381]:
+            - generic [ref=e382]:
+              - generic [ref=e383]: "#1"
+              - generic "On time" [ref=e384]
+            - generic [ref=e385]: My First Card
+            - generic [ref=e387]:
+              - generic [ref=e388]: 💬
+              - generic [ref=e389]: "1"
+        - generic [ref=e390]:
+          - generic [ref=e392]:
+            - generic "Drag to reorder" [ref=e393]: ⠿
+            - heading "Done" [level=3] [ref=e394]
+            - generic [ref=e396]: "0"
+          - generic [ref=e400]: No cards in this phase
+        - generic [ref=e401]:
+          - generic [ref=e403]:
+            - generic "Drag to reorder" [ref=e404]: ⠿
+            - heading "QA Review" [level=3] [ref=e405]
+            - generic [ref=e407]: "0"
+          - generic [ref=e411]: No cards in this phase
+        - button "+ Add phase" [ref=e413] [cursor=pointer]:
+          - generic [ref=e414]: +
+          - text: Add phase
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e45]:
+    - button "Toggle Nuxt DevTools" [ref=e46] [cursor=pointer]:
+      - img [ref=e47]
+    - generic "Page load time" [ref=e50]:
+      - generic [ref=e51]: "39"
+      - generic [ref=e52]: ms
+    - button "Toggle Component Inspector" [ref=e54] [cursor=pointer]:
+      - img [ref=e55]
+  - 'tooltip "Card #1 4 My First Card On time On time 💬 1 comment" [ref=e460]':
+    - generic [ref=e462]:
+      - generic [ref=e463]: "Card #1"
+      - generic [ref=e465]:
+        - generic [ref=e466]: "4"
+        - generic [ref=e467]: My First Card
+      - generic [ref=e468]:
+        - generic "On time" [ref=e469]
+        - generic [ref=e470]: On time
+      - generic [ref=e471]:
+        - generic [ref=e472]: 💬
+        - generic [ref=e473]: 1 comment

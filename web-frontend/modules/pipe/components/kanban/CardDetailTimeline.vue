@@ -289,105 +289,118 @@ export default {
 .card-timeline {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .card-timeline__add-comment {
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  border-radius: 6px;
+  border: 1.5px solid #e8eaed;
+  border-radius: 12px;
   overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.card-timeline__add-comment:focus-within {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
 }
 
 .card-timeline__comment-input {
   width: 100%;
   border: none;
   outline: none;
-  padding: 8px 10px;
-  font-size: 0.8rem;
+  padding: 12px 14px;
+  font-size: 1.3rem;
   font-family: inherit;
   resize: none;
   background: #ffffff;
-  color: var(--color-neutral-800, #1f2937);
+  color: #1a1d21;
   box-sizing: border-box;
 }
 
 .card-timeline__comment-input--small {
-  font-size: 0.75rem;
+  font-size: 1.25rem;
+  padding: 10px 12px;
 }
 
 .card-timeline__comment-input::placeholder {
-  color: var(--color-neutral-400, #9ca3af);
+  color: #b0b5be;
 }
 
 .card-timeline__comment-actions {
   display: flex;
-  gap: 6px;
-  padding: 6px 8px;
-  background: var(--color-neutral-50, #f9fafb);
-  border-top: 1px solid var(--color-neutral-100, #f3f4f6);
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .card-timeline__comment-submit {
-  padding: 4px 10px;
-  font-size: 0.75rem;
+  padding: 6px 14px;
+  font-size: 1.25rem;
   font-weight: 600;
-  background: var(--color-primary-600, #4f46e5);
+  background: #6366f1;
   color: #ffffff;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   transition: background 0.15s;
 }
 
 .card-timeline__comment-submit:hover:not(:disabled) {
-  background: var(--color-primary-700, #4338ca);
+  background: #5558e6;
 }
 
 .card-timeline__comment-submit:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .card-timeline__cancel-btn {
-  padding: 4px 10px;
-  font-size: 0.75rem;
+  padding: 6px 14px;
+  font-size: 1.25rem;
+  font-weight: 500;
   background: transparent;
-  color: var(--color-neutral-500, #6b7280);
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  border-radius: 4px;
+  color: #6b7280;
+  border: 1.5px solid #e8eaed;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.card-timeline__cancel-btn:hover {
+  background: #f3f4f6;
 }
 
 .card-timeline__entries {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .card-timeline__entry {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
 }
 
 .card-timeline__entry-icon {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--color-neutral-100, #f3f4f6);
+  background: #f3f4f6;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--color-neutral-500, #6b7280);
+  color: #9ca3af;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .card-timeline__entry-icon--comment {
-  background: var(--color-primary-50, #eef2ff);
-  color: var(--color-primary-600, #4f46e5);
+  background: #f0f0ff;
+  color: #6366f1;
 }
 
 .card-timeline__entry-body {
@@ -398,75 +411,80 @@ export default {
 .card-timeline__entry-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 3px;
+  gap: 8px;
+  margin-bottom: 4px;
   flex-wrap: wrap;
 }
 
 .card-timeline__entry-user {
-  font-size: 0.75rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--color-neutral-700, #374151);
+  color: #374151;
 }
 
 .card-timeline__entry-time {
-  font-size: 0.7rem;
-  color: var(--color-neutral-400, #9ca3af);
+  font-size: 1.15rem;
+  color: #b0b5be;
+  font-weight: 450;
 }
 
 .card-timeline__entry-text {
-  font-size: 0.8rem;
-  color: var(--color-neutral-600, #4b5563);
-  line-height: 1.4;
+  font-size: 1.3rem;
+  color: #4b5563;
+  line-height: 1.5;
   word-break: break-word;
 }
 
 .card-timeline__entry-text--comment {
-  color: var(--color-neutral-800, #1f2937);
-  background: var(--color-neutral-50, #f9fafb);
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--color-neutral-100, #f3f4f6);
+  color: #1a1d21;
+  background: #f8f9fa;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  font-weight: 450;
 }
 
 .card-timeline__replies {
-  margin-top: 6px;
-  padding-left: 12px;
-  border-left: 2px solid var(--color-neutral-200, #e5e7eb);
+  margin-top: 8px;
+  padding-left: 14px;
+  border-left: 2px solid #e8eaed;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .card-timeline__reply {
-  font-size: 0.75rem;
+  font-size: 1.25rem;
 }
 
 .card-timeline__reply-btn {
-  margin-top: 4px;
-  font-size: 0.7rem;
-  color: var(--color-primary-600, #4f46e5);
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 550;
+  color: #6366f1;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
+  transition: opacity 0.15s;
 }
 
 .card-timeline__reply-btn:hover {
-  text-decoration: underline;
+  opacity: 0.7;
 }
 
 .card-timeline__reply-form {
-  margin-top: 6px;
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  border-radius: 6px;
+  margin-top: 8px;
+  border: 1.5px solid #e8eaed;
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .card-timeline__empty {
-  font-size: 0.8rem;
-  color: var(--color-neutral-400, #9ca3af);
+  font-size: 1.3rem;
+  color: #b0b5be;
   text-align: center;
-  padding: 16px;
+  padding: 20px;
+  font-weight: 450;
 }
 </style>

@@ -1,0 +1,15 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - paragraph [ref=e11]: You don’t have any workspaces.
+    - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e16] [cursor=pointer]:
+      - /url: https://baserow.io
+      - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e18]
+  - generic [ref=e28]:
+    - generic [ref=e29]:
+      - textbox "Search cards..." [ref=e31]
+      - combobox [ref=e33] [cursor=pointer]:
+        - option "Order" [selected]
+        - 'option "Card #"'
+        - option "Created"
+        - option "Updated"
+    - paragraph [ref=e36]: No phases found for this pipe.

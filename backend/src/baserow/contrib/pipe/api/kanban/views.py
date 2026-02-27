@@ -11,6 +11,8 @@ from baserow.contrib.pipe.operations import ListPhasesOperationType
 from baserow.core.exceptions import UserNotInWorkspace
 from baserow.core.handler import CoreHandler
 
+from baserow.contrib.pipe.api.fields.serializers import PipeFieldSerializer
+
 from .serializers import KanbanBoardSerializer, KanbanColumnSerializer
 
 
@@ -158,4 +160,12 @@ class PipeKanbanBoardView(APIView):
             }
 
         serializer = KanbanBoardSerializer(result)
-        return Response(serializer.data)
+        response_data = serializer.data
+
+        # Include pipe field definitions so frontend doesn't need an extra API call
+        from baserow.contrib.pipe.handler import PipeFieldHandler
+
+        fields = PipeFieldHandler.list_fields(pipe)
+        response_data["fields"] = PipeFieldSerializer(fields, many=True).data
+
+        return Response(response_data)

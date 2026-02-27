@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e227]:
+    - link [ref=e229] [cursor=pointer]:
+      - /url: /
+      - img [ref=e231]
+    - heading "Request failed with status code 500" [level=1] [ref=e232]
+    - paragraph [ref=e233]: Something went wrong while loading the page. Our developers have been notified of the issue. Please try to refresh or return to the dashboard.
+    - link "Back to dashboard" [ref=e235] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=e237]: Back to dashboard
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e139]:
+    - button "Toggle Nuxt DevTools" [ref=e140] [cursor=pointer]:
+      - img [ref=e141]
+    - generic "Page load time" [ref=e224]:
+      - generic [ref=e225]: "38"
+      - generic [ref=e145]: ms
+    - button "Toggle Component Inspector" [ref=e147] [cursor=pointer]:
+      - img [ref=e148]

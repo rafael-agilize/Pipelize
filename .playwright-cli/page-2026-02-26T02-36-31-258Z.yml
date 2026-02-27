@@ -1,0 +1,181 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e69]:
+    - generic [ref=e71]:
+      - generic [ref=e72] [cursor=pointer]:
+        - generic [ref=e74]: SW
+        - generic [ref=e75]: staff-dev's workspace
+      - list [ref=e78]:
+        - listitem [ref=e79]:
+          - generic [ref=e81] [cursor=pointer]:
+            - generic [ref=e83]: Search...
+            - generic [ref=e84]:
+              - generic [ref=e85]: ⌘
+              - generic [ref=e86]: K
+        - listitem [ref=e87]:
+          - link "Home" [ref=e89] [cursor=pointer]:
+            - /url: /workspace/118
+            - generic [ref=e92]: Home
+        - listitem [ref=e93]:
+          - generic [ref=e97] [cursor=pointer]: Notifications
+        - listitem [ref=e98]:
+          - link "Members 1" [ref=e100] [cursor=pointer]:
+            - /url: /workspace/118/settings/members
+            - generic [ref=e103]: Members
+            - generic [ref=e104]: "1"
+        - listitem [ref=e105]:
+          - generic [ref=e110] [cursor=pointer]: Invite others
+        - listitem [ref=e111]:
+          - link "Direct support" [ref=e113] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e115]: Direct support
+        - listitem [ref=e116]:
+          - link "Audit log" [ref=e118] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e120]: Audit log
+        - listitem [ref=e121]:
+          - generic [ref=e126] [cursor=pointer]: Trash
+      - generic [ref=e127]:
+        - list [ref=e130]:
+          - listitem [ref=e131]:
+            - generic [ref=e133]: Databases
+            - list [ref=e136]:
+              - listitem [ref=e137]:
+                - generic "staff-dev's company" [ref=e139] [cursor=pointer]:
+                  - generic [ref=e142]: staff-dev's company
+          - listitem [ref=e144]:
+            - list [ref=e148]:
+              - listitem [ref=e150]:
+                - generic "My Test Pipe" [ref=e152] [cursor=pointer]:
+                  - generic [ref=e155]: My Test Pipe
+              - listitem [ref=e157]:
+                - generic "UAT Test Pipe" [ref=e159] [cursor=pointer]:
+                  - generic [ref=e162]: UAT Test Pipe
+              - listitem [ref=e164]:
+                - generic "Test Pipeline E2E" [ref=e166] [cursor=pointer]:
+                  - generic [ref=e169]: Test Pipeline E2E
+              - listitem [ref=e171]:
+                - generic "E2E Test Pipe" [ref=e173] [cursor=pointer]:
+                  - generic [ref=e176]: E2E Test Pipe
+              - listitem [ref=e178]:
+                - generic "API Test Pipeline" [ref=e180] [cursor=pointer]:
+                  - generic [ref=e183]: API Test Pipeline
+              - listitem [ref=e185]:
+                - generic "UAT Test Pipe" [ref=e187] [cursor=pointer]:
+                  - generic [ref=e190]: UAT Test Pipe
+          - listitem [ref=e192]:
+            - generic [ref=e194]: Applications
+            - list
+          - listitem [ref=e198]:
+            - generic [ref=e200]: Dashboards
+            - list
+          - listitem [ref=e204]:
+            - generic [ref=e206]: Automations
+            - list
+        - generic [ref=e210] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e215] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e217]
+    - generic [ref=e227]:
+      - generic [ref=e228]:
+        - heading "staff-dev's workspace" [level=1] [ref=e230] [cursor=pointer]:
+          - generic [ref=e231]: staff-dev's workspace
+        - generic [ref=e237] [cursor=pointer]: Add new...
+      - generic [ref=e239]:
+        - generic [ref=e240]:
+          - generic [ref=e241]:
+            - heading "Suggested templates" [level=4] [ref=e242]
+            - generic [ref=e243]:
+              - generic [ref=e244] [cursor=pointer]:
+                - img [ref=e247]
+                - heading "Project Management" [level=4] [ref=e271]:
+                  - generic [ref=e272]: Project Management
+              - generic [ref=e273] [cursor=pointer]:
+                - img [ref=e276]
+                - heading "Performance Reviews" [level=4] [ref=e308]:
+                  - generic [ref=e309]: Performance Reviews
+              - generic [ref=e310] [cursor=pointer]:
+                - img "View more" [ref=e312]
+                - heading "View more" [level=4] [ref=e313]:
+                  - generic [ref=e314]: View more
+          - generic [ref=e315]:
+            - heading "Resources" [level=4] [ref=e316]
+            - generic [ref=e317]:
+              - link "Knowledge base Find answers to all of your questions" [ref=e318] [cursor=pointer]:
+                - /url: https://baserow.io/user-docs
+                - generic [ref=e322]:
+                  - heading "Knowledge base" [level=4] [ref=e323]
+                  - paragraph [ref=e324]: Find answers to all of your questions
+              - link "API documentation Learn more about our code" [ref=e325] [cursor=pointer]:
+                - /url: /api-docs
+                - generic [ref=e329]:
+                  - heading "API documentation" [level=4] [ref=e330]
+                  - paragraph [ref=e331]: Learn more about our code
+              - link "Tutorials Discover the potential of Baserow" [ref=e332] [cursor=pointer]:
+                - /url: https://baserow.io/blog/category/tutorials
+                - generic [ref=e336]:
+                  - heading "Tutorials" [level=4] [ref=e337]
+                  - paragraph [ref=e338]: Discover the potential of Baserow
+        - list [ref=e340]:
+          - listitem [ref=e341]:
+            - generic [ref=e346] [cursor=pointer]:
+              - generic [ref=e348]: staff-dev's company
+              - generic [ref=e349]: Database • created hours ago
+          - listitem [ref=e351]:
+            - generic [ref=e356] [cursor=pointer]:
+              - generic [ref=e358]: My Test Pipe
+              - generic [ref=e359]: Pipe • created hours ago
+          - listitem [ref=e361]:
+            - generic [ref=e366] [cursor=pointer]:
+              - generic [ref=e368]: UAT Test Pipe
+              - generic [ref=e369]: Pipe • created hours ago
+          - listitem [ref=e374]:
+            - generic [ref=e379] [cursor=pointer]:
+              - generic [ref=e381]: Test Pipeline E2E
+              - generic [ref=e382]: Pipe • created hours ago
+          - listitem [ref=e384]:
+            - generic [ref=e389] [cursor=pointer]:
+              - generic [ref=e391]: E2E Test Pipe
+              - generic [ref=e392]: Pipe • created hours ago
+          - listitem [ref=e394]:
+            - generic [ref=e399] [cursor=pointer]:
+              - generic [ref=e401]: API Test Pipeline
+              - generic [ref=e402]: Pipe • created hours ago
+          - listitem [ref=e404]:
+            - generic [ref=e409] [cursor=pointer]:
+              - generic [ref=e411]: UAT Test Pipe
+              - generic [ref=e412]: Pipe • created minutes ago
+      - generic [ref=e414]:
+        - img [ref=e415]
+        - generic [ref=e416]:
+          - generic [ref=e417]:
+            - heading "We need your help!" [level=4] [ref=e419]
+            - paragraph [ref=e421]: By sharing Baserow you are helping us to improve the product and to make it more useful for you.
+            - generic [ref=e422]:
+              - link "Star us on GitHub" [ref=e423] [cursor=pointer]:
+                - /url: https://github.com/baserow/baserow
+                - generic [ref=e425]: Star us on GitHub
+              - link [ref=e426] [cursor=pointer]:
+                - /url: https://twitter.com/intent/tweet?url=https://baserow.io&hashtags=opensource,nocode,database,baserow&text=Check%20out%20@baserow%20an%20open%20source%20no-code%20database%20tool%20and%20Airtable%20alternative!
+              - link [ref=e428] [cursor=pointer]:
+                - /url: https://www.reddit.com/submit?url=https://baserow.io&title='Baserow%20-%20An%20open%20source%20no-code%20database
+              - link [ref=e430] [cursor=pointer]:
+                - /url: https://www.facebook.com/sharer/sharer.php?u=https://baserow.io
+              - link [ref=e432] [cursor=pointer]:
+                - /url: https://www.linkedin.com/sharing/share-offsite/?url=https://baserow.io
+          - button [ref=e434] [cursor=pointer]
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e45]:
+    - button "Toggle Nuxt DevTools" [ref=e46] [cursor=pointer]:
+      - img [ref=e47]
+    - generic "Page load time" [ref=e50]:
+      - generic [ref=e51]: "762"
+      - generic [ref=e52]: ms
+    - button "Toggle Component Inspector" [ref=e54] [cursor=pointer]:
+      - img [ref=e55]

@@ -1,0 +1,71 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5] [cursor=pointer]:
+        - generic [ref=e7]: R
+        - generic [ref=e8]: Rafael
+      - generic [ref=e10]:
+        - paragraph [ref=e13]: You don’t have any workspaces.
+        - generic [ref=e15] [cursor=pointer]: Create workspace
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e20] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e22]
+    - generic [ref=e32]:
+      - generic [ref=e33]:
+        - textbox "Search cards..." [ref=e35]
+        - combobox [ref=e37] [cursor=pointer]:
+          - option "Order" [selected]
+          - 'option "Card #"'
+          - option "Created"
+          - option "Updated"
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - generic [ref=e58]:
+            - heading "To Do" [level=3] [ref=e59]
+            - generic [ref=e60]:
+              - generic [ref=e61]: "2"
+              - button "+" [ref=e62] [cursor=pointer]
+          - generic [ref=e64]:
+            - generic [ref=e65]:
+              - generic [ref=e66]:
+                - generic [ref=e67]: "#3"
+                - generic "On time" [ref=e68]
+              - generic [ref=e69]: "Card #3"
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - generic [ref=e72]: "#2"
+                - generic "On time" [ref=e73]
+              - generic [ref=e74]: "Card #2"
+        - generic [ref=e75]:
+          - generic [ref=e77]:
+            - heading "In Progress" [level=3] [ref=e78]
+            - generic [ref=e80]: "1"
+          - generic [ref=e83]:
+            - generic [ref=e84]:
+              - generic [ref=e85]: "#1"
+              - generic "On time" [ref=e86]
+            - generic [ref=e87]: "Card #1"
+            - generic [ref=e89]:
+              - generic [ref=e90]: 💬
+              - generic [ref=e91]: "1"
+        - generic [ref=e92]:
+          - generic [ref=e94]:
+            - heading "Done" [level=3] [ref=e95]
+            - generic [ref=e97]: "0"
+          - generic [ref=e101]: No cards in this phase
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e42]:
+    - button "Toggle Nuxt DevTools" [ref=e43] [cursor=pointer]:
+      - img [ref=e44]
+    - generic "Page load time" [ref=e102]:
+      - generic [ref=e103]: "30"
+      - generic [ref=e48]: ms
+    - button "Toggle Component Inspector" [ref=e50] [cursor=pointer]:
+      - img [ref=e51]

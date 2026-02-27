@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "UAT Test Form" [level=1] [ref=e6]
+      - paragraph [ref=e7]: Submit your request here
+    - button "Submit" [ref=e9] [cursor=pointer]
+    - generic [ref=e10]:
+      - text: Powered by
+      - link "Baserow" [ref=e11] [cursor=pointer]:
+        - /url: https://baserow.io
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e12]:
+    - button "Toggle Nuxt DevTools" [ref=e13] [cursor=pointer]:
+      - img [ref=e14]
+    - generic "Page load time" [ref=e17]:
+      - generic [ref=e18]: "4"
+      - generic [ref=e19]: ms
+    - button "Toggle Component Inspector" [ref=e21] [cursor=pointer]:
+      - img [ref=e22]

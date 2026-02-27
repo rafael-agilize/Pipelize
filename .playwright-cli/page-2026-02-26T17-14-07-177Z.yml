@@ -1,0 +1,26 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e439]:
+    - link [ref=e441] [cursor=pointer]:
+      - /url: /
+      - img [ref=e443]
+    - 'heading "No match for {\"name\":\"pipe-board\",\"params\":{\"pipeId\":\"180\"}}" [level=1] [ref=e444]'
+    - paragraph [ref=e445]: Something went wrong while loading the page. Our developers have been notified of the issue. Please try to refresh or return to the dashboard.
+    - link "Back to dashboard" [ref=e447] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=e449]: Back to dashboard
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e420]:
+    - button "Toggle Nuxt DevTools" [ref=e421] [cursor=pointer]:
+      - img [ref=e422]
+    - generic "Page load time" [ref=e436]:
+      - generic [ref=e437]: "46"
+      - generic [ref=e426]: ms
+    - button "Toggle Component Inspector" [ref=e428] [cursor=pointer]:
+      - img [ref=e429]

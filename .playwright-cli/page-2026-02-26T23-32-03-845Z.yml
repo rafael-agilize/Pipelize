@@ -1,0 +1,146 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5] [cursor=pointer]:
+        - generic [ref=e7]: RW
+        - generic [ref=e8]: Rafael's workspace
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - generic [ref=e14] [cursor=pointer]:
+            - generic [ref=e16]: Search...
+            - generic [ref=e17]:
+              - generic [ref=e18]: Ctrl
+              - generic [ref=e19]: K
+        - listitem [ref=e20]:
+          - link "Home" [ref=e22] [cursor=pointer]:
+            - /url: /workspace/119
+            - generic [ref=e25]: Home
+        - listitem [ref=e26]:
+          - generic [ref=e30] [cursor=pointer]: Notifications
+        - listitem [ref=e31]:
+          - link "Members 1" [ref=e33] [cursor=pointer]:
+            - /url: /workspace/119/settings/members
+            - generic [ref=e36]: Members
+            - generic [ref=e37]: "1"
+        - listitem [ref=e38]:
+          - generic [ref=e43] [cursor=pointer]: Invite others
+        - listitem [ref=e44]:
+          - link "Direct support" [ref=e46] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e48]: Direct support
+        - listitem [ref=e49]:
+          - link "Audit log" [ref=e51] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e53]: Audit log
+        - listitem [ref=e54]:
+          - generic [ref=e59] [cursor=pointer]: Trash
+      - generic [ref=e60]:
+        - list [ref=e63]:
+          - listitem [ref=e64]:
+            - generic [ref=e66]: Databases
+            - list [ref=e69]:
+              - listitem [ref=e70]:
+                - generic "Rafael's database" [ref=e72] [cursor=pointer]:
+                  - generic [ref=e75]: Rafael's database
+          - listitem [ref=e77]:
+            - generic [ref=e79]: Pipes
+            - list [ref=e82]:
+              - listitem [ref=e84]:
+                - generic "Viana Pipe" [ref=e86] [cursor=pointer]:
+                  - generic [ref=e89]: Viana Pipe
+          - listitem [ref=e91]:
+            - generic [ref=e93]: Applications
+            - list
+          - listitem [ref=e97]:
+            - generic [ref=e99]: Dashboards
+            - list
+          - listitem [ref=e103]:
+            - generic [ref=e105]: Automations
+            - list
+        - generic [ref=e109] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e114] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e116]
+    - generic [ref=e126]:
+      - generic [ref=e127]:
+        - heading "Rafael's workspace" [level=1] [ref=e129] [cursor=pointer]:
+          - generic [ref=e130]: Rafael's workspace
+        - generic [ref=e136] [cursor=pointer]: Add new...
+      - generic [ref=e138]:
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - heading "Suggested templates" [level=4] [ref=e141]
+            - generic [ref=e142]:
+              - generic [ref=e143] [cursor=pointer]:
+                - img [ref=e146]
+                - heading "Project Management" [level=4] [ref=e170]:
+                  - generic [ref=e171]: Project Management
+              - generic [ref=e172] [cursor=pointer]:
+                - img [ref=e175]
+                - heading "Performance Reviews" [level=4] [ref=e207]:
+                  - generic [ref=e208]: Performance Reviews
+              - generic [ref=e209] [cursor=pointer]:
+                - img "View more" [ref=e211]
+                - heading "View more" [level=4] [ref=e212]:
+                  - generic [ref=e213]: View more
+          - generic [ref=e214]:
+            - heading "Resources" [level=4] [ref=e215]
+            - generic [ref=e216]:
+              - link "Knowledge base Find answers to all of your questions" [ref=e217] [cursor=pointer]:
+                - /url: https://baserow.io/user-docs
+                - generic [ref=e221]:
+                  - heading "Knowledge base" [level=4] [ref=e222]
+                  - paragraph [ref=e223]: Find answers to all of your questions
+              - link "API documentation Learn more about our code" [ref=e224] [cursor=pointer]:
+                - /url: /api-docs
+                - generic [ref=e228]:
+                  - heading "API documentation" [level=4] [ref=e229]
+                  - paragraph [ref=e230]: Learn more about our code
+              - link "Tutorials Discover the potential of Baserow" [ref=e231] [cursor=pointer]:
+                - /url: https://baserow.io/blog/category/tutorials
+                - generic [ref=e235]:
+                  - heading "Tutorials" [level=4] [ref=e236]
+                  - paragraph [ref=e237]: Discover the potential of Baserow
+        - list [ref=e239]:
+          - listitem [ref=e240]:
+            - generic [ref=e245] [cursor=pointer]:
+              - generic [ref=e247]: Rafael's database
+              - generic [ref=e248]: Database • created hours ago
+          - listitem [ref=e250]:
+            - generic [ref=e255] [cursor=pointer]:
+              - generic [ref=e257]: Viana Pipe
+              - generic [ref=e258]: Pipe • created hours ago
+      - generic [ref=e260]:
+        - img [ref=e261]
+        - generic [ref=e262]:
+          - generic [ref=e263]:
+            - heading "We need your help!" [level=4] [ref=e265]
+            - paragraph [ref=e267]: By sharing Baserow you are helping us to improve the product and to make it more useful for you.
+            - generic [ref=e268]:
+              - link "Star us on GitHub" [ref=e269] [cursor=pointer]:
+                - /url: https://github.com/baserow/baserow
+                - generic [ref=e271]: Star us on GitHub
+              - link [ref=e272] [cursor=pointer]:
+                - /url: https://twitter.com/intent/tweet?url=https://baserow.io&hashtags=opensource,nocode,database,baserow&text=Check%20out%20@baserow%20an%20open%20source%20no-code%20database%20tool%20and%20Airtable%20alternative!
+              - link [ref=e274] [cursor=pointer]:
+                - /url: https://www.reddit.com/submit?url=https://baserow.io&title='Baserow%20-%20An%20open%20source%20no-code%20database
+              - link [ref=e276] [cursor=pointer]:
+                - /url: https://www.facebook.com/sharer/sharer.php?u=https://baserow.io
+              - link [ref=e278] [cursor=pointer]:
+                - /url: https://www.linkedin.com/sharing/share-offsite/?url=https://baserow.io
+          - button [ref=e280] [cursor=pointer]
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e283]:
+    - button "Toggle Nuxt DevTools" [ref=e284] [cursor=pointer]:
+      - img [ref=e285]
+    - generic "load time" [ref=e288]:
+      - generic [ref=e289]: "-"
+    - button "Toggle Component Inspector" [ref=e291] [cursor=pointer]:
+      - img [ref=e292]

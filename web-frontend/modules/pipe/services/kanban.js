@@ -37,10 +37,53 @@ export default (client) => ({
     return client.get(`/pipe/pipe/cards/${cardId}/comments/`)
   },
 
+  createCard({ pipeId, phaseId, data = {} }) {
+    return client.post(`/pipe/pipe/${pipeId}/phases/${phaseId}/cards/`, {
+      phase_id: phaseId,
+      data,
+    })
+  },
+
   createCardComment({ cardId, message, parentId = null }) {
     return client.post(`/pipe/pipe/cards/${cardId}/comments/`, {
       message,
       parent_id: parentId,
+    })
+  },
+
+  // Field management
+  fetchFields({ pipeId }) {
+    return client.get(`/pipe/pipe/${pipeId}/fields/`)
+  },
+
+  createField({ pipeId, ...fieldData }) {
+    return client.post(`/pipe/pipe/${pipeId}/fields/`, fieldData)
+  },
+
+  updateField({ fieldId, data }) {
+    return client.patch(`/pipe/pipe/fields/${fieldId}/`, data)
+  },
+
+  deleteField({ fieldId }) {
+    return client.delete(`/pipe/pipe/fields/${fieldId}/`)
+  },
+
+  // Phase management
+  createPhase({ pipeId, name }) {
+    return client.post(`/pipe/pipe/${pipeId}/phases/`, { name })
+  },
+
+  updatePhase({ phaseId, data }) {
+    return client.patch(`/pipe/pipe/phases/${phaseId}/`, data)
+  },
+
+  deletePhase({ phaseId }) {
+    return client.delete(`/pipe/pipe/phases/${phaseId}/`)
+  },
+
+  reorderPhases({ pipeId, phaseIds }) {
+    return client.post(`/pipe/pipe/${pipeId}/phases/order/`, {
+      phase_ids: phaseIds,
     })
   },
 })

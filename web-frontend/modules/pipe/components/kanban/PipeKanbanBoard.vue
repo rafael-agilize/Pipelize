@@ -36,9 +36,57 @@
         :key="phase.id"
         :phase="phase"
         :stack="getStack(phase.id)"
+        :can-create-card="phase.id === firstPhaseId"
         @card-down="onCardDown"
+        @card-created="onCardCreated"
         @filter-by-assignee="onFilterByAssignee"
+        @column-drag-start="onColumnDown"
+        @phase-renamed="onPhaseRenamed"
       />
+
+      <!-- Column reorder drop indicator -->
+      <div
+        v-if="colDragState && colDragState.started"
+        ref="colDropIndicator"
+        class="kanban-board__col-drop-indicator"
+      ></div>
+
+      <!-- Add phase column -->
+      <div class="kanban-board__add-phase">
+        <div v-if="addingPhase" class="kanban-board__add-phase-form">
+          <input
+            ref="addPhaseInput"
+            v-model="newPhaseName"
+            class="kanban-board__add-phase-input"
+            :placeholder="$t('kanban.phaseNamePlaceholder')"
+            @keydown.enter="submitNewPhase"
+            @keydown.escape="cancelAddPhase"
+          />
+          <div class="kanban-board__add-phase-actions">
+            <button
+              class="kanban-board__add-phase-confirm"
+              :disabled="!newPhaseName.trim() || creatingPhase"
+              @click="submitNewPhase"
+            >
+              {{ creatingPhase ? '...' : '✓' }}
+            </button>
+            <button
+              class="kanban-board__add-phase-cancel"
+              @click="cancelAddPhase"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <button
+          v-else
+          class="kanban-board__add-phase-btn"
+          @click="startAddPhase"
+        >
+          <span class="kanban-board__add-phase-icon">+</span>
+          {{ $t('kanban.addPhase') }}
+        </button>
+      </div>
 
       <!-- Ghost placeholder when no phases -->
       <div v-if="phases.length === 0" class="kanban-board__empty">
@@ -95,11 +143,19 @@ export default {
       dragState: null,
       // { card, sourcePhaseId, startX, startY, clone, started }
 
+      // Column drag state (separate from card drag)
+      colDragState: null,
+
       // Selected card for detail panel
       selectedCardId: null,
 
       // Rule fill modal data (when drag blocked by phase rule)
       ruleFillData: null,
+
+      // Add phase form state
+      addingPhase: false,
+      newPhaseName: '',
+      creatingPhase: false,
     }
   },
 
@@ -115,6 +171,10 @@ export default {
     isDragging() {
       return this.$store.getters['pipe/kanban/getDraggingCard'] !== null
     },
+
+    firstPhaseId() {
+      return this.phases.length > 0 ? this.phases[0].id : null
+    },
   },
 
   async mounted() {
@@ -125,6 +185,7 @@ export default {
 
   beforeDestroy() {
     this.cleanupDragListeners()
+    this.cleanupColDragListeners()
   },
 
   methods: {
@@ -306,6 +367,11 @@ export default {
       this.ruleFillData = null
     },
 
+    onCardCreated(card) {
+      // Open the newly created card in the detail panel
+      this.selectedCardId = card.id
+    },
+
     onFilterByAssignee(assigneeValue) {
       const filters = assigneeValue
         ? { 'filter__assignee': assigneeValue }
@@ -314,6 +380,214 @@ export default {
         filters,
         orderBy: 'order',
       })
+    },
+
+    onPhaseRenamed({ phaseId, name }) {
+      this.$store.dispatch('pipe/kanban/updatePhase', {
+        phaseId,
+        data: { name },
+      })
+    },
+
+    // -----------------------------------------------------------------------
+    // Column drag engine — separate from card drag
+    // -----------------------------------------------------------------------
+
+    onColumnDown(event, phase) {
+      if (event.button !== 0) return
+      event.preventDefault()
+
+      const columnEl = event.target.closest('.phase-column')
+      if (!columnEl) return
+
+      this.colDragState = {
+        phase,
+        startX: event.clientX,
+        startY: event.clientY,
+        columnEl,
+        clone: null,
+        started: false,
+        insertIndex: -1,
+      }
+
+      document.addEventListener('mousemove', this.onColumnMove)
+      document.addEventListener('mouseup', this.onColumnUp)
+    },
+
+    onColumnMove(event) {
+      if (!this.colDragState) return
+
+      const dx = event.clientX - this.colDragState.startX
+      const distance = Math.abs(dx)
+
+      if (!this.colDragState.started && distance > 5) {
+        this.colDragState.started = true
+
+        const el = this.colDragState.columnEl
+        const rect = el.getBoundingClientRect()
+        const clone = el.cloneNode(true)
+        clone.style.cssText = `
+          position: fixed;
+          left: ${rect.left}px;
+          top: ${rect.top}px;
+          width: ${rect.width}px;
+          height: ${rect.height}px;
+          z-index: 9999;
+          pointer-events: none;
+          opacity: 0.75;
+          box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+          border-radius: 14px;
+          transition: none;
+        `
+        document.body.appendChild(clone)
+        this.colDragState.clone = clone
+        this.colDragState.offsetX = event.clientX - rect.left
+
+        // Dim the source column
+        el.style.opacity = '0.3'
+      }
+
+      if (this.colDragState.started && this.colDragState.clone) {
+        this.colDragState.clone.style.left =
+          event.clientX - (this.colDragState.offsetX || 0) + 'px'
+
+        // Calculate insert position based on column midpoints
+        this.updateColDropIndicator(event.clientX)
+      }
+    },
+
+    updateColDropIndicator(cursorX) {
+      const boardEl = this.$refs.boardEl
+      if (!boardEl) return
+
+      const columns = boardEl.querySelectorAll('.phase-column')
+      const indicator = this.$refs.colDropIndicator
+      if (!indicator) return
+
+      let insertIndex = this.phases.length
+      let indicatorLeft = null
+
+      for (let i = 0; i < columns.length; i++) {
+        const rect = columns[i].getBoundingClientRect()
+        const midX = rect.left + rect.width / 2
+
+        if (cursorX < midX) {
+          insertIndex = i
+          indicatorLeft = rect.left - 12
+          break
+        }
+      }
+
+      if (indicatorLeft === null && columns.length > 0) {
+        const lastRect = columns[columns.length - 1].getBoundingClientRect()
+        indicatorLeft = lastRect.right + 8
+      }
+
+      this.colDragState.insertIndex = insertIndex
+
+      if (indicatorLeft !== null) {
+        indicator.style.left = indicatorLeft + 'px'
+        indicator.style.top = columns[0]?.getBoundingClientRect().top + 'px'
+        indicator.style.height =
+          columns[0]?.getBoundingClientRect().height + 'px'
+        indicator.style.display = 'block'
+      }
+    },
+
+    async onColumnUp() {
+      if (!this.colDragState) return
+
+      const { phase, started, insertIndex } = this.colDragState
+
+      // Clean up DOM
+      if (this.colDragState.clone) {
+        document.body.removeChild(this.colDragState.clone)
+      }
+      if (this.colDragState.columnEl) {
+        this.colDragState.columnEl.style.opacity = ''
+      }
+      const indicator = this.$refs.colDropIndicator
+      if (indicator) {
+        indicator.style.display = 'none'
+      }
+
+      this.cleanupColDragListeners()
+
+      if (!started || insertIndex < 0) {
+        this.colDragState = null
+        return
+      }
+
+      // Build new phase ID order
+      const currentIds = this.phases.map((p) => p.id)
+      const draggedId = phase.id
+      const fromIndex = currentIds.indexOf(draggedId)
+
+      if (fromIndex === insertIndex || fromIndex + 1 === insertIndex) {
+        // No actual change
+        this.colDragState = null
+        return
+      }
+
+      // Remove from old position, insert at new position
+      const newIds = currentIds.filter((id) => id !== draggedId)
+      const adjustedIndex =
+        insertIndex > fromIndex ? insertIndex - 1 : insertIndex
+      newIds.splice(adjustedIndex, 0, draggedId)
+
+      this.colDragState = null
+
+      try {
+        await this.$store.dispatch('pipe/kanban/reorderPhases', {
+          phaseIds: newIds,
+        })
+      } catch {
+        this.$store.dispatch('toast/error', {
+          title: 'Reorder failed',
+          message: 'Could not reorder phases. Please try again.',
+        })
+      }
+    },
+
+    cleanupColDragListeners() {
+      document.removeEventListener('mousemove', this.onColumnMove)
+      document.removeEventListener('mouseup', this.onColumnUp)
+    },
+
+    // -----------------------------------------------------------------------
+    // Add phase
+    // -----------------------------------------------------------------------
+
+    startAddPhase() {
+      this.addingPhase = true
+      this.newPhaseName = ''
+      this.$nextTick(() => {
+        this.$refs.addPhaseInput?.focus()
+      })
+    },
+
+    cancelAddPhase() {
+      this.addingPhase = false
+      this.newPhaseName = ''
+    },
+
+    async submitNewPhase() {
+      const name = this.newPhaseName.trim()
+      if (!name || this.creatingPhase) return
+
+      this.creatingPhase = true
+      try {
+        await this.$store.dispatch('pipe/kanban/createPhase', { name })
+        this.newPhaseName = ''
+        this.addingPhase = false
+      } catch {
+        this.$store.dispatch('toast/error', {
+          title: 'Create failed',
+          message: 'Could not create phase. Please try again.',
+        })
+      } finally {
+        this.creatingPhase = false
+      }
     },
   },
 }
@@ -325,15 +599,35 @@ export default {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  background: #f4f5f7;
 }
 
 .kanban-board {
   display: flex;
-  gap: 16px;
-  padding: 16px;
+  gap: 20px;
+  padding: 24px;
   overflow-x: auto;
   flex: 1;
   align-items: flex-start;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for the board */
+.kanban-board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.kanban-board::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kanban-board::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+.kanban-board::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .kanban-board--loading {
@@ -345,44 +639,174 @@ export default {
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 48px;
-  color: var(--color-neutral-400, #9ca3af);
-  font-size: 0.9rem;
+  padding: 64px;
+  color: #9ca3af;
+  font-size: 1.4rem;
+  font-weight: 450;
+  letter-spacing: -0.01em;
 }
 
 /* Loading skeleton */
 .kanban-board__skeleton-column {
-  width: 280px;
-  min-width: 280px;
-  background: var(--color-neutral-100, #f3f4f6);
-  border-radius: 8px;
-  padding: 12px;
+  width: 320px;
+  min-width: 320px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  padding: 16px;
 }
 
 .kanban-board__skeleton-header {
-  height: 20px;
-  background: var(--color-neutral-200, #e5e7eb);
-  border-radius: 4px;
-  margin-bottom: 12px;
-  animation: pulse 1.5s ease-in-out infinite;
+  height: 22px;
+  width: 60%;
+  background: linear-gradient(90deg, #e8eaed 0%, #f3f4f6 50%, #e8eaed 100%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
 .kanban-board__skeleton-card {
-  height: 72px;
-  background: #ffffff;
-  border-radius: 6px;
-  margin-bottom: 8px;
-  border: 1px solid var(--color-neutral-200, #e5e7eb);
-  animation: pulse 1.5s ease-in-out infinite;
+  height: 80px;
+  background: linear-gradient(90deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
-@keyframes pulse {
-  0%,
+.kanban-board__skeleton-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.kanban-board__skeleton-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.kanban-board__skeleton-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
   100% {
-    opacity: 1;
+    background-position: -200% 0;
   }
-  50% {
-    opacity: 0.4;
-  }
+}
+
+/* Column drop indicator */
+.kanban-board__col-drop-indicator {
+  display: none;
+  position: fixed;
+  width: 3px;
+  background: #7c3aed;
+  border-radius: 2px;
+  z-index: 9998;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+}
+
+/* Add phase column */
+.kanban-board__add-phase {
+  min-width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+.kanban-board__add-phase-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px dashed rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  color: #9ca3af;
+  font-size: 1.3rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.kanban-board__add-phase-btn:hover {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: #7c3aed;
+  color: #7c3aed;
+}
+
+.kanban-board__add-phase-icon {
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.kanban-board__add-phase-form {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid #7c3aed;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.kanban-board__add-phase-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1.3rem;
+  font-weight: 550;
+  color: #1a1d21;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.kanban-board__add-phase-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.15);
+}
+
+.kanban-board__add-phase-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.kanban-board__add-phase-confirm {
+  flex: 1;
+  padding: 6px 12px;
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.kanban-board__add-phase-confirm:hover {
+  background: #6d28d9;
+}
+
+.kanban-board__add-phase-confirm:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kanban-board__add-phase-cancel {
+  padding: 6px 12px;
+  background: transparent;
+  color: #9ca3af;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.kanban-board__add-phase-cancel:hover {
+  background: #f3f4f6;
 }
 </style>

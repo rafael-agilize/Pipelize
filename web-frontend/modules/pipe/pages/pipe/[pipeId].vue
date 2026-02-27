@@ -9,6 +9,11 @@ import PipeKanbanBoard from '@baserow/modules/pipe/components/kanban/PipeKanbanB
 
 definePageMeta({
   layout: 'app',
+  middleware: [
+    'settings',
+    'authenticated',
+    'workspacesAndApplications',
+  ],
 })
 
 const route = useRoute()

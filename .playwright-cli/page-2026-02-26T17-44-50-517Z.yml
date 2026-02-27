@@ -1,0 +1,190 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5] [cursor=pointer]:
+        - generic [ref=e7]: SW
+        - generic [ref=e8]: staff-dev's workspace
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - generic [ref=e14] [cursor=pointer]:
+            - generic [ref=e16]: Search...
+            - generic [ref=e17]:
+              - generic [ref=e18]: Ctrl
+              - generic [ref=e19]: K
+        - listitem [ref=e20]:
+          - link "Home" [ref=e22] [cursor=pointer]:
+            - /url: /workspace/118
+            - generic [ref=e25]: Home
+        - listitem [ref=e26]:
+          - generic [ref=e30] [cursor=pointer]: Notifications
+        - listitem [ref=e31]:
+          - link "Members 1" [ref=e33] [cursor=pointer]:
+            - /url: /workspace/118/settings/members
+            - generic [ref=e36]: Members
+            - generic [ref=e37]: "1"
+        - listitem [ref=e38]:
+          - generic [ref=e43] [cursor=pointer]: Invite others
+        - listitem [ref=e44]:
+          - link "Direct support" [ref=e46] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e48]: Direct support
+        - listitem [ref=e49]:
+          - link "Audit log" [ref=e51] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e53]: Audit log
+        - listitem [ref=e54]:
+          - generic [ref=e59] [cursor=pointer]: Trash
+      - generic [ref=e60]:
+        - list [ref=e63]:
+          - listitem [ref=e64]:
+            - generic [ref=e66]: Databases
+            - list [ref=e69]:
+              - listitem [ref=e70]:
+                - generic "staff-dev's company" [ref=e72] [cursor=pointer]:
+                  - generic [ref=e75]: staff-dev's company
+          - listitem [ref=e77]:
+            - list [ref=e81]:
+              - listitem [ref=e83]:
+                - generic "My Test Pipe" [ref=e85] [cursor=pointer]:
+                  - generic [ref=e88]: My Test Pipe
+              - listitem [ref=e92]:
+                - generic "UAT Test Pipe" [ref=e94] [cursor=pointer]:
+                  - generic [ref=e97]: UAT Test Pipe
+              - listitem [ref=e99]:
+                - generic "Test Pipeline E2E" [ref=e101] [cursor=pointer]:
+                  - generic [ref=e104]: Test Pipeline E2E
+              - listitem [ref=e106]:
+                - generic "E2E Test Pipe" [ref=e108] [cursor=pointer]:
+                  - generic [ref=e111]: E2E Test Pipe
+              - listitem [ref=e113]:
+                - generic "API Test Pipeline" [ref=e115] [cursor=pointer]:
+                  - generic [ref=e118]: API Test Pipeline
+              - listitem [ref=e120]:
+                - generic "UAT Test Pipe" [ref=e122] [cursor=pointer]:
+                  - generic [ref=e125]: UAT Test Pipe
+              - listitem [ref=e127]:
+                - generic "Stress Test Pipe" [ref=e129] [cursor=pointer]:
+                  - generic [ref=e132]: Stress Test Pipe
+              - listitem [ref=e134]:
+                - generic "Browser Created Pipe" [ref=e136] [cursor=pointer]:
+                  - generic [ref=e139]: Browser Created Pipe
+              - listitem [ref=e141]:
+                - generic "UAT Phase 06 Test" [ref=e143] [cursor=pointer]:
+                  - generic [ref=e146]: UAT Phase 06 Test
+              - listitem [ref=e148]:
+                - generic "Kanban UAT Test" [ref=e150] [cursor=pointer]:
+                  - generic [ref=e153]: Kanban UAT Test
+          - listitem [ref=e155]:
+            - generic [ref=e157]: Applications
+            - list
+          - listitem [ref=e161]:
+            - generic [ref=e163]: Dashboards
+            - list
+          - listitem [ref=e167]:
+            - generic [ref=e169]: Automations
+            - list
+        - generic [ref=e173] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e178] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e180]
+    - generic [ref=e190]:
+      - generic [ref=e191]:
+        - heading "staff-dev's workspace" [level=1] [ref=e193] [cursor=pointer]:
+          - generic [ref=e194]: staff-dev's workspace
+        - generic [ref=e200] [cursor=pointer]: Add new...
+      - generic [ref=e202]:
+        - generic [ref=e203]:
+          - generic [ref=e204]:
+            - heading "Suggested templates" [level=4] [ref=e205]
+            - generic [ref=e206]:
+              - generic [ref=e207] [cursor=pointer]:
+                - img [ref=e210]
+                - heading "Project Management" [level=4] [ref=e234]:
+                  - generic [ref=e235]: Project Management
+              - generic [ref=e236] [cursor=pointer]:
+                - img [ref=e239]
+                - heading "Performance Reviews" [level=4] [ref=e271]:
+                  - generic [ref=e272]: Performance Reviews
+              - generic [ref=e273] [cursor=pointer]:
+                - img "View more" [ref=e275]
+                - heading "View more" [level=4] [ref=e276]:
+                  - generic [ref=e277]: View more
+          - generic [ref=e278]:
+            - heading "Resources" [level=4] [ref=e279]
+            - generic [ref=e280]:
+              - link "Knowledge base Find answers to all of your questions" [ref=e281] [cursor=pointer]:
+                - /url: https://baserow.io/user-docs
+                - generic [ref=e285]:
+                  - heading "Knowledge base" [level=4] [ref=e286]
+                  - paragraph [ref=e287]: Find answers to all of your questions
+              - link "API documentation Learn more about our code" [ref=e288] [cursor=pointer]:
+                - /url: /api-docs
+                - generic [ref=e292]:
+                  - heading "API documentation" [level=4] [ref=e293]
+                  - paragraph [ref=e294]: Learn more about our code
+              - link "Tutorials Discover the potential of Baserow" [ref=e295] [cursor=pointer]:
+                - /url: https://baserow.io/blog/category/tutorials
+                - generic [ref=e299]:
+                  - heading "Tutorials" [level=4] [ref=e300]
+                  - paragraph [ref=e301]: Discover the potential of Baserow
+        - list [ref=e303]:
+          - listitem [ref=e304]:
+            - generic [ref=e309] [cursor=pointer]:
+              - generic [ref=e311]: staff-dev's company
+              - generic [ref=e312]: Database • created hours ago
+          - listitem [ref=e314]:
+            - generic [ref=e319] [cursor=pointer]:
+              - generic [ref=e321]: My Test Pipe
+              - generic [ref=e322]: Pipe • created hours ago
+          - listitem [ref=e324]:
+            - generic [ref=e329] [cursor=pointer]:
+              - generic [ref=e331]: UAT Test Pipe
+              - generic [ref=e332]: Pipe • created hours ago
+          - listitem [ref=e334]:
+            - generic [ref=e339] [cursor=pointer]:
+              - generic [ref=e341]: Test Pipeline E2E
+              - generic [ref=e342]: Pipe • created hours ago
+          - listitem [ref=e344]:
+            - generic [ref=e349] [cursor=pointer]:
+              - generic [ref=e351]: E2E Test Pipe
+              - generic [ref=e352]: Pipe • created hours ago
+          - listitem [ref=e354]:
+            - generic [ref=e359] [cursor=pointer]:
+              - generic [ref=e361]: API Test Pipeline
+              - generic [ref=e362]: Pipe • created hours ago
+          - listitem [ref=e364]:
+            - generic [ref=e369] [cursor=pointer]:
+              - generic [ref=e371]: UAT Test Pipe
+              - generic [ref=e372]: Pipe • created hours ago
+          - listitem [ref=e374]:
+            - generic [ref=e379] [cursor=pointer]:
+              - generic [ref=e381]: Stress Test Pipe
+              - generic [ref=e382]: Pipe • created hours ago
+          - listitem [ref=e384]:
+            - generic [ref=e389] [cursor=pointer]:
+              - generic [ref=e391]: Browser Created Pipe
+              - generic [ref=e392]: Pipe • created hours ago
+          - listitem [ref=e394]:
+            - generic [ref=e399] [cursor=pointer]:
+              - generic [ref=e401]: UAT Phase 06 Test
+              - generic [ref=e402]: Pipe • created 1 hour ago
+          - listitem [ref=e404]:
+            - generic [ref=e409] [cursor=pointer]:
+              - generic [ref=e411]: Kanban UAT Test
+              - generic [ref=e412]: Pipe • created minutes ago
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e415]:
+    - button "Toggle Nuxt DevTools" [ref=e416] [cursor=pointer]:
+      - img [ref=e417]
+    - generic "App load time" [ref=e420]:
+      - generic [ref=e421]: "899"
+      - generic [ref=e422]: ms
+    - button "Toggle Component Inspector" [ref=e424] [cursor=pointer]:
+      - img [ref=e425]

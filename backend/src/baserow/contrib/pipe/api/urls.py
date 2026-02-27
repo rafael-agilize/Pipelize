@@ -7,6 +7,7 @@ from baserow.contrib.pipe.api.cards.views import (
     CardMoveView,
     CardView,
 )
+from baserow.contrib.pipe.api.fields.views import PipeFieldListView, PipeFieldView
 from baserow.contrib.pipe.api.phase_rules.views import PhaseRuleListView, PhaseRuleView
 from baserow.contrib.pipe.api.phases.views import (
     PhaseListView,
@@ -28,6 +29,18 @@ urlpatterns = [
 
     # Kanban board endpoint
     path("", include("baserow.contrib.pipe.api.kanban.urls")),
+
+    # Field endpoints
+    path(
+        "pipe/<int:pipe_id>/fields/",
+        PipeFieldListView.as_view(),
+        name="field_list",
+    ),
+    path(
+        "pipe/fields/<int:field_id>/",
+        PipeFieldView.as_view(),
+        name="field_item",
+    ),
 
     # Phase endpoints
     path(

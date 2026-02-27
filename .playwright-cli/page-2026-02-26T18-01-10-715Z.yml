@@ -1,0 +1,165 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e59]:
+    - generic [ref=e61]:
+      - generic [ref=e62] [cursor=pointer]:
+        - generic [ref=e64]: SW
+        - generic [ref=e65]: staff-dev's workspace
+      - list [ref=e68]:
+        - listitem [ref=e69]:
+          - generic [ref=e71] [cursor=pointer]:
+            - generic [ref=e73]: Search...
+            - generic [ref=e74]:
+              - generic [ref=e75]: ⌘
+              - generic [ref=e76]: K
+        - listitem [ref=e77]:
+          - link "Home" [ref=e79] [cursor=pointer]:
+            - /url: /workspace/118
+            - generic [ref=e82]: Home
+        - listitem [ref=e83]:
+          - generic [ref=e87] [cursor=pointer]: Notifications
+        - listitem [ref=e88]:
+          - link "Members 1" [ref=e90] [cursor=pointer]:
+            - /url: /workspace/118/settings/members
+            - generic [ref=e93]: Members
+            - generic [ref=e94]: "1"
+        - listitem [ref=e95]:
+          - generic [ref=e100] [cursor=pointer]: Invite others
+        - listitem [ref=e101]:
+          - link "Direct support" [ref=e103] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e105]: Direct support
+        - listitem [ref=e106]:
+          - link "Audit log" [ref=e108] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e110]: Audit log
+        - listitem [ref=e111]:
+          - generic [ref=e116] [cursor=pointer]: Trash
+      - generic [ref=e117]:
+        - list [ref=e120]:
+          - listitem [ref=e121]:
+            - generic [ref=e123]: Databases
+            - list [ref=e126]:
+              - listitem [ref=e127]:
+                - generic "staff-dev's company" [ref=e129] [cursor=pointer]:
+                  - generic [ref=e132]: staff-dev's company
+          - listitem [ref=e134]:
+            - list [ref=e138]:
+              - listitem [ref=e140]:
+                - generic "My Test Pipe" [ref=e142] [cursor=pointer]:
+                  - generic [ref=e145]: My Test Pipe
+              - listitem [ref=e147]:
+                - generic "UAT Test Pipe" [ref=e149] [cursor=pointer]:
+                  - generic [ref=e152]: UAT Test Pipe
+              - listitem [ref=e154]:
+                - generic "Test Pipeline E2E" [ref=e156] [cursor=pointer]:
+                  - generic [ref=e159]: Test Pipeline E2E
+              - listitem [ref=e161]:
+                - generic "E2E Test Pipe" [ref=e163] [cursor=pointer]:
+                  - generic [ref=e166]: E2E Test Pipe
+              - listitem [ref=e168]:
+                - generic "API Test Pipeline" [ref=e170] [cursor=pointer]:
+                  - generic [ref=e173]: API Test Pipeline
+              - listitem [ref=e175]:
+                - generic "UAT Test Pipe" [ref=e177] [cursor=pointer]:
+                  - generic [ref=e180]: UAT Test Pipe
+              - listitem [ref=e182]:
+                - generic "Stress Test Pipe" [ref=e184] [cursor=pointer]:
+                  - generic [ref=e187]: Stress Test Pipe
+              - listitem [ref=e189]:
+                - generic "Browser Created Pipe" [ref=e191] [cursor=pointer]:
+                  - generic [ref=e194]: Browser Created Pipe
+              - listitem [ref=e196]:
+                - generic "UAT Phase 06 Test" [ref=e198] [cursor=pointer]:
+                  - generic [ref=e201]: UAT Phase 06 Test
+              - listitem [ref=e203]:
+                - generic "Kanban UAT Test" [ref=e205] [cursor=pointer]:
+                  - generic [ref=e208]: Kanban UAT Test
+          - listitem [ref=e210]:
+            - generic [ref=e212]: Applications
+            - list
+          - listitem [ref=e216]:
+            - generic [ref=e218]: Dashboards
+            - list
+          - listitem [ref=e222]:
+            - generic [ref=e224]: Automations
+            - list
+        - generic [ref=e228] [cursor=pointer]: Add new...
+      - link "Baserow - open source no-code database tool and Airtable alternative" [ref=e233] [cursor=pointer]:
+        - /url: https://baserow.io
+        - img "Baserow - open source no-code database tool and Airtable alternative" [ref=e235]
+    - generic [ref=e497]:
+      - generic [ref=e498]:
+        - textbox "Search cards..." [ref=e500]
+        - combobox [ref=e502] [cursor=pointer]:
+          - option "Order" [selected]
+          - 'option "Card #"'
+          - option "Created"
+          - option "Updated"
+      - generic [ref=e503]:
+        - generic [ref=e504]:
+          - generic [ref=e506]:
+            - heading "To Do" [level=3] [ref=e507]
+            - generic [ref=e508]: "2"
+          - generic [ref=e510]:
+            - generic [ref=e511]:
+              - generic [ref=e512]:
+                - generic [ref=e513]: "#4"
+                - generic "On time" [ref=e514]
+              - generic [ref=e515]: To Do Card 1
+            - generic [ref=e516]:
+              - generic [ref=e517]:
+                - generic [ref=e518]: "#5"
+                - generic "On time" [ref=e519]
+              - generic [ref=e520]: To Do Card 2
+        - generic [ref=e521]:
+          - generic [ref=e523]:
+            - heading "In Progress" [level=3] [ref=e524]
+            - generic [ref=e525]: "2"
+          - generic [ref=e527]:
+            - generic [ref=e528]:
+              - generic [ref=e529]:
+                - generic [ref=e530]: "#1"
+                - generic "On time" [ref=e531]
+              - generic [ref=e532]: Updated
+              - generic [ref=e534]:
+                - generic [ref=e535]: 💬
+                - generic [ref=e536]: "2"
+            - generic [ref=e537]:
+              - generic [ref=e538]:
+                - generic [ref=e539]: "#3"
+                - generic "On time" [ref=e540]
+              - generic [ref=e541]: Active
+        - generic [ref=e542]:
+          - generic [ref=e544]:
+            - heading "Review" [level=3] [ref=e545]
+            - generic [ref=e546]: "1"
+          - generic [ref=e549]:
+            - generic [ref=e550]:
+              - generic [ref=e551]: "#6"
+              - generic "On time" [ref=e552]
+            - generic [ref=e553]: Review Card
+        - generic [ref=e554]:
+          - generic [ref=e556]:
+            - heading "Done" [level=3] [ref=e557]
+            - generic [ref=e558]: "1"
+          - generic [ref=e561]:
+            - generic [ref=e562]:
+              - generic [ref=e563]: "#7"
+              - generic "On time" [ref=e564]
+            - generic [ref=e565]: Done Card
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e45]:
+    - button "Toggle Nuxt DevTools" [ref=e46] [cursor=pointer]:
+      - img [ref=e47]
+    - generic "Page load time" [ref=e50]:
+      - generic [ref=e51]: "114"
+      - generic [ref=e52]: ms
+    - button "Toggle Component Inspector" [ref=e54] [cursor=pointer]:
+      - img [ref=e55]

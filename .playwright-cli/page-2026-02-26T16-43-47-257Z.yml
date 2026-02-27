@@ -1,0 +1,27 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e27]:
+    - generic [ref=e28]:
+      - img [ref=e30]
+      - heading "Your submission was received" [level=2] [ref=e33]
+      - paragraph [ref=e34]: Thank you for your submission.
+      - button "Submit another response" [ref=e35] [cursor=pointer]
+    - generic [ref=e36]:
+      - text: Powered by
+      - link "Baserow" [ref=e37] [cursor=pointer]:
+        - /url: https://baserow.io
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e12]:
+    - button "Toggle Nuxt DevTools" [ref=e13] [cursor=pointer]:
+      - img [ref=e14]
+    - generic "Page load time" [ref=e25]:
+      - generic [ref=e26]: "3"
+      - generic [ref=e18]: ms
+    - button "Toggle Component Inspector" [ref=e20] [cursor=pointer]:
+      - img [ref=e21]

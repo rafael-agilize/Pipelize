@@ -1,0 +1,90 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - checkbox [ref=e6]
+      - generic "Light mode" [ref=e8] [cursor=pointer]:
+        - img [ref=e9]
+  - generic [ref=e13]:
+    - heading "Error" [level=4] [ref=e14]
+    - heading "An error has occurred" [level=1] [ref=e15]
+  - 'heading "Worker terminated due to reaching memory limit: JS heap out of memory Copy error message to clipboard" [level=2] [ref=e19]':
+    - img [ref=e21]
+    - generic [ref=e23]: "Worker terminated due to reaching memory limit: JS heap out of memory"
+    - button "Copy error message to clipboard" [ref=e24] [cursor=pointer]:
+      - img [ref=e25]
+  - generic [ref=e30]:
+    - heading "Stack Trace" [level=3] [ref=e33]
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e38]:
+          - checkbox "View All Frames" [ref=e39]
+          - generic [ref=e40]: View All Frames
+        - generic [ref=e42]:
+          - button "Pretty" [ref=e43]
+          - button "Raw" [ref=e44]
+      - generic:
+        - generic:
+          - list
+  - generic [ref=e46]:
+    - heading "Error Cause" [level=3] [ref=e49]
+    - code [ref=e54]:
+      - generic [ref=e55]:
+        - text: "Error {"
+        - button "▼" [ref=e56]:
+          - generic [ref=e57]: ▼
+        - text: "}"
+  - generic [ref=e59]:
+    - heading "Request" [level=3] [ref=e61]
+    - generic [ref=e62]:
+      - generic [ref=e63]:
+        - heading "url" [level=4] [ref=e64]
+        - text: http://localhost:3000/
+      - generic [ref=e65]:
+        - heading "method" [level=4] [ref=e66]
+        - text: GET
+      - generic [ref=e67]:
+        - heading "headers" [level=4] [ref=e68]
+        - table [ref=e69]:
+          - rowgroup [ref=e70]:
+            - row "host localhost:3000" [ref=e71]:
+              - cell "host" [ref=e72]
+              - cell "localhost:3000" [ref=e73]
+            - row "connection keep-alive" [ref=e74]:
+              - cell "connection" [ref=e75]
+              - cell "keep-alive" [ref=e76]
+            - row "sec-ch-ua \"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"" [ref=e77]:
+              - cell "sec-ch-ua" [ref=e78]
+              - cell "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"" [ref=e79]
+            - row "sec-ch-ua-mobile ?0" [ref=e80]:
+              - cell "sec-ch-ua-mobile" [ref=e81]
+              - cell "?0" [ref=e82]
+            - row "sec-ch-ua-platform \"macOS\"" [ref=e83]:
+              - cell "sec-ch-ua-platform" [ref=e84]
+              - cell "\"macOS\"" [ref=e85]
+            - row "upgrade-insecure-requests 1" [ref=e86]:
+              - cell "upgrade-insecure-requests" [ref=e87]
+              - cell "1" [ref=e88]
+            - row "user-agent Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36" [ref=e89]:
+              - cell "user-agent" [ref=e90]
+              - cell "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36" [ref=e91]
+            - row "accept text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7" [ref=e92]:
+              - cell "accept" [ref=e93]
+              - cell "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7" [ref=e94]
+            - row "sec-fetch-site none" [ref=e95]:
+              - cell "sec-fetch-site" [ref=e96]
+              - cell "none" [ref=e97]
+            - row "sec-fetch-mode navigate" [ref=e98]:
+              - cell "sec-fetch-mode" [ref=e99]
+              - cell "navigate" [ref=e100]
+            - row "sec-fetch-user ?1" [ref=e101]:
+              - cell "sec-fetch-user" [ref=e102]
+              - cell "?1" [ref=e103]
+            - row "sec-fetch-dest document" [ref=e104]:
+              - cell "sec-fetch-dest" [ref=e105]
+              - cell "document" [ref=e106]
+            - row "accept-encoding gzip, deflate, br, zstd" [ref=e107]:
+              - cell "accept-encoding" [ref=e108]
+              - cell "gzip, deflate, br, zstd" [ref=e109]
+            - row "accept-language pt-BR,pt;q=0.9" [ref=e110]:
+              - cell "accept-language" [ref=e111]
+              - cell "pt-BR,pt;q=0.9" [ref=e112]

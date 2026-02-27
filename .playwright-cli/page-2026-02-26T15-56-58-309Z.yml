@@ -1,0 +1,258 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - link [ref=e5] [cursor=pointer]:
+      - /url: /
+      - img [ref=e7]
+    - 'heading "Page not found: /pipe/99999" [level=1] [ref=e8]'
+    - paragraph [ref=e9]: The page you are looking for has not been found. This might be because URL is incorrect or that you don’t have permission to view this page.
+    - link "Back to dashboard" [ref=e11] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [ref=e13]: Back to dashboard
+  - status [ref=e14]
+  - iframe [ref=e15]:
+    - generic [ref=f5e2]:
+      - banner [ref=f5e3]:
+        - generic [ref=f5e5]:
+          - checkbox [ref=f5e6]
+          - generic "Light mode" [ref=f5e8] [cursor=pointer]:
+            - img [ref=f5e9]
+      - generic [ref=f5e13]:
+        - heading "Error" [level=4] [ref=f5e14]
+        - heading "An error has occurred" [level=1] [ref=f5e15]
+      - 'heading "Page not found: /pipe/99999 Copy error message to clipboard" [level=2] [ref=f5e19]':
+        - img [ref=f5e21]
+        - generic [ref=f5e23]: "Page not found: /pipe/99999"
+        - button "Copy error message to clipboard" [ref=f5e24] [cursor=pointer]:
+          - img [ref=f5e25]
+      - generic [ref=f5e30]:
+        - heading "Stack Trace" [level=3] [ref=f5e33]
+        - generic [ref=f5e35]:
+          - generic [ref=f5e36]:
+            - generic [ref=f5e38]:
+              - checkbox "View All Frames" [ref=f5e39]
+              - generic [ref=f5e40]: View All Frames
+            - generic [ref=f5e42]:
+              - button "Pretty" [ref=f5e43]
+              - button "Raw" [ref=f5e44]
+          - list [ref=f5e47]:
+            - listitem [ref=f5e48]:
+              - generic [ref=f5e49]:
+                - button "node_modules/h3/dist/index.mjs in createError at line 187:15" [ref=f5e50]:
+                  - link "node_modules/h3/dist/index.mjs" [ref=f5e51] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/h3/dist/index.mjs:187
+                  - generic [ref=f5e52]:
+                    - text: in
+                    - code [ref=f5e53]: createError
+                  - generic [ref=f5e54]:
+                    - text: at line
+                    - code [ref=f5e55]: 187:15
+                - button [ref=f5e57]:
+                  - img [ref=f5e58]
+              - code [ref=f5e62]:
+                - generic [ref=f5e76]: "const part = buffer.slice(0, j - 1); allParts.push(process(part, currentPartHeaders)); buffer = []; currentPartHeaders = []; lastline = \"\"; state = 3 /* READING_PART_SEPARATOR */; } else { buffer.push(currByte); } if (newLineDetected) { lastline = \"\";"
+            - listitem [ref=f5e77]:
+              - generic [ref=f5e78]:
+                - button "node_modules/nuxt/dist/app/composables/error.js in createError at line 44:58" [ref=f5e79]:
+                  - link "node_modules/nuxt/dist/app/composables/error.js" [ref=f5e80] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/nuxt/dist/app/composables/error.js:44
+                  - generic [ref=f5e81]:
+                    - text: in
+                    - code [ref=f5e82]: createError
+                  - generic [ref=f5e83]:
+                    - text: at line
+                    - code [ref=f5e84]: 44:58
+                - button [ref=f5e86]:
+                  - img [ref=f5e87]
+            - listitem [ref=f5e89]:
+              - generic [ref=f5e90]:
+                - button "node_modules/nuxt/dist/pages/runtime/plugins/router.js at line 224:118" [ref=f5e91]:
+                  - link "node_modules/nuxt/dist/pages/runtime/plugins/router.js" [ref=f5e92] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/nuxt/dist/pages/runtime/plugins/router.js:224
+                  - generic [ref=f5e93]:
+                    - text: at line
+                    - code [ref=f5e94]: 224:118
+                - button [ref=f5e96]:
+                  - img [ref=f5e97]
+            - listitem [ref=f5e99]:
+              - generic [ref=f5e100]:
+                - button "node_modules/nuxt/dist/app/nuxt.js in fn at line 239:44" [ref=f5e101]:
+                  - link "node_modules/nuxt/dist/app/nuxt.js" [ref=f5e102] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/nuxt/dist/app/nuxt.js:239
+                  - generic [ref=f5e103]:
+                    - text: in
+                    - code [ref=f5e104]: fn
+                  - generic [ref=f5e105]:
+                    - text: at line
+                    - code [ref=f5e106]: 239:44
+                - button [ref=f5e108]:
+                  - img [ref=f5e109]
+            - listitem [ref=f5e111]:
+              - generic [ref=f5e112]:
+                - button "node_modules/unctx/dist/index.mjs in Object.callAsync at line 68:55" [ref=f5e113]:
+                  - link "node_modules/unctx/dist/index.mjs" [ref=f5e114] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/unctx/dist/index.mjs:68
+                  - generic [ref=f5e115]:
+                    - text: in
+                    - code [ref=f5e116]: Object.callAsync
+                  - generic [ref=f5e117]:
+                    - text: at line
+                    - code [ref=f5e118]: 68:55
+                - button [ref=f5e120]:
+                  - img [ref=f5e121]
+            - listitem [ref=f5e123]:
+              - generic [ref=f5e124]:
+                - button "node_modules/nuxt/dist/app/nuxt.js at line 242:56" [ref=f5e125]:
+                  - link "node_modules/nuxt/dist/app/nuxt.js" [ref=f5e126] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/nuxt/dist/app/nuxt.js:242
+                  - generic [ref=f5e127]:
+                    - text: at line
+                    - code [ref=f5e128]: 242:56
+                - button [ref=f5e130]:
+                  - img [ref=f5e131]
+            - listitem [ref=f5e133]:
+              - generic [ref=f5e134]:
+                - button "node_modules/@vue/runtime-core/dist/runtime-core.cjs.js in Object.runWithContext at line 4218:18" [ref=f5e135]:
+                  - link "node_modules/@vue/runtime-core/dist/runtime-core.cjs.js" [ref=f5e136] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4218
+                  - generic [ref=f5e137]:
+                    - text: in
+                    - code [ref=f5e138]: Object.runWithContext
+                  - generic [ref=f5e139]:
+                    - text: at line
+                    - code [ref=f5e140]: 4218:18
+                - button [ref=f5e142]:
+                  - img [ref=f5e143]
+            - listitem [ref=f5e145]:
+              - generic [ref=f5e146]:
+                - button "node_modules/nuxt/dist/app/nuxt.js in callWithNuxt at line 242:24" [ref=f5e147]:
+                  - link "node_modules/nuxt/dist/app/nuxt.js" [ref=f5e148] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/nuxt/dist/app/nuxt.js:242
+                  - generic [ref=f5e149]:
+                    - text: in
+                    - code [ref=f5e150]: callWithNuxt
+                  - generic [ref=f5e151]:
+                    - text: at line
+                    - code [ref=f5e152]: 242:24
+                - button [ref=f5e154]:
+                  - img [ref=f5e155]
+            - listitem [ref=f5e157]:
+              - generic [ref=f5e158]:
+                - button "node_modules/nuxt/dist/app/nuxt.js at line 56:41" [ref=f5e159]:
+                  - link "node_modules/nuxt/dist/app/nuxt.js" [ref=f5e160] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/nuxt/dist/app/nuxt.js:56
+                  - generic [ref=f5e161]:
+                    - text: at line
+                    - code [ref=f5e162]: 56:41
+                - button [ref=f5e164]:
+                  - img [ref=f5e165]
+            - listitem [ref=f5e167]:
+              - generic [ref=f5e168]:
+                - button "node_modules/@vue/reactivity/dist/reactivity.cjs.js in EffectScope.run at line 85:16" [ref=f5e169]:
+                  - link "node_modules/@vue/reactivity/dist/reactivity.cjs.js" [ref=f5e170] [cursor=pointer]:
+                    - /url: vscode://file//baserow/web-frontend/node_modules/@vue/reactivity/dist/reactivity.cjs.js:85
+                  - generic [ref=f5e171]:
+                    - text: in
+                    - code [ref=f5e172]: EffectScope.run
+                  - generic [ref=f5e173]:
+                    - text: at line
+                    - code [ref=f5e174]: 85:16
+                - button [ref=f5e176]:
+                  - img [ref=f5e177]
+      - generic [ref=f5e180]:
+        - heading "Error Cause" [level=3] [ref=f5e183]
+        - code [ref=f5e188]:
+          - generic [ref=f5e189]:
+            - text: "Object {"
+            - button "▼" [ref=f5e190]:
+              - generic [ref=f5e191]: ▼
+            - text: "}"
+      - generic [ref=f5e193]:
+        - heading "Request" [level=3] [ref=f5e195]
+        - generic [ref=f5e196]:
+          - generic [ref=f5e197]:
+            - heading "url" [level=4] [ref=f5e198]
+            - text: http://localhost:3900/pipe/99999
+          - generic [ref=f5e199]:
+            - heading "method" [level=4] [ref=f5e200]
+            - text: GET
+          - generic [ref=f5e201]:
+            - heading "headers" [level=4] [ref=f5e202]
+            - table [ref=f5e203]:
+              - rowgroup [ref=f5e204]:
+                - row "host localhost:3900" [ref=f5e205]:
+                  - cell "host" [ref=f5e206]
+                  - cell "localhost:3900" [ref=f5e207]
+                - row "connection close" [ref=f5e208]:
+                  - cell "connection" [ref=f5e209]
+                  - cell "close" [ref=f5e210]
+                - row "sec-ch-ua \"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"" [ref=f5e211]:
+                  - cell "sec-ch-ua" [ref=f5e212]
+                  - cell "\"Not:A-Brand\";v=\"99\", \"Google Chrome\";v=\"145\", \"Chromium\";v=\"145\"" [ref=f5e213]
+                - row "sec-ch-ua-mobile ?0" [ref=f5e214]:
+                  - cell "sec-ch-ua-mobile" [ref=f5e215]
+                  - cell "?0" [ref=f5e216]
+                - row "sec-ch-ua-platform \"macOS\"" [ref=f5e217]:
+                  - cell "sec-ch-ua-platform" [ref=f5e218]
+                  - cell "\"macOS\"" [ref=f5e219]
+                - row "upgrade-insecure-requests 1" [ref=f5e220]:
+                  - cell "upgrade-insecure-requests" [ref=f5e221]
+                  - cell "1" [ref=f5e222]
+                - row "user-agent Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36" [ref=f5e223]:
+                  - cell "user-agent" [ref=f5e224]
+                  - cell "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.0.0 Safari/537.36" [ref=f5e225]
+                - row "accept text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7" [ref=f5e226]:
+                  - cell "accept" [ref=f5e227]
+                  - cell "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7" [ref=f5e228]
+                - row "sec-fetch-site none" [ref=f5e229]:
+                  - cell "sec-fetch-site" [ref=f5e230]
+                  - cell "none" [ref=f5e231]
+                - row "sec-fetch-mode navigate" [ref=f5e232]:
+                  - cell "sec-fetch-mode" [ref=f5e233]
+                  - cell "navigate" [ref=f5e234]
+                - row "sec-fetch-user ?1" [ref=f5e235]:
+                  - cell "sec-fetch-user" [ref=f5e236]
+                  - cell "?1" [ref=f5e237]
+                - row "sec-fetch-dest document" [ref=f5e238]:
+                  - cell "sec-fetch-dest" [ref=f5e239]
+                  - cell "document" [ref=f5e240]
+                - row "accept-encoding gzip, deflate, br, zstd" [ref=f5e241]:
+                  - cell "accept-encoding" [ref=f5e242]
+                  - cell "gzip, deflate, br, zstd" [ref=f5e243]
+                - row "accept-language pt-BR,pt;q=0.9" [ref=f5e244]:
+                  - cell "accept-language" [ref=f5e245]
+                  - cell "pt-BR,pt;q=0.9" [ref=f5e246]
+                - 'row "cookie Object { ▼ }" [ref=f5e247]':
+                  - cell "cookie" [ref=f5e248]
+                  - 'cell "Object { ▼ }" [ref=f5e249]':
+                    - code [ref=f5e252]:
+                      - generic [ref=f5e253]:
+                        - text: "Object {"
+                        - button "▼" [ref=f5e254]:
+                          - generic [ref=f5e255]: ▼
+                        - text: "}"
+                - row "x-forwarded-for ::ffff:172.19.0.1" [ref=f5e256]:
+                  - cell "x-forwarded-for" [ref=f5e257]
+                  - cell "::ffff:172.19.0.1" [ref=f5e258]
+                - row "x-forwarded-port 3000" [ref=f5e259]:
+                  - cell "x-forwarded-port" [ref=f5e260]
+                  - cell "3000" [ref=f5e261]
+                - row "x-forwarded-proto http" [ref=f5e262]:
+                  - cell "x-forwarded-proto" [ref=f5e263]
+                  - cell "http" [ref=f5e264]
+  - button "Toggle detailed error view" [ref=e16] [cursor=pointer]:
+    - generic [ref=e17]: Toggle detailed error view
+  - generic:
+    - img
+  - generic:
+    - generic:
+      - generic:
+        - button "Go to parent" [disabled]
+        - button "Open in editor"
+        - button "Close"
+  - generic [ref=e18]:
+    - button "Toggle Nuxt DevTools" [ref=e19] [cursor=pointer]:
+      - img [ref=e20]
+    - generic "load time" [ref=e23]:
+      - generic [ref=e24]: "-"
+    - button "Toggle Component Inspector" [ref=e26] [cursor=pointer]:
+      - img [ref=e27]
