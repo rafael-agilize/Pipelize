@@ -1,7 +1,7 @@
 <template>
-  <div class="rule-fill-modal" @keydown.esc="$emit('close')" tabindex="-1">
+  <div class="rule-fill-modal" @keydown.esc="cancelAndSave" tabindex="-1">
     <!-- Backdrop -->
-    <div class="rule-fill-modal__backdrop" @click="$emit('close')"></div>
+    <div class="rule-fill-modal__backdrop" @click="cancelAndSave"></div>
 
     <!-- Modal -->
     <div class="rule-fill-modal__dialog" role="dialog" aria-modal="true">
@@ -31,8 +31,10 @@
           <input
             v-model="fieldValues[field.field_id]"
             class="rule-fill-modal__field-input"
+            :class="{ 'rule-fill-modal__field-input--error': fieldErrors[field.field_id] }"
             :placeholder="$t('ruleModal.fieldRequired')"
             type="text"
+            @blur="validateField(field.field_id)"
           />
           <div
             v-if="fieldErrors[field.field_id]"
@@ -51,7 +53,7 @@
         <button
           class="rule-fill-modal__cancel"
           :disabled="submitting"
-          @click="$emit('close')"
+          @click="cancelAndSave"
         >
           {{ $t('ruleModal.cancel') }}
         </button>
@@ -198,9 +200,39 @@ export default {
       }
     },
 
+    validateField(fieldId) {
+      const val = this.fieldValues[fieldId]
+      if (val === undefined || String(val).trim() === '') {
+        this.fieldErrors = { ...this.fieldErrors, [String(fieldId)]: this.$t('ruleModal.fieldRequired') }
+      } else {
+        const { [String(fieldId)]: _, ...rest } = this.fieldErrors
+        this.fieldErrors = rest
+      }
+    },
+
+    async cancelAndSave() {
+      // Save any typed values before closing (locked decision: partial save on cancel)
+      const patchData = {}
+      for (const field of this.missingFields) {
+        const val = this.fieldValues[field.field_id]
+        if (val !== undefined && String(val).trim() !== '') {
+          patchData[String(field.field_id)] = val
+        }
+      }
+      if (Object.keys(patchData).length > 0 && !this.submitting) {
+        try {
+          await this.service.updateCard({ cardId: this.card.id, data: patchData })
+          // UPDATE_CARD_IN_STACK does not exist; board will refresh on next fetch
+        } catch (_) {
+          // Silent — cancel should not surface save errors
+        }
+      }
+      this.$emit('close')
+    },
+
     onKeyDown(event) {
       if (event.key === 'Escape') {
-        this.$emit('close')
+        this.cancelAndSave()
       }
     },
   },
@@ -318,6 +350,15 @@ export default {
 .rule-fill-modal__field-input:focus {
   border-color: #0d9488;
   box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.rule-fill-modal__field-input--error {
+  border-color: #ef4444;
+}
+
+.rule-fill-modal__field-input--error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
 .rule-fill-modal__field-error {
