@@ -199,8 +199,10 @@ Plans:
   3. Frontend handles comment_created event
   4. Kanban board reflects all changes without requiring a page reload
 
+**Plans:** 1 plan in 1 wave
+
 Plans:
-- [ ] 11-01-PLAN.md — Add frontend WebSocket handlers for all 6 missing event types (phase lifecycle, card_restored, comment_created)
+- [ ] 11-01-PLAN.md — Add frontend WebSocket handlers for all 6 missing event types (phase lifecycle, card_restored, comment_created) + store mutations, column animations, drag conflict, live comments
 
 ### Phase 12: Admin Configuration UI
 **Goal:** Admins can configure WorkCalendar, SLAPolicy, StartForm, and PhaseRule settings from the frontend UI — no API-only configuration required
