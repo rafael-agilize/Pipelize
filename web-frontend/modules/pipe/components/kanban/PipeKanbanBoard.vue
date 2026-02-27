@@ -283,7 +283,7 @@ export default {
         const detail = error?.response?.data?.detail
 
         if (errCode === 'ERROR_PHASE_RULE_VIOLATION') {
-          const missingFields = error?.response?.data?.missing_fields || []
+          const missingFields = error?.response?.data?.failed_rules || []
           const targetPhase = this.phases.find((p) => p.id === targetPhaseId)
           this.ruleFillData = {
             card,
@@ -586,19 +586,26 @@ export default {
   overflow: hidden;
 }
 
-/* Staggered column entrance */
+/* Staggered column entrance — cinematic blur-to-sharp with 3D rise */
 .kanban-board__column-enter {
-  animation: columnSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: columnSlideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes columnSlideIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(30px) scale(0.96) perspective(800px) rotateX(4deg);
+    filter: blur(6px);
   }
-  to {
+  60% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(-3px) scale(1.005) perspective(800px) rotateX(0deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) perspective(800px) rotateX(0deg);
+    filter: blur(0px);
   }
 }
 
@@ -613,6 +620,12 @@ export default {
   font-size: 1.35rem;
   font-weight: 450;
   letter-spacing: -0.01em;
+  animation: emptyFloat 4s ease-in-out infinite;
+}
+
+@keyframes emptyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 /* Loading skeleton */

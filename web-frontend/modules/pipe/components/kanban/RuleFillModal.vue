@@ -142,10 +142,7 @@ export default {
     initFieldValues() {
       const values = {}
       for (const field of this.missingFields || []) {
-        values[field.field_id] =
-          this.card?.data?.[`field_${field.field_id}`] ||
-          this.card?.data?.[field.field_id] ||
-          ''
+        values[field.field_id] = this.card?.data?.[String(field.field_id)] || ''
       }
       return values
     },
@@ -160,7 +157,7 @@ export default {
       try {
         const patchData = {}
         for (const field of this.missingFields) {
-          patchData[field.field_id] = this.fieldValues[field.field_id]
+          patchData[String(field.field_id)] = this.fieldValues[field.field_id]
         }
         await this.service.updateCard({
           cardId: this.card.id,
@@ -189,7 +186,7 @@ export default {
 
         if (errCode === 'ERROR_PHASE_RULE_VIOLATION') {
           this.moveError = this.$t('ruleModal.moveError')
-          const remaining = err?.response?.data?.missing_fields || []
+          const remaining = err?.response?.data?.failed_rules || []
           for (const f of remaining) {
             this.fieldErrors[f.field_id] = f.message || this.$t('ruleModal.fieldRequired')
           }
