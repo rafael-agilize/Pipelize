@@ -4,6 +4,7 @@
     :class="{
       'phase-column--drop-valid': isValidDropTarget,
       'phase-column--drop-source': isSourceColumn,
+      'phase-column--has-rules-drop': isDropZoneWithRules,
     }"
     :data-phase-id="phase.id"
     @mouseenter="onMouseEnter"
@@ -157,6 +158,14 @@ export default {
     hasSLASummary() {
       return (this.stack.late_count || 0) > 0 || (this.stack.expired_count || 0) > 0
     },
+
+    hasRules() {
+      return this.phase.has_rules === true
+    },
+
+    isDropZoneWithRules() {
+      return this.isDragging && this.hasRules && !this.isSourceColumn
+    },
   },
 
   methods: {
@@ -244,6 +253,12 @@ export default {
 
 .phase-column--drop-source {
   opacity: 0.4;
+}
+
+.phase-column--has-rules-drop {
+  border-color: #f59e0b;
+  box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.25);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .phase-column__header {

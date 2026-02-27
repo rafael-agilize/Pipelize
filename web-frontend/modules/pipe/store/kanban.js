@@ -220,6 +220,7 @@ export const actions = {
           name: col.name,
           order: col.order,
           is_done_phase: col.is_done_phase,
+          has_rules: col.has_rules || false,
         })
         stacks[col.id] = {
           count: col.count,
