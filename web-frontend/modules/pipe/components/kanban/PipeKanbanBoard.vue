@@ -1,7 +1,7 @@
 <template>
   <div class="kanban-board-wrapper">
     <!-- Filter bar -->
-    <KanbanFilterBar />
+    <KanbanFilterBar @open-settings="showSettings = true" />
 
     <!-- Loading skeleton -->
     <div v-if="boardLoading" class="kanban-board kanban-board--loading">
@@ -125,6 +125,13 @@
       @close="ruleFillData = null"
       @moved="onRuleFillMoved"
     />
+
+    <!-- Pipe settings modal — z-index 200, above detail panel -->
+    <PipeSettingsModal
+      v-if="showSettings"
+      :pipe-id="pipeId"
+      @close="showSettings = false"
+    />
   </div>
 </template>
 
@@ -133,11 +140,12 @@ import KanbanFilterBar from '@baserow/modules/pipe/components/kanban/KanbanFilte
 import PhaseColumn from '@baserow/modules/pipe/components/kanban/PhaseColumn'
 import CardDetailPanel from '@baserow/modules/pipe/components/kanban/CardDetailPanel'
 import RuleFillModal from '@baserow/modules/pipe/components/kanban/RuleFillModal'
+import PipeSettingsModal from '@baserow/modules/pipe/components/kanban/PipeSettingsModal'
 import autoScrollDirective from '@baserow/modules/core/directives/autoScroll'
 
 export default {
   name: 'PipeKanbanBoard',
-  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel, RuleFillModal },
+  components: { KanbanFilterBar, PhaseColumn, CardDetailPanel, RuleFillModal, PipeSettingsModal },
 
   directives: {
     autoScroll: autoScrollDirective,
@@ -156,6 +164,7 @@ export default {
       colDragState: null,
       selectedCardId: null,
       ruleFillData: null,
+      showSettings: false,
       addingPhase: false,
       newPhaseName: '',
       creatingPhase: false,
